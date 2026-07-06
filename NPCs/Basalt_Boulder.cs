@@ -22,7 +22,7 @@ namespace Infernus.NPCs
         int numb;
         public override void SetDefaults()
         {
-            NPC.lifeMax = 1680;
+            NPC.lifeMax = 840;
             NPC.damage = 58;
             NPC.defense = 24;
             NPC.knockBackResist = 0.7f;
@@ -43,9 +43,16 @@ namespace Infernus.NPCs
         {
             timer++;
 
+            if (timer >= 300)
+            {
+                NPC.velocity = Vector2.Zero;
+                if (timer % 45 == 0)
+                {
+                    Shoot();
+                }
+            }
             if (timer == 500)
             {
-                Shoot();
                 timer = 0;
             }
         }
@@ -62,14 +69,14 @@ namespace Infernus.NPCs
                 float magnitude = Magnitude(velocity);
                 if (magnitude > 0)
                 {
-                    velocity *= 6f / magnitude;
+                    velocity *= 12f / magnitude;
                 }
                 else
                 {
                     velocity = new Vector2(0f, 6f);
                 }
 
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, velocity, ModContent.ProjectileType<Ice_Rain>(), 18, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, velocity, ModContent.ProjectileType<Boulder_Energy_Slash>(), 18, NPC.whoAmI);
             }
         }
         public override void HitEffect(NPC.HitInfo hit)

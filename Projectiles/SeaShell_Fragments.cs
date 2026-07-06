@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -13,14 +14,15 @@ namespace Infernus.Projectiles
             Projectile.friendly = true;
             Projectile.height = 8;
             Projectile.width = 6;
+            Projectile.penetrate = -1;
             Projectile.hostile = false;
-            Projectile.timeLeft = 100;
+            Projectile.extraUpdates = 1;
+            Projectile.timeLeft = 27;
             Projectile.netImportant = true;
         }
         public override void AI()
         {
-            Projectile.velocity.X = 0;
-            Projectile.velocity.Y = Projectile.velocity.Y + 0.45f;
+            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
         }
     }
 }

@@ -59,7 +59,7 @@ namespace Infernus.NPCs
             NPC.height = 114;
             NPC.damage = 0;
             NPC.defense = 32;
-            NPC.lifeMax = 5000;
+            NPC.lifeMax = 14000;
             NPC.HitSound = SoundID.NPCHit1;
             NPC.DeathSound = SoundID.NPCDeath1;
             NPC.noGravity = true;
@@ -165,25 +165,6 @@ namespace Infernus.NPCs
             }
             */
             Form_Ice();
-        }
-        public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)/* tModPorter Note: bossLifeScale -> balance (bossAdjustment is different, see the docs for details) */
-        {
-            NPC.damage = (int)(NPC.damage * 1.3f);
-            NPC.lifeMax = (NPC.lifeMax = 6000 * (int)balance);
-
-            if (Main.masterMode == true)
-            {
-                NPC.lifeMax = (NPC.lifeMax = 7000 * (int)balance);
-                NPC.life = (NPC.lifeMax = 7000 * (int)balance);
-                NPC.damage = ((NPC.damage / 2) * 3);
-            }
-            if (Main.getGoodWorld == true)
-            {
-                NPC.scale = 2f;
-                NPC.lifeMax = (NPC.lifeMax = 8000 * (int)balance);
-                NPC.life = (NPC.lifeMax = 8000 * (int)balance);
-                NPC.damage = ((NPC.damage / 10) * 13);
-            }
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {

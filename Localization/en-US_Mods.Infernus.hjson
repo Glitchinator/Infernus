@@ -139,7 +139,6 @@ Items: {
 	Firebow: {
 	}
 
-	Fire.Tooltip: ""
 	Eye_Launcher.Tooltip: ""
 
 	Equalbow: {
@@ -172,7 +171,6 @@ Items: {
 	}
 
 	Skull_Yoyo.Tooltip: ""
-	Seashellsword.Tooltip: ""
 
 	IvyWhip: {
 	}
@@ -182,7 +180,6 @@ Items: {
 	Hatchet: {
 	}
 
-	EqualBlade.Tooltip: ""
 	ChainWhip.Tooltip: ""
 
 	BoldnBash: {
@@ -337,7 +334,6 @@ Items: {
 	HolyRam: {
 	}
 
-	golemsword.Tooltip: ""
 	Frisbe.Tooltip: ""
 
 	Electricice: {
@@ -704,7 +700,6 @@ Items: {
 		DisplayName: Scoped Bayonett
 		Tooltip:
 			'''
-			Reduces max life by 50
 			Increases bullet damage the closer you are to an enemy
 			Max damage increase is 25%
 			'''

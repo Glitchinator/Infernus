@@ -28,7 +28,7 @@ namespace Infernus.Projectiles
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] > 9f)
             {
-                for (int i = 0; i < 4; i++)
+                for (int i = 0; i < 2; i++)
                 {
                     Vector2 projectilePosition = Projectile.position;
                     projectilePosition -= Projectile.velocity * (i * 0.25f);

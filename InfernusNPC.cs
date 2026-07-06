@@ -7,9 +7,11 @@ using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Terraria;
+using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Infernus
@@ -22,7 +24,6 @@ namespace Infernus
 
         public static bool Cursed_Spawned = false;
         public static bool killed_mech = false;
-
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
             if (npc.type == NPCID.RedDevil)
@@ -32,6 +33,7 @@ namespace Infernus
             if (npc.type == NPCID.MartianSaucer)
             {
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Tools.MartianPole>(), 20, 1, 1));
+                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Materials.Martian_Plasma_Core>(), 3, 2, 5));
             }
             if (npc.type == NPCID.ShadowFlameApparition || npc.type == NPCID.GoblinSummoner)
             {
@@ -103,6 +105,12 @@ namespace Infernus
         }
         public override void AI(NPC npc)
         {
+           // Player player = Main.player[npc.target];
+            //Player player = new Player();
+           // if (npc.type == NPCID.CultistArcherBlue || npc.type == NPCID.CultistDevote)
+            //{
+            //    npc.immortal = true;
+            //}
             /*
             if (InfernusSystem.Level_systemON == true && npc.boss == true)
             {
@@ -140,7 +148,7 @@ namespace Infernus
             if (InfernusWorld.BoulderInvasionUp && (Main.invasionX == Main.spawnTileX))
             {
                 pool.Clear();
-                if (NPC.downedPlantBoss)
+                if (NPC.downedGolemBoss)
                 {
                     if (Main.rand.Next(5) > 0)
                     {
@@ -237,15 +245,15 @@ namespace Infernus
             
             if (NPC.downedGolemBoss == false)
             {
-                if (npc.type == NPCID.Plantera)
+                if (npc.type == NPCID.Golem)
                 {
                     if (Main.netMode == NetmodeID.SinglePlayer)
                     {
-                        Main.NewText("The Armsdealer has something new to sell!", 161, 245, 51);
+                        Main.NewText("The Cultist Devotes conjure a voodoo shield, only thoses who have bested the Extraterrestrials and the Earth Horde can damage them.", 55, 255, 130);
                     }
-                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                    if (Main.netMode == NetmodeID.Server)
                     {
-                        Main.NewText("The Armsdealer has something new to sell!", 161, 245, 51);
+                        ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral("The Cultist Devotes conjure a voodoo shield, only thoses who have bested the Extraterrestrials and the Earth Horde can damage them."), new Color(55, 255, 130), -1);
                     }
                 }
             }

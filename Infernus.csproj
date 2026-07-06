@@ -24,6 +24,8 @@
     <None Remove="Buffs\Sentinel_Battery_Buff.png" />
     <None Remove="Buffs\Souldrinker_Buff.png" />
     <None Remove="Buffs\Squid_Fishbowl_Buff.png" />
+    <None Remove="Buffs\Stress_Buff.png" />
+    <None Remove="Buffs\Stress_Debuff.png" />
     <None Remove="Gores\Beetle_1.png" />
     <None Remove="Gores\Beetle_2.png" />
     <None Remove="Gores\Beetle_3.png" />
@@ -108,7 +110,6 @@
     <None Remove="Items\Tools\FishingPole.png" />
     <None Remove="Items\Tools\HamAxe.png" />
     <None Remove="Items\Tools\Pickaxe.png" />
-    <None Remove="Items\Weapon\HardMode\Accessories\Aerodynamics.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Basalt_Tooth_Necklace.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Basalt_Whiphead.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Blazing_Cloak.png" />
@@ -138,7 +139,6 @@
     <None Remove="Items\Weapon\HardMode\Accessories\Igneous_Arrowhead.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Lacerator_Whiphead.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Lectric.png" />
-    <None Remove="Items\Weapon\HardMode\Accessories\Manic_Flash.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Phantom_Blade.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Power_Drills.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Ring_of_Haste.png" />

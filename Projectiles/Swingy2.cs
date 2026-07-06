@@ -17,8 +17,8 @@ namespace Infernus.Projectiles
 
         public override void SetDefaults()
         {
-            Projectile.width = 300;
-            Projectile.height = 300;
+            Projectile.width = 85;
+            Projectile.height = 75;
             Projectile.aiStyle = 20;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
@@ -35,6 +35,7 @@ namespace Infernus.Projectiles
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center, Main.rand.NextVector2Unit() * 4, ProjectileID.Muramasa, Projectile.damage, Projectile.knockBack, Projectile.owner);
             target.AddBuff(BuffID.Frostburn, 300);
         }
 
@@ -45,7 +46,7 @@ namespace Infernus.Projectiles
 
         public override void AI()
         {
-            Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.Electric, Projectile.velocity.X * 0.5f, Projectile.velocity.Y * 0.5f);
+            //Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.Electric, Projectile.velocity.X * 0.15f, Projectile.velocity.Y * 0.15f);
             Player player = Main.player[Projectile.owner];
             Projectile.velocity *= 1f;
             if (++Projectile.frameCounter >= 2)

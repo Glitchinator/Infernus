@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
@@ -30,6 +31,11 @@ namespace Infernus.Items.Weapon.Ranged
             Item.shoot = ModContent.ProjectileType<Projectiles.Aeritite_Mine>();
             Item.autoReuse = true;
             Item.noUseGraphic = true;
+            Item.useAmmo = ItemID.Grenade;
+        }
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+        {
+            type = ModContent.ProjectileType<Projectiles.Aeritite_Mine>();
         }
 
         public override void AddRecipes()

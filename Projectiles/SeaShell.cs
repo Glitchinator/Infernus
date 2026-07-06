@@ -10,6 +10,7 @@ namespace Infernus.Projectiles
 
     public class SeaShell : ModProjectile
     {
+        int drop_time = 0;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailingMode[Type] = 0;
@@ -27,27 +28,27 @@ namespace Infernus.Projectiles
             Projectile.netImportant = true;
             Projectile.extraUpdates = 1;
         }
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            for (int k = 0; k < 5; k++)
+            {
+                Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center, Main.rand.NextVector2Unit() * 4, ModContent.ProjectileType<SeaShell_Fragments>(), (int)(Projectile.damage * 1f), 2f, Projectile.owner);
+            }
+        }
         public override void AI()
         {
             Projectile.rotation += (float)Projectile.direction * 8;
-
-            Projectile.velocity.Y = Projectile.velocity.Y + 0.15f;
-
+            drop_time++;
             Projectile.ai[0] += 1f;
 
-            if (Projectile.ai[0] <= 50f)
+            if (Projectile.ai[0] > 20f)
             {
-                if (Main.rand.NextBool(7))
-                {
-                    Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, 0, 0, ModContent.ProjectileType<SeaShell_Fragments>(), (int)(Projectile.damage * .45f), 0, Projectile.owner);
-                }
+                Projectile.velocity.Y = Projectile.velocity.Y + 0.15f;
             }
-            else
+
+            if (drop_time % 15 == 0)
             {
-                if (Main.rand.NextBool(14))
-                {
-                    Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, 0, 0, ModContent.ProjectileType<SeaShell_Fragments>(), (int)(Projectile.damage * .85f), 0, Projectile.owner);
-                }
+                Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, 0, 10, ModContent.ProjectileType<Starfish_Yoyo_Shot>(), (int)(Projectile.damage * .25f), 0, Projectile.owner);
             }
         }
         public override bool PreDraw(ref Color lightColor)

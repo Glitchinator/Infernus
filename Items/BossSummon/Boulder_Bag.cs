@@ -40,6 +40,7 @@ namespace Infernus.Items.BossSummon
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Weapon.HardMode.Accessories.Wings>(), 2));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Weapon.HardMode.Melee.bould>()));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Weapon.HardMode.Magic.Bouldermagicweapon>(), 2));
+            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Materials.Cursed_Fragment>(), 3,2,5));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Weapon.HardMode.Ranged.Bog>(), 2));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Weapon.HardMode.Summon.Whiprock>(), 2));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Weapon.HardMode.Accessories.Boulder_Expert>()));

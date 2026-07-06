@@ -71,6 +71,7 @@ namespace Infernus.NPCs
         bool should_move = true;
         bool Check_Pos = false;
         int Dust_amount = 6;
+        bool player_dead = false;
         public override void AI()
         {
             Player player = Main.player[NPC.target];
@@ -82,19 +83,25 @@ namespace Infernus.NPCs
 
             if (NPC.target < 0 || NPC.target == 255 || player.dead || !player.active)
             {
-                NPC.velocity.Y = NPC.velocity.Y - .3f;
-                if (NPC.timeLeft > 20)
+                Move(new Vector2(0,0));
+                player_dead = true;
+                //NPC.velocity.Y = NPC.velocity.Y - .3f;
+                if (NPC.timeLeft < 20)
                 {
                     NPC.timeLeft = 20;
                     return;
                 }
+                return;
             }
+            player_dead = false;
+
+
+            Move(new Vector2(Move_X, Move_Y));
             if (is_dashing == true)
             {
                 NPC.velocity.X = NPC.velocity.X * 0.988f;
                 NPC.velocity.Y = NPC.velocity.Y * 0.988f;
             }
-            Move(new Vector2(Move_X, Move_Y));
             if (Move_Location == 0)
             {
                 Move_X = 0;
@@ -150,7 +157,7 @@ namespace Infernus.NPCs
         }
         private void Move(Vector2 offset)
         {
-            if (should_move == false)
+            if (should_move == false && player_dead == false)
             {
                 return;
             }

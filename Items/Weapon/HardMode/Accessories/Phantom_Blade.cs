@@ -25,7 +25,7 @@ namespace Infernus.Items.Weapon.HardMode.Accessories
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.GetAttackSpeed(DamageClass.Melee) += .1f;
-            player.GetDamage(DamageClass.Melee) += 0.1f;
+            player.GetDamage(DamageClass.Melee) += 0.12f;
         }
         public override void UpdateEquip(Player player)
         {

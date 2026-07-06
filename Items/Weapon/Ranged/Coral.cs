@@ -1,3 +1,5 @@
+using Infernus.Projectiles;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
@@ -19,8 +21,8 @@ namespace Infernus.Items.Weapon.Ranged
             Item.noMelee = true;
             Item.width = 18;
             Item.height = 32;
-            Item.useTime = 18;
-            Item.useAnimation = 18;
+            Item.useTime = 12;
+            Item.useAnimation = 12;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 2f;
             Item.value = Item.buyPrice(0, 0, 60, 0);
@@ -33,9 +35,13 @@ namespace Infernus.Items.Weapon.Ranged
             Item.maxStack = 9999;
             Item.consumable = true;
         }
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+        {
+            velocity = velocity.RotatedByRandom(MathHelper.ToRadians(5));
+        }
         public override void AddRecipes()
         {
-            CreateRecipe(50)
+            CreateRecipe(60)
             .AddIngredient(ItemID.Coral, 2)
             .Register();
         }

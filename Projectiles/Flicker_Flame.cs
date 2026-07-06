@@ -24,11 +24,11 @@ namespace Infernus.Projectiles
             Projectile.width = 16;
             Projectile.hostile = false;
             Projectile.netImportant = true;
-            Projectile.penetrate = -1;
+            Projectile.penetrate = 4;
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 4;
             Projectile.alpha = 0;
-            Projectile.timeLeft = 215;
+            Projectile.timeLeft = 75;
         }
         public override void AI()
         {
@@ -36,17 +36,18 @@ namespace Infernus.Projectiles
             Projectile.scale += .094f;
             Projectile.width += (int).094f;
             Projectile.height += (int).094f;
-            Projectile.alpha += 1;
+            Projectile.alpha += 2;
 
             if (Projectile.scale >= 5.5f)
             {
                 Projectile.scale = 5.5f;
             }
-            if(Projectile.alpha == 110)
+            if(Projectile.timeLeft == 45)
             {
-                Projectile.damage = (int)(Projectile.damage * 0.4f);
+                Projectile.damage = 24;
+                Projectile.penetrate = 1;
             }
-            if (Projectile.alpha >= 110)
+            if (Projectile.timeLeft <= 45)
             {
                 float maxDetectRadius = 400f;
                 var inertia = 12f;
@@ -60,10 +61,7 @@ namespace Infernus.Projectiles
                 direction *= 16;
                 Projectile.velocity = (Projectile.velocity * (inertia - 1) + direction) / inertia;
 
-                Projectile.rotation = Projectile.velocity.ToRotation();
-
                 Projectile.velocity.Y += Projectile.ai[0];
-                Projectile.penetrate = 1;
             }
             else
             {

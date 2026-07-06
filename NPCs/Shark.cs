@@ -38,7 +38,7 @@ namespace Infernus.NPCs
 
         public override void SetDefaults()
         {
-            NPC.lifeMax = 70650;
+            NPC.lifeMax = 35000;
             NPC.damage = 70;
             NPC.defense = 38;
             NPC.knockBackResist = 0.0f;
@@ -678,25 +678,6 @@ namespace Infernus.NPCs
                     Timer = 260;
                 }
                 #endregion
-            }
-        }
-        public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)/* tModPorter Note: bossLifeScale -> balance (bossAdjustment is different, see the docs for details) */
-        {
-            NPC.damage = (int)(NPC.damage * 1.15f);
-            NPC.lifeMax = (int)(NPC.lifeMax = 86650 * (int)balance);
-
-            if (Main.masterMode == true)
-            {
-                NPC.lifeMax = (int)(NPC.lifeMax = 105000 * (int)balance);
-                NPC.life = (int)(NPC.lifeMax = 105000 * (int)balance);
-                NPC.damage = ((NPC.damage / 2) * 3);
-            }
-            if (Main.getGoodWorld == true)
-            {
-                NPC.scale = .8f;
-                NPC.lifeMax = (int)(NPC.lifeMax = 136600 * (int)balance);
-                NPC.life = (int)(NPC.lifeMax = 136600 * (int)balance);
-                NPC.damage = ((NPC.damage / 10) * 13);
             }
         }
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)

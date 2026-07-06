@@ -31,6 +31,11 @@ namespace Infernus.Items.Weapon.HardMode.Ranged
             Item.autoReuse = true;
             Item.noMelee = true;
             Item.shootSpeed = 22f;
+            Item.useAmmo = AmmoID.Gel;
+        }
+        public override bool CanConsumeAmmo(Item ammo, Player player)
+        {
+            return Main.rand.NextFloat() >= .66f;
         }
         public override Vector2? HoldoutOffset()
         {
@@ -48,6 +53,7 @@ namespace Infernus.Items.Weapon.HardMode.Ranged
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
             velocity = velocity.RotatedByRandom(MathHelper.ToRadians(5));
+            type = ModContent.ProjectileType<Vivid_Glory_Round>();
         }
 
         public override void AddRecipes()

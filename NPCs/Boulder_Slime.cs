@@ -32,7 +32,7 @@ namespace Infernus.NPCs
         {
             if (NPC.downedPlantBoss == true)
             {
-                NPC.lifeMax = 1204;
+                NPC.lifeMax = 304;
                 NPC.life = NPC.lifeMax;
                 NPC.damage = 56;
                 NPC.knockBackResist = 0.4f;

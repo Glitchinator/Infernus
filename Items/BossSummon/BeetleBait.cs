@@ -27,7 +27,7 @@ namespace Infernus.Items.BossSummon
         }
         public override bool CanUseItem(Player player)
         {
-            return !NPC.AnyNPCs(Mod.Find<ModNPC>("Shark").Type) && (player.ZoneBeach);
+            return !NPC.AnyNPCs(Mod.Find<ModNPC>("Serphious").Type) && (player.ZoneDesert);
         }
         public override bool? UseItem(Player player)
         {
@@ -35,7 +35,7 @@ namespace Infernus.Items.BossSummon
             if (Main.netMode != NetmodeID.MultiplayerClient)
 
             {
-                NPC.SpawnOnPlayer(player.whoAmI, Mod.Find<ModNPC>("Shark").Type);
+                NPC.SpawnOnPlayer(player.whoAmI, Mod.Find<ModNPC>("Serphious").Type);
             }
             return true;
         }

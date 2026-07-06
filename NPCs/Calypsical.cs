@@ -72,6 +72,11 @@ namespace Infernus.NPCs
         bool second_phase = false;
         bool is_dashing = false;
 
+        bool Check_pos = false;
+        int Move_Location = 0;
+        int Move_X = 0;
+        int Move_Y = 0;
+
         public override void AI()
         {
             NPC.netUpdate = true;
@@ -101,7 +106,7 @@ namespace Infernus.NPCs
             {
                 Music = MusicLoader.GetMusicSlot("Infernus/Music/Divine_Fight");
                 First_Phase_Timer = 9000;
-                if (First_Phase_Timer == 9000)
+                if (First_Phase_Timer == 9000 && Check_pos == false)
                 {
                     Second_Phase_Timer++;
                 }
@@ -125,8 +130,38 @@ namespace Infernus.NPCs
             }
 
             {
-                Move(new Vector2((Main.rand.Next(0)), -400f));
-                First_Phase_Timer++;
+                if (Move_Location == 0)
+                {
+                    // normal position
+                    Move_X = 0;
+                    Move_Y = -400;
+                }
+                if (Move_Location == 1)
+                {
+                    // teleport down center
+                    Move_X = 0;
+                    Move_Y = 450;
+                }
+                if (Move_Location == 2)
+                {
+                    // teleport close left
+                    Move_X = 550;
+                    Move_Y = 0;
+                }
+                if (Move_Location == 3)
+                {
+                    // teleport close right
+                    Move_X = -550;
+                    Move_Y = 0;
+                }
+
+
+                Move(new Vector2(Move_X, Move_Y));
+
+                if (Check_pos == false)
+                {
+                    First_Phase_Timer++;
+                }
 
                 if (NPC.life <= 2000)
                 {
@@ -154,7 +189,7 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 300)
                 {
-                    Teleport_Down_Center();
+                    Move_Location = 1;
                     Down_Sweep();
                 }
                 if (First_Phase_Timer == 380)
@@ -174,15 +209,15 @@ namespace Infernus.NPCs
                 {
                     if (player.velocity.X > 0)
                     {
-                        Teleport_Close_Left();
+                        Move_Location = 2;
                     }
                     if (player.velocity.X < 0)
                     {
-                        Teleport_Close_Right();
+                        Move_Location = 3;
                     }
                     if (player.velocity.X == 0)
                     {
-                        Teleport_Close_Left();
+                        Move_Location = 2;
                     }
                 }
                 if (First_Phase_Timer == 630)
@@ -839,7 +874,7 @@ namespace Infernus.NPCs
                 }
                 #endregion
 
-
+                #region secondphase
                 //Second Phase
                 if (Second_Phase_Timer == 1)
                 {
@@ -1454,6 +1489,7 @@ namespace Infernus.NPCs
                     Second_Phase_Timer = 650;
                 }
                 #endregion
+                #endregion
 
                 #region Death_Animation
                 if (Dead_Phase_Timer >= 1)
@@ -1607,11 +1643,11 @@ namespace Infernus.NPCs
         }
         private void Move(Vector2 offset)
         {
-            if (Second_Phase_Timer >= 10000)
+            if (Second_Phase_Timer >= 10000 && Check_pos == false)
             {
                 return;
             }
-            else if (First_Phase_Timer >= 10000)
+            else if (First_Phase_Timer >= 10000 && Check_pos == false)
             {
                 return;
             }
@@ -1620,6 +1656,10 @@ namespace Infernus.NPCs
             Vector2 moveTo = player.Center + offset;
             Vector2 move = moveTo - NPC.Center;
             float magnitude = Magnitude(move);
+            if (magnitude <= 50f)
+            {
+                Check_pos = false;
+            }
             if (magnitude > speed)
             {
                 move *= speed / magnitude;

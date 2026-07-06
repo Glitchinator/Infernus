@@ -20,7 +20,9 @@ namespace Infernus.Invas
             ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Slime").Type
         };
         public static int[] HMInvaders = {
-            ModLoader.GetMod("Infernus").Find<ModNPC>("Basalt_Boulder").Type
+            ModLoader.GetMod("Infernus").Find<ModNPC>("Basalt_Boulder").Type,
+            ModLoader.GetMod("Infernus").Find<ModNPC>("Lava_Boulder").Type,
+            ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Cloud").Type
         };
 
         public static int[] GetInvadersNOW()
@@ -94,7 +96,7 @@ namespace Infernus.Invas
                     ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral("The boulders leave, tunneling back into the ground."), new(207, 196, 162), -1);
                 }
 
-                if (Main.hardMode == true)
+                if (Main.hardMode == true && NPC.downedGolemBoss == true)
                 {
                     InfernusSystem.downedBoulderInvasionHM = true;
                 }
@@ -122,6 +124,23 @@ namespace Infernus.Invas
                     {
                         NPC.SpawnOnPlayer(player.whoAmI, ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Beetle_MiniBoss").Type);
                     }
+                    if (Main.hardMode == true && NPC.downedGolemBoss == true)
+                    {
+                        SoundEngine.PlaySound(SoundID.Roar with
+                        {
+                            Volume = 1f,
+                            Pitch = 1.55f,
+                            SoundLimitBehavior = SoundLimitBehavior.IgnoreNew
+                        });
+                        for (int i = 0; i < 4;  i++)
+                        {
+                            if (Main.netMode != NetmodeID.MultiplayerClient)
+                            {
+                                NPC.SpawnOnPlayer(player.whoAmI, ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Beetle_MiniBoss2").Type);
+                            }
+
+                        }
+                    }
                     spawned_mini_boss = true;
                 }
                 if (Main.invasionSize == 26)
@@ -134,6 +153,23 @@ namespace Infernus.Invas
                     if (Main.netMode != NetmodeID.MultiplayerClient)
                     {
                         NPC.SpawnOnPlayer(player.whoAmI, ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Beetle_MiniBoss").Type);
+                    }
+                    if (Main.hardMode == true && NPC.downedGolemBoss == true)
+                    {
+                        SoundEngine.PlaySound(SoundID.Roar with
+                        {
+                            Volume = 1f,
+                            Pitch = 1.55f,
+                            SoundLimitBehavior = SoundLimitBehavior.IgnoreNew
+                        });
+                        for (int i = 0; i < 4; i++)
+                        {
+                            if (Main.netMode != NetmodeID.MultiplayerClient)
+                            {
+                                NPC.SpawnOnPlayer(player.whoAmI, ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Beetle_MiniBoss2").Type);
+                            }
+
+                        }
                     }
                     spawned_mini_boss = true;
                 }
@@ -148,7 +184,7 @@ namespace Infernus.Invas
                     BoulderInvasionWarning();
                     Main.invasionType = 0;
                     Main.invasionDelay = 0;
-                    if (Main.hardMode == true && NPC.downedPlantBoss == true)
+                    if (Main.hardMode == true && NPC.downedGolemBoss == true)
                     {
                         if (Main.netMode != NetmodeID.MultiplayerClient)
                         {

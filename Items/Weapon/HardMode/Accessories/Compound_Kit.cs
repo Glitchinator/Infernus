@@ -17,7 +17,7 @@ namespace Infernus.Items.Weapon.HardMode.Accessories
             Item.width = 26;
             Item.height = 54;
             Item.value = Item.buyPrice(0, 14, 25, 0);
-            Item.rare = ItemRarityID.Pink;
+            Item.rare = ItemRarityID.LightRed;
             Item.accessory = true;
         }
         public override void UpdateEquip(Player player)
@@ -27,10 +27,8 @@ namespace Infernus.Items.Weapon.HardMode.Accessories
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ItemID.SoulofSight, 2)
-            .AddIngredient(ItemID.SoulofMight, 2)
-            .AddIngredient(ItemID.SoulofFright, 2)
-            .AddIngredient(ItemID.HallowedBar, 8)
+            .AddIngredient(ItemID.SoulofNight, 10)
+            .AddIngredient(ItemID.Silk, 20)
             .AddTile(TileID.MythrilAnvil)
             .Register();
         }

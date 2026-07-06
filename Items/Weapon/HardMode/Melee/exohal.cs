@@ -17,7 +17,7 @@ namespace Infernus.Items.Weapon.HardMode.Melee
 
         public override void SetDefaults()
         {
-            Item.damage = 112;
+            Item.damage = 90;
             Item.DamageType = DamageClass.Melee;
             Item.width = 75;
             Item.height = 75;
@@ -37,7 +37,7 @@ namespace Infernus.Items.Weapon.HardMode.Melee
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            float adjustedItemScale = player.GetAdjustedItemScale(Item) + 0.3f; // Get the melee scale of the player and item.
+            float adjustedItemScale = player.GetAdjustedItemScale(Item) + 0.2f; // Get the melee scale of the player and item.
             Projectile.NewProjectile(source, player.MountedCenter, new Vector2(player.direction, 0f), type, damage, knockback, player.whoAmI, player.direction * player.gravDir, player.itemAnimationMax, adjustedItemScale);
             NetMessage.SendData(MessageID.PlayerControls, number: player.whoAmI); // Sync the changes in multiplayer.
 

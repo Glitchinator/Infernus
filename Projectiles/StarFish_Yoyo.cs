@@ -40,7 +40,7 @@ namespace Infernus.Projectiles
             Projectile.ai[2] += 1f;
             if (Projectile.ai[2] >= 35f)
             {
-                int x = Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center, (closestNPC.Center - Projectile.Center).SafeNormalize(Vector2.Zero) * projSpeed, ModContent.ProjectileType<Coral_Minion_Shot>(), (int)(Projectile.damage * 1.25f), 1f, Main.myPlayer, 0f, Projectile.owner);
+                int x = Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center, (closestNPC.Center - Projectile.Center).SafeNormalize(Vector2.Zero) * projSpeed, ModContent.ProjectileType<Starfish_Yoyo_Shot>(), (int)(Projectile.damage * 1.25f), 1f, Main.myPlayer, 0f, Projectile.owner);
                 Main.projectile[x].DamageType = DamageClass.Melee;
                 Projectile.ai[2] = 0f;
             }

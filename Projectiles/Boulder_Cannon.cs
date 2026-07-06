@@ -64,12 +64,33 @@ namespace Infernus.Projectiles
             {
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, 2.5f, -2.5f, 0, default, 1.2f);
             }
-            Projectile.velocity.Y = 0;
-            Projectile.velocity.X = 0;
             SoundEngine.PlaySound(SoundID.Item10 with
             {
                 SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest
             });
+            float positionX = Projectile.Center.X + (Projectile.velocity.X * -1f);
+            float positionY = Projectile.Center.Y + (Projectile.velocity.Y * -1f);
+            float rotation = MathHelper.ToRadians(6);
+            float rotation2 = MathHelper.ToRadians(14);
+            float rotation3 = MathHelper.ToRadians(26);
+            Vector2 velocity = Projectile.velocity;
+            Vector2 velocity2 = Projectile.velocity;
+            Vector2 velocity3 = Projectile.velocity;
+            for (int i = 0; i < 2; i++)
+            {
+                Vector2 perturbedSpeed = velocity.RotatedBy(MathHelper.Lerp(rotation, -rotation, i));
+                Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), positionX, positionY, perturbedSpeed.X, perturbedSpeed.Y, ModContent.ProjectileType<Rocky_Rounds_Proj>(), (int)(Projectile.damage * .4f), 0, Projectile.owner);
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                Vector2 perturbedSpeed = velocity2.RotatedBy(MathHelper.Lerp(rotation2, -rotation2, i));
+                Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), positionX, positionY, perturbedSpeed.X, perturbedSpeed.Y, ModContent.ProjectileType<Rocky_Rounds_Proj>(), (int)(Projectile.damage * .4f), 0, Projectile.owner);
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                Vector2 perturbedSpeed = velocity3.RotatedBy(MathHelper.Lerp(rotation3, -rotation3, i));
+                Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), positionX, positionY, perturbedSpeed.X, perturbedSpeed.Y, ModContent.ProjectileType<Rocky_Rounds_Proj>(), (int)(Projectile.damage * .4f), 0, Projectile.owner);
+            }
         }
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {

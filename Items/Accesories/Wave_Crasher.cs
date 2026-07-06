@@ -22,7 +22,7 @@ namespace Infernus.Items.Accesories
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetAttackSpeed(DamageClass.Melee) -= 0.15f;
+            player.GetAttackSpeed(DamageClass.Melee) += 0.08f;
         }
     }
 }

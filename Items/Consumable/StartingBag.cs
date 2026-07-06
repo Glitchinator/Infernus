@@ -34,8 +34,8 @@ namespace Infernus.Items.Consumable
             itemLoot.Add(ItemDropRule.Common(ItemID.BuilderPotion, 1, 2, 2));
             itemLoot.Add(ItemDropRule.Common(ItemID.RecallPotion, 1, 2, 2));
             itemLoot.Add(ItemDropRule.Common(ItemID.WormholePotion, 1, 2, 2));
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Tools.Magic9Ball>()));
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Tools.LevelEnabler>()));
+            //itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Tools.Magic9Ball>()));
+            //itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Tools.LevelEnabler>()));
         }
     }
 }

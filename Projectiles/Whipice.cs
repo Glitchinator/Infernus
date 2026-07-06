@@ -46,6 +46,7 @@ namespace Infernus.Projectiles
 
             Main.instance.LoadProjectile(Type);
             Texture2D texture = TextureAssets.Projectile[Type].Value;
+            
 
             Vector2 pos = list[0];
 

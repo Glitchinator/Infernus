@@ -14,7 +14,7 @@ namespace Infernus.Items.Weapon.Melee
 
         public override void SetDefaults()
         {
-            Item.damage = 58;
+            Item.damage = 38;
             Item.DamageType = DamageClass.Melee;
             Item.width = 30;
             Item.height = 32;
@@ -28,7 +28,7 @@ namespace Infernus.Items.Weapon.Melee
             Item.autoReuse = false;
             Item.noMelee = true;
             Item.shoot = ModContent.ProjectileType<Projectiles.Meteor_Flail>();
-            Item.shootSpeed = 14;
+            Item.shootSpeed = 0;
             Item.channel = true;
             Item.noUseGraphic = true;
         }

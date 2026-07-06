@@ -31,6 +31,7 @@ namespace Infernus.Items.Weapon.Ranged
             Item.noMelee = true;
             Item.shoot = ModContent.ProjectileType<Projectiles.Eye_Bounce>();
             Item.shootSpeed = 23f;
+            Item.useAmmo = AmmoID.Bullet;
         }
         public override Vector2? HoldoutOffset()
         {
@@ -44,6 +45,8 @@ namespace Infernus.Items.Weapon.Ranged
 			if (Collision.CanHit(position, 0, 0, position + muzzleOffset, 0, 0)) {
 				position += muzzleOffset;
 			}
-		}
+            type = ModContent.ProjectileType<Projectiles.Eye_Bounce>();
+
+        }
     }
 }

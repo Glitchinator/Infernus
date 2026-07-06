@@ -32,12 +32,13 @@ namespace Infernus.NPCs
             BannerItem = Item.BannerToItem(Banner);
             NPC.value = 40;
             AnimationType = NPCID.GiantBat;
+            NPC.npcSlots = 0.5f;
         }
         public override void OnSpawn(IEntitySource source)
         {
             if (NPC.downedPlantBoss == true)
             {
-                NPC.lifeMax = 1500;
+                NPC.lifeMax = 550;
                 NPC.life = NPC.lifeMax;
                 NPC.damage = 60;
                 NPC.knockBackResist = 0.2f;

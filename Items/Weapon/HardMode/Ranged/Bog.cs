@@ -19,13 +19,12 @@ namespace Infernus.Items.Weapon.HardMode.Ranged
 
         public override void SetDefaults()
         {
-            Item.damage = 420;
+            Item.damage = 475;
             Item.DamageType = DamageClass.Ranged;
             Item.width = 50;
             Item.height = 32;
             Item.useAnimation = 1;
             Item.useTime = 25;
-            Item.crit = 16;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 6.7f;
             Item.value = Item.buyPrice(0, 22, 50, 0);
@@ -39,10 +38,16 @@ namespace Infernus.Items.Weapon.HardMode.Ranged
             Item.noMelee = true;
             Item.shoot = ModContent.ProjectileType<Boulder_Cannon>();
             Item.shootSpeed = 22f;
+            Item.useAmmo = ItemID.Grenade;
+            Item.crit = 29;
         }
         public override Vector2? HoldoutOffset()
         {
             return new Vector2(-4, 0);
+        }
+        public override bool CanConsumeAmmo(Item ammo, Player player)
+        {
+            return Main.rand.NextFloat() >= .33f;
         }
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
@@ -64,7 +69,7 @@ namespace Infernus.Items.Weapon.HardMode.Ranged
                 {
                     SoundLimitBehavior = SoundLimitBehavior.IgnoreNew
                 });
-                Projectile.NewProjectileDirect(source, position, velocity, type, damage, knockback, player.whoAmI);
+                Projectile.NewProjectileDirect(source, position, velocity, ModContent.ProjectileType<Boulder_Cannon>(), damage, knockback, player.whoAmI);
                 cycle = 0;
             }
             return false;

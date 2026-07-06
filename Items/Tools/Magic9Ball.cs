@@ -23,12 +23,6 @@ namespace Infernus.Items.Tools
             Item.UseSound = SoundID.Item1;
             Item.rare = ItemRarityID.Master;
         }
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-            .AddTile(TileID.DemonAltar)
-            .Register();
-        }
         public override bool? UseItem(Player player)
         {
             if (player.GetModPlayer<InfernusPlayer>().Stress_Buff_2 == true)

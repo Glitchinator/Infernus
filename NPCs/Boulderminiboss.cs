@@ -58,7 +58,7 @@ namespace Infernus.NPCs
 
         public override void SetDefaults()
         {
-            NPC.lifeMax = 32000;
+            NPC.lifeMax = 28000;
             NPC.damage = 50;
             NPC.defense = 30;
             NPC.knockBackResist = 0.0f;
@@ -1402,6 +1402,7 @@ namespace Infernus.NPCs
             notExpertRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<Items.Weapon.HardMode.Melee.bould>(), 2));
             notExpertRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<Items.Weapon.HardMode.Ranged.Bog>(), 2));
             notExpertRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<Items.Weapon.HardMode.Summon.Whiprock>(), 2));
+            notExpertRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<Items.Materials.Cursed_Fragment>(), 3,2,5));
             notExpertRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<Items.Weapon.HardMode.Accessories.Wings>(), 2));
             notExpertRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<Items.Weapon.HardMode.Accessories.Corrupted_Veil>(), 2));
 
@@ -1410,25 +1411,6 @@ namespace Infernus.NPCs
         public override void BossLoot(ref string name, ref int potionType)
         {
             potionType = ItemID.GreaterHealingPotion;
-        }
-        public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)/* tModPorter Note: bossLifeScale -> balance (bossAdjustment is different, see the docs for details) */
-        {
-            NPC.damage = (int)(NPC.damage * 1.3f);
-            NPC.lifeMax = (NPC.lifeMax = 47000 * (int)balance);
-
-            if (Main.masterMode == true)
-            {
-                NPC.lifeMax = (NPC.lifeMax = 51000 * (int)balance);
-                NPC.life = (NPC.lifeMax = 51000 * (int)balance);
-                NPC.damage = ((NPC.damage / 2) * 3);
-            }
-            if (Main.getGoodWorld == true)
-            {
-                NPC.scale = 2f;
-                NPC.lifeMax = (NPC.lifeMax = 54000 * (int)balance);
-                NPC.life = (NPC.lifeMax = 54000 * (int)balance);
-                NPC.damage = ((NPC.damage / 10) * 13);
-            }
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {

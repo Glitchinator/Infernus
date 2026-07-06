@@ -27,6 +27,7 @@ namespace Infernus
         public Vector2 Haunted_Status = Vector2.Zero;
         public static NPC Haunted_NPC;
         public static int damage;
+        public static NPC Hooked_NPC;
 
         public override void ResetEffects(NPC npc)
         {
@@ -51,9 +52,9 @@ namespace Infernus
             for(int g = 0; g < gladius_count; g++)
             {
                 Vector2 Gladius_Debuff = Gladius_Stacks[g];
-                if(Gladius_Debuff.X % 20 == 0)
+                if(Gladius_Debuff.X % 60 == 0)
                 {
-                    Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), npc.Center, Vector2.Zero, ModContent.ProjectileType<Gladius_Exlos>(), 90, 4f, 0);
+                    Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), npc.Center, Vector2.Zero, ModContent.ProjectileType<Gladius_Exlos>(), 69, 4f, 0);
                 }
                 if(Gladius_Debuff.Y <= 0)
                 {
@@ -134,6 +135,10 @@ namespace Infernus
             if (Haunted_NPC == npc)
             {
                 modifiers.SourceDamage -= 0.3f;
+            }
+            if (Hooked_NPC == npc)
+            {
+                modifiers.ScalingBonusDamage += 4f;
             }
         }
     }

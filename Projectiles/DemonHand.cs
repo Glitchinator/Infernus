@@ -1,9 +1,11 @@
 ﻿using Infernus.Buffs;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -218,6 +220,79 @@ namespace Infernus.Projectiles
         }
         public override bool MinionContactDamage()
         {
+            return true;
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            //Vector2 armdir = Owner.Center - Projectile.Center;
+            //float rot = armdir.ToRotation();
+
+            //Vector2 p0 = Owner.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, rot + MathHelper.ToRadians(45f));
+
+            Texture2D chainTexture = (Texture2D)ModContent.Request<Texture2D>("Infernus/Projectiles/Meteor_Flail_Chain");
+
+            Player player = Main.player[Projectile.owner];
+
+            Vector2 p0 = player.MountedCenter;
+            Vector2 p2 = Projectile.Center;
+
+            // 2. Calculate Velocity-Based Control Point (P1)
+            Vector2 midPoint = (p0 + p2) / 2f;
+
+            // Default gravity drop when sitting still
+            Vector2 curveOffset = new Vector2(0, 30f);
+
+            // If moving, add drag curve trailing behind the velocity direction
+            if (Projectile.velocity.LengthSquared() > 0.1f)
+            {
+                // Vector pointing opposite to the flight path
+                Vector2 dragDirection = -Vector2.Normalize(Projectile.velocity);
+
+                // Scale drag intensity by speed (faster flight = deeper bow in the line)
+                float speedModifier = Projectile.velocity.Length() * 4f;
+
+                // Blend gravity and velocity drag
+                curveOffset += dragDirection * speedModifier;
+            }
+
+            Vector2 p1 = midPoint + curveOffset;
+
+            // 3. Draw the curved segments
+            Texture2D lineTexture = TextureAssets.FishingLine.Value; // Standard line texture
+            Color lineColor = Color.White; // Change to your preferred line color
+
+            Vector2 previousPoint = p0;
+            int segments = 16; // Higher number = smoother curve, lower = better performance
+
+            for (int i = 1; i <= segments; i++)
+            {
+                float t = (float)i / segments;
+
+                // The Quadratic Bezier Math
+                float u = 1 - t;
+                Vector2 currentPoint = (u * u * p0) + (2 * u * t * p1) + (t * t * p2);
+
+                // Calculate vector between this segment and the last one
+                Vector2 dist = currentPoint - previousPoint;
+                float rotation = (float)Math.Atan2(dist.Y, dist.X) - MathHelper.PiOver2;
+                float scaleY = dist.Length() / lineTexture.Height; // Stretch texture to reach next point
+
+                // Draw the segment
+                Main.EntitySpriteDraw(
+                    chainTexture,
+                    previousPoint - Main.screenPosition,
+                    null,
+                    lineColor,
+                    rotation,
+                    new Vector2(lineTexture.Width / 2f, 0), // Origin at top-center of texture
+                    new Vector2(1, scaleY),
+                    SpriteEffects.None,
+                    0
+                );
+
+                previousPoint = currentPoint;
+            }
+
             return true;
         }
     }

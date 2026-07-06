@@ -30,13 +30,14 @@ namespace Infernus.Items.Weapon.Ranged
             Item.shoot = ModContent.ProjectileType<Projectiles.honey>();
             Item.noUseGraphic = true;
             Item.shootSpeed = 12f;
+            Item.maxStack = 999;
+            Item.consumable = true;
         }
         public override void AddRecipes()
         {
-            CreateRecipe()
-            .AddIngredient(ModContent.ItemType<Cement>(), 1)
-            .AddIngredient(ItemID.BeeWax, 12)
-            .AddIngredient(ItemID.Stinger, 5)
+            CreateRecipe(60)
+            .AddIngredient(ItemID.BeeWax, 4)
+            .AddIngredient(ItemID.Stinger, 2)
             .AddTile(TileID.Anvils)
             .Register();
         }

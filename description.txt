@@ -1,9 +1,9 @@
 
 Infernus Mod is a major content mod that adds a multitude of new and unique items, enemies, bosses, mechanics, events and more!
 
-Infernus Mod is 90% multiplayer compatible (expect bugs if you do play) and it is cross content compatible.
+Infernus Mod is 90% multiplayer compatible (expect bugs if you do play).
 
-What Infernus offers:
+What Infernus offers: - 2 items
 * 260 New Items - including new armor sets, weapons for each class, accessories, new materials and more.
 * 1 New Difficulty - Heresy, increases difficulty and enables Stress mechanic.
 * 6 New Bosses - every boss has it's own AI, loot, treasure bag with unique expert items.

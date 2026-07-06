@@ -1,11 +1,14 @@
 ﻿using Infernus.Buffs;
+using Infernus.Items.Accesories;
 using Infernus.NPCs;
+using Infernus.Projectiles;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Infernus
@@ -30,6 +33,17 @@ namespace Infernus
             if (item.type == ItemID.ShadowFlameHexDoll)
             {
                 item.damage = 44;
+            }
+            if (item.type == ItemID.Grenade)
+            {
+                item.ammo = item.type;
+            }
+        }
+        public override void PickAmmo(Item weapon, Item ammo, Player player, ref int type, ref float speed, ref StatModifier damage, ref float knockback)
+        {
+            if (ammo.type == ItemID.Grenade)
+            {
+                type = ProjectileID.Grenade;
             }
         }
         public override void ModifyShootStats(Item item, Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
@@ -83,15 +97,24 @@ namespace Infernus
                     }
                 }
             }
-            if (item.type == ItemID.ManaPotion || item.type == ItemID.LesserManaPotion || item.type == ItemID.GreaterManaPotion || item.type == ItemID.SuperManaPotion)
+            if (item.type == ItemID.ManaPotion || item.type == ItemID.LesserManaPotion || item.type == ItemID.GreaterManaPotion || item.type == ItemID.SuperManaPotion || item.type == ItemID.StrangeBrew)
             {
-                if (player.GetModPlayer<InfernusPlayer>().Ice_Banner == true)
+                if (player.GetModPlayer<InfernusPlayer>().Ice_Scroll == true)
                 {
                     player.AddBuff(ModContent.BuffType<Ice_Scroll_Buff>(), 480);
                 }
                 if (player.GetModPlayer<InfernusPlayer>().Ice_Banner == true)
                 {
                     player.AddBuff(ModContent.BuffType<Ice_Banner_Buff>(), 480);
+                }
+                if (player.GetModPlayer<InfernusPlayer>().Squid_Sroll == true && player.GetModPlayer<InfernusPlayer>().Squid_Scroll_Amount >= 10)
+                {
+                    Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<Magic_Ink_Typhoon>(), 25, 2f);
+                    player.GetModPlayer<InfernusPlayer>().Squid_Scroll_Amount = 0;
+                }
+                if (player.GetModPlayer<InfernusPlayer>().Demonic_Script == true)
+                {
+                    player.Hurt(PlayerDeathReason.ByCustomReason(NetworkText.FromLiteral(player.name + " was consumed by demonic energy.")), 30, 0, false, false, -1, false, 1f, 1f, 0f);
                 }
             }
 
@@ -157,10 +180,6 @@ namespace Infernus
             if (item.type == ItemID.TopazRobe)
             {
                 tooltips.Add(new(Mod, "Gem Robe Combo", "Topaz Staff costs 0 mana"));
-            }
-            if (item.type == ItemID.WetBomb)
-            {
-                tooltips.Add(new(Mod, "Angler", "Buy more from the demolitionist"));
             }
         }
     }

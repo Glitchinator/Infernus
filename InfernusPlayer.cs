@@ -248,6 +248,8 @@ namespace Infernus
 
         public bool Chlorophyte_Script = false;
 
+        public bool Cultist_Voodoo_Doll = false;
+
         public override void ModifyNursePrice(NPC nurse, int health, bool removeDebuffs, ref int price)
         {
             if (Player.statLife < Player.statLifeMax)
@@ -455,6 +457,21 @@ namespace Infernus
                 Deceit_Cloak_Time += 90;
             }
         }
+        public override bool CanHitNPC(NPC target)
+        {
+            if (target.type == NPCID.CultistArcherBlue || target.type == NPCID.CultistDevote)
+            {
+                if (Cultist_Voodoo_Doll == true)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
         public override bool Shoot(Item item, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             if (Ink_Cartridge == true && item.DamageType == DamageClass.Ranged)
@@ -544,7 +561,7 @@ namespace Infernus
             }
             if (Phantom_Blade == true && hit.DamageType == DamageClass.Melee)
             {
-                Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), target.Center.X, target.Center.Y * 1.35f, Main.rand.Next(-1, 1), Main.rand.Next(-20, 10), ModContent.ProjectileType<Projectiles.Phantom>(), (int)(damageDone * 0.5f), 0, 0);
+                target.AddBuff(ModContent.BuffType<Phantom_Blade_Debuff>(), 120);
             }
             /*
             if (Ancient_Whiphead == true && hit.DamageType == DamageClass.SummonMeleeSpeed)
@@ -628,7 +645,7 @@ namespace Infernus
                 }
                 Plasma_Splash_Timer = 20;
             }
-            if (Squid_Sroll == true && hit.DamageType == DamageClass.Magic && (Main.rand.Next(10) < 1))
+            if (Squid_Sroll == true && hit.DamageType == DamageClass.Magic && (Main.rand.Next(8) < 1))
             {
                 Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), target.Center.X, target.Center.Y, Main.rand.Next(-10, 11), Main.rand.Next(-8, -5), ModContent.ProjectileType<Squid_Scroll_Pickup>(), (int)(damageDone * 0.5f), 2f, 0);
             }
@@ -644,11 +661,6 @@ namespace Infernus
         */
         public override void GetHealMana(Item item, bool quickHeal, ref int healValue)
         {
-            if (Squid_Sroll == true && Squid_Scroll_Amount >= 10)
-            {
-                Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<Magic_Ink_Typhoon>(), 25, 2f);
-                Squid_Scroll_Amount = 0;
-            }
             if (Demonic_Script == true)
             {
                 Player.Hurt(PlayerDeathReason.ByCustomReason(NetworkText.FromLiteral(Player.name + " was consumed by demonic energy.")), 30, 0,false,false, -1,false, 1f, 1f, 0f);
@@ -693,6 +705,14 @@ namespace Infernus
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
+            /*
+            if (target.type == NPCID.CultistArcherBlue)
+            {
+                modifiers.;
+                modifiers.DisableKnockback();
+            }
+            */
+
             if(NPC_Bleeding == true)
             {
                 target.AddBuff(ModContent.BuffType<Buffs.Bleeding_Debuff>(), 180);
@@ -735,7 +755,6 @@ namespace Infernus
         {
             Stress_Max2 = DefaultStress_Max;
         }
-
         public override void UpdateDead()
         {
             Stress_Current = 0;
@@ -796,7 +815,7 @@ namespace Infernus
 
             if (Mech_Equipped == true)
             {
-                float maxDetectRadius = 400f;
+                float maxDetectRadius = 700f;
                 float projSpeed = 19f;
                 NPC closestNPC = FindClosestNPC(maxDetectRadius);
                 if (closestNPC == null)
@@ -805,9 +824,9 @@ namespace Infernus
                     return;
                 }
                 Mech_Timer++;
-                if (Mech_Timer >= 60)
+                if (Mech_Timer >= 40)
                 {
-                    int x = Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Player.Center, (closestNPC.Center - Player.Center).SafeNormalize(Vector2.Zero) * projSpeed, ModContent.ProjectileType<Lazar>(), 60, 6f, Main.myPlayer);
+                    int x = Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Player.Center, (closestNPC.Center - Player.Center).SafeNormalize(Vector2.Zero) * projSpeed, ModContent.ProjectileType<Lazar>(), 80, 9f, Main.myPlayer);
                     Main.projectile[x].DamageType = DamageClass.Generic;
                     Mech_Timer = 0;
                 }
@@ -1098,6 +1117,7 @@ namespace Infernus
             chloro_growth = false;
             Manic_Flash = false;
             Chlorophyte_Script = false;
+            Cultist_Voodoo_Doll = false;
 
             if (Player.controlRight && Player.releaseRight && Player.doubleTapCardinalTimer[DashRight] < 15)
             {

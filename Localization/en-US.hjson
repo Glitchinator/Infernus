@@ -310,6 +310,16 @@ Mods: {
 				DisplayName: Manic_ Flash_ Buff
 				Description: Mods.Infernus.Buffs.Manic_Flash_Buff.Description
 			}
+
+			Phantom_Blade_Debuff: {
+				DisplayName: Phantom_ Blade_ Debuff
+				Description: Mods.Infernus.Buffs.Phantom_Blade_Debuff.Description
+			}
+
+			Hook_Cooldown: {
+				DisplayName: Hook_ Cooldown
+				Description: Mods.Infernus.Buffs.Hook_Cooldown.Description
+			}
 		}
 
 		Items: {
@@ -469,12 +479,12 @@ Mods: {
 			Leggings.DisplayName: Aeritite Leggings
 
 			BeetleBait: {
-				DisplayName: Storm Bait
+				DisplayName: Alluring Flesh
 				Tooltip:
 					'''
 					Food for a hungry beast
 					Summons Serphious
-					Must be in ocean biome
+					Must be in desert
 					'''
 			}
 
@@ -857,12 +867,20 @@ Mods: {
 
 			bronzesword: {
 				DisplayName: Hellfire Flayer
-				Tooltip: ""
+				Tooltip:
+					'''
+					Hitting an enemy stores energy in the blade
+					Right click to  release the energy in the form of slashes
+					'''
 			}
 
 			Coralcronk: {
 				DisplayName: Seashine Claymore
-				Tooltip: Shoots short ranged shells that fragment as they fly
+				Tooltip:
+					'''
+					Hitting an enemy stores energy in the blade
+					Right click to  release the energy in the form of seashells
+					'''
 			}
 
 			EarthShock.DisplayName: Earthquake
@@ -882,7 +900,15 @@ Mods: {
 			}
 
 			Frisbe.DisplayName: Frisbe
-			golemsword.DisplayName: Brartic Sword
+
+			golemsword: {
+				DisplayName: Brartic Sword
+				Tooltip:
+					'''
+					Hitting an enemy stores energy in the blade
+					Right click to  release the energy in the form of multiple slashes
+					'''
+			}
 
 			HolyRam: {
 				DisplayName: The Ninth Annihilator
@@ -896,7 +922,11 @@ Mods: {
 
 			lumsword: {
 				DisplayName: Luminite Sword
-				Tooltip: A blade that cuts multiple rifts when swung
+				Tooltip:
+					'''
+					Hitting an enemy stores energy in the blade
+					Right click to  release the energy in the form of multiple rift slashes
+					'''
 			}
 
 			Scythe: {
@@ -1003,8 +1033,15 @@ Mods: {
 			}
 
 			SuperShredder: {
-				DisplayName: Super Shredder
-				Tooltip: Doomguy's favorite
+				DisplayName: Super Shotgun
+				Tooltip:
+					'''
+					Left click performs a powerful shotgun blast
+					Right Click to shoot a hook that impales into enemies
+					Once the hook impales a target, the player gets pulled towards the target
+					Shots deal more damage to hooked enemies
+					Doomguy's favorite
+					'''
 			}
 
 			TommyGun: {
@@ -1218,12 +1255,32 @@ Mods: {
 
 			BoldnBash: {
 				DisplayName: Meteor Masher
-				Tooltip: Throw out a flail which spins around the player based on the cursor position
+				Tooltip:
+					'''
+					Throw out a flail, when spinning control how far it goes based on your cursor
+					When it reaches full range, it ignites, dealing 2x damage
+					'''
 			}
 
 			ChainWhip.DisplayName: Aeritite Mace
-			EqualBlade.DisplayName: Equite Saber
-			Fire.DisplayName: Flame Saber
+
+			EqualBlade: {
+				DisplayName: Equite Saber
+				Tooltip:
+					'''
+					Hitting an enemy stores energy in the blade
+					Right click to  release the energy in the form of multiple slashes
+					'''
+			}
+
+			Fire: {
+				DisplayName: Flame Saber
+				Tooltip:
+					'''
+					Hitting an enemy stores energy in the blade
+					Right click to  release the energy in the form of multiple Fire Bolts
+					'''
+			}
 
 			Hatchet: {
 				DisplayName: Darvyle's Hatchet of Might
@@ -1248,7 +1305,15 @@ Mods: {
 				Tooltip: shoots a silhouette of the flail
 			}
 
-			Seashellsword.DisplayName: Seashell Sword
+			Seashellsword: {
+				DisplayName: Seashell Saber
+				Tooltip:
+					'''
+					Hitting an enemy stores energy in the blade
+					Right click to  release the energy in the form of multiple water balls
+					'''
+			}
+
 			Skull_Yoyo.DisplayName: Skull Throw
 
 			SkullBasher: {
@@ -1892,8 +1957,8 @@ Mods: {
 				Tooltip:
 					'''
 					Increases melee speed by 10%
-					Increases melee damage by 10%
-					Blade hits cojure souls from below
+					Increases melee damage by 12%
+					Melee hits curse enemies making them take damage over time
 					'''
 				DisplayName: Phantom Blade
 			}
@@ -2145,7 +2210,7 @@ Mods: {
 
 			Wave_Crasher: {
 				DisplayName: Wave Crasher
-				Tooltip: Reduces melee attack speed by 15%
+				Tooltip: Increases melee attack speed by 8%
 			}
 
 			Crystal_String: {
@@ -2379,6 +2444,26 @@ Mods: {
 					Increases magic damage by 35% and regen by 12 when above 70% of maximum
 					Increases magic damage by 20%  and regen by 8 when above 50% of maximum
 					'''
+			}
+
+			Cultist_Voodoo_Doll: {
+				DisplayName: Cultist Voodoo Doll
+				Tooltip: `You are a terrible person`
+			}
+
+			Cursed_Fragment: {
+				DisplayName: Cursed Fragment
+				Tooltip: ""
+			}
+
+			Martian_Plasma_Core: {
+				DisplayName: Martian Plasma Core
+				Tooltip: ""
+			}
+
+			Buzzsaw: {
+				DisplayName: Buzzsaw
+				Tooltip: ""
 			}
 		}
 
@@ -2661,6 +2746,18 @@ Mods: {
 			Shadowflame_Splash.DisplayName: Shadowflame_ Splash
 			Manic_Flash_Cyclone.DisplayName: Manic_ Flash_ Cyclone
 			Enchanted_Magic.DisplayName: Enchanted_ Magic
+			Global_Energy_Sword.DisplayName: Global_ Energy_ Sword
+			Starfish_Yoyo_Shot.DisplayName: Starfish_ Yoyo_ Shot
+			Meteor_Flail_Explosion.DisplayName: Meteor_ Flail_ Explosion
+			Equite_Sword_Energy.DisplayName: Equite_ Sword_ Energy
+			Fire_Sword_Energy.DisplayName: Fire_ Sword_ Energy
+			Seashell_Energy.DisplayName: Seashell_ Energy
+			Super_Shotgun_Hook.DisplayName: Super_ Shotgun_ Hook
+			Serphious_Sand_Gyser.DisplayName: Serphious_ Sand_ Gyser
+			Boulder_Cast.DisplayName: Boulder_ Cast
+			Boulder_Energy_Slash.DisplayName: Boulder_ Energy_ Slash
+			Scorcher_Flame.DisplayName: Scorcher_ Flame
+			Buzzsaw_Flail.DisplayName: Buzzsaw_ Flail
 		}
 
 		NPCs: {
@@ -2670,8 +2767,8 @@ Mods: {
 			Boulder_Corpse.DisplayName: Stoned Corpse
 			Boulder_Golem.DisplayName: Mossy Golem
 			Boulder_Slime.DisplayName: Spry Stone
-			Boulderminiboss.DisplayName: Corrupted Husk
-			Calypsical.DisplayName: King Calypsical
+			Boulderminiboss.DisplayName: Corrusk
+			Calypsical.DisplayName: Calypsical
 			Chorus_Plant.DisplayName: Chorus Plant
 			Chorus_Plant_Arm.DisplayName: Veil Breaker Shield
 			Cursed_Wanderer.DisplayName: Cursed Wanderer
@@ -2682,12 +2779,16 @@ Mods: {
 			Ruderibus.DisplayName: Ruderibus
 			Ruderibus_Hand.DisplayName: Cryonic Clasper
 			Ruderibus_Receiver.DisplayName: Ruderibus's Receivers
-			Shark.DisplayName: Serphious
+			Shark.DisplayName: Serphious Old
 			ShellPile.DisplayName: Shell Slime
 			TemporalSquid.DisplayName: Temporal Glow Squid
 			Yuletideelf.DisplayName: Yuletide Elf
 			Ruderibus_Gas_Mine.DisplayName: Icy Gas Mine
 			Boulder_Beetle_MiniBoss.DisplayName: Boulder Beetle
+			Serphious.DisplayName: Serphious NEW
+			Lava_Boulder.DisplayName: Scorcher
+			Boulder_Cloud_Minion.DisplayName: Crag Crasher
+			Boulder_Beetle_MiniBoss2.DisplayName: Boulder Beater
 		}
 
 		BossChecklistIntegration: {
