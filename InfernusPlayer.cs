@@ -790,6 +790,9 @@ namespace Infernus
         }
         public override void PostUpdateMiscEffects()
         {
+            int nuy = (int)Main.worldSurface;
+            string g = nuy.ToString();
+            Main.NewText(g, 239, 106, 15);
             if (Squid_Sroll == true && Squid_Scroll_Amount >= 10)
             {
                 if(Main.rand.NextBool(12))

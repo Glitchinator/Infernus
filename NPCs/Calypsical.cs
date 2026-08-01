@@ -22,7 +22,7 @@ namespace Infernus.NPCs
     public class Calypsical : ModNPC
     {
         private Player player;
-        private float speed;
+        private float speed = 12f;
         private int damage;
         public static readonly Color Calypsical_Voice = new(232, 200, 125);
         public static readonly Color Dialogue_Skip = new(118, 207, 89);
@@ -105,8 +105,8 @@ namespace Infernus.NPCs
             if (second_phase == true)
             {
                 Music = MusicLoader.GetMusicSlot("Infernus/Music/Divine_Fight");
-                First_Phase_Timer = 9000;
-                if (First_Phase_Timer == 9000 && Check_pos == false)
+                First_Phase_Timer = -10;
+                if (Check_pos == false)
                 {
                     Second_Phase_Timer++;
                 }
@@ -128,6 +128,9 @@ namespace Infernus.NPCs
                 NPC.velocity.X = NPC.velocity.X * 0.988f;
                 NPC.velocity.Y = NPC.velocity.Y * 0.988f;
             }
+
+            string g = Check_pos.ToString();
+            Main.NewText(g, 239, 106, 15);
 
             {
                 if (Move_Location == 0)
@@ -154,11 +157,53 @@ namespace Infernus.NPCs
                     Move_X = -550;
                     Move_Y = 0;
                 }
+                if (Move_Location == 4)
+                {
+                    // teleport down left
+                    Move_X = 500;
+                    Move_Y = 700;
+                }
+                if (Move_Location == 5)
+                {
+                    // teleport down right
+                    Move_X = -500;
+                    Move_Y = 700;
+                }
+                if (Move_Location == 6)
+                {
+                    // teleport up left
+                    Move_X = 500;
+                    Move_Y = -400;
+                }
+                if (Move_Location == 7)
+                {
+                    // teleport up right
+                    Move_X = -500;
+                    Move_Y = -400;
+                }
+                if (Move_Location == 8)
+                {
+                    // teleport down left (up above)
+                    Move_X = -500;
+                    Move_Y = -700;
+                }
+                if (Move_Location == 9)
+                {
+                    // gf
+                    Move_X = 0;
+                    Move_Y = 0;
+                }
+                if (Move_Location == 10)
+                {
+                    // teleport up center
+                    Move_X = 0;
+                    Move_Y = -450;
+                }
 
 
                 Move(new Vector2(Move_X, Move_Y));
 
-                if (Check_pos == false)
+                if (Check_pos == false && second_phase == false)
                 {
                     First_Phase_Timer++;
                 }
@@ -189,7 +234,13 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 300)
                 {
-                    Move_Location = 1;
+                    Check_pos = true;
+                    Move_Location = 9;
+                }
+                if(First_Phase_Timer == 301)
+                {
+                    NPC.velocity.X = 0;
+                    NPC.velocity.Y = 0;
                     Down_Sweep();
                 }
                 if (First_Phase_Timer == 380)
@@ -207,18 +258,8 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 626)
                 {
-                    if (player.velocity.X > 0)
-                    {
-                        Move_Location = 2;
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        Move_Location = 3;
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        Move_Location = 2;
-                    }
+                    Move_Location = 9;
+                    Check_pos = true;
                 }
                 if (First_Phase_Timer == 630)
                 {
@@ -232,18 +273,8 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 896)
                 {
-                    if (player.velocity.X > 0)
-                    {
-                        Teleport_Close_Left();
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        Teleport_Close_Right();
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        Teleport_Close_Left();
-                    }
+                    Move_Location = 9;
+                    Check_pos = true;
                 }
                 if (First_Phase_Timer == 900)
                 {
@@ -261,7 +292,13 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 1450)
                 {
-                    Teleport_Down_Center();
+                    Check_pos = true;
+                    Move_Location = 9;
+                }
+                if(First_Phase_Timer == 1451)
+                {
+                    NPC.velocity.X = 0;
+                    NPC.velocity.Y = 0;
                     Down_Sweep();
                 }
                 if (First_Phase_Timer == 1550)
@@ -585,7 +622,13 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 12001)
                 {
-                    Teleport_Down_Left();
+                    Check_pos = true;
+                    Move_Location = 4;
+                }
+                if (First_Phase_Timer == 12002)
+                {
+                    NPC.velocity.X = 0;
+                    NPC.velocity.Y = -20;
                 }
                 if (First_Phase_Timer == 12011)
                 {
@@ -625,7 +668,13 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 12101)
                 {
-                    Teleport_Down_Right();
+                    Check_pos = true;
+                    Move_Location = 8;
+                }
+                if (First_Phase_Timer == 12102)
+                {
+                    NPC.velocity.X = 0;
+                    NPC.velocity.Y = 20;
                 }
                 if (First_Phase_Timer == 12111)
                 {
@@ -665,7 +714,12 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 12201)
                 {
-                    Teleport_Down_Center();
+                    Move_Location = 1;
+                    Check_pos = true;
+                    
+                }
+                if (First_Phase_Timer == 12202)
+                {
                     Dash();
                 }
                 if (First_Phase_Timer == 12221)
@@ -698,18 +752,8 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 13001)
                 {
-                    if (player.velocity.X > 0)
-                    {
-                        Teleport_Close_Left();
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        Teleport_Close_Right();
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        Teleport_Close_Left();
-                    }
+                    Move_Location = 9;
+                    Check_pos = true;
                 }
                 if (First_Phase_Timer == 13011)
                 {
@@ -737,7 +781,13 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 14001)
                 {
-                    Teleport_Up_Left();
+                    Check_pos = true;
+                    Move_Location = 6;
+                }
+                if (First_Phase_Timer == 14002)
+                {
+                    NPC.velocity.X = -20;
+                    NPC.velocity.Y = 0;
                 }
                 if (First_Phase_Timer == 14011)
                 {
@@ -769,7 +819,13 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 14081)
                 {
-                    Teleport_Up_Right();
+                    Check_pos = true;
+                    Move_Location = 7;
+                }
+                if (First_Phase_Timer == 14082)
+                {
+                    NPC.velocity.X = 20;
+                    NPC.velocity.Y = 0;
                 }
                 if (First_Phase_Timer == 14091)
                 {
@@ -801,7 +857,13 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 14161)
                 {
-                    Teleport_Up_Left();
+                    Check_pos = true;
+                    Move_Location = 6;
+                }
+                if (First_Phase_Timer == 14162)
+                {
+                    NPC.velocity.X = -20;
+                    NPC.velocity.Y = 0;
                 }
                 if (First_Phase_Timer == 14181)
                 {
@@ -825,18 +887,11 @@ namespace Infernus.NPCs
                 }
                 if (First_Phase_Timer == 14241)
                 {
-                    if (player.velocity.X > 0)
-                    {
-                        Teleport_Close_Left();
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        Teleport_Close_Right();
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        Teleport_Close_Left();
-                    }
+                    Move_Location = 9;
+                    Check_pos = true;
+                }
+                if (First_Phase_Timer == 14242)
+                {
                     NPC.velocity.X = 0;
                     NPC.velocity.Y = 0;
                 }
@@ -895,18 +950,8 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 86)
                 {
-                    if (player.velocity.X > 0)
-                    {
-                        Teleport_Close_Left();
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        Teleport_Close_Right();
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        Teleport_Close_Left();
-                    }
+                    Check_pos = true;
+                    Move_Location = 9;
                 }
                 if (Second_Phase_Timer == 90)
                 {
@@ -949,18 +994,8 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 376)
                 {
-                    if (player.velocity.X > 0)
-                    {
-                        Teleport_Close_Left();
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        Teleport_Close_Right();
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        Teleport_Close_Left();
-                    }
+                    Check_pos = true;
+                    Move_Location = 9;
                 }
                 if (Second_Phase_Timer == 380)
                 {
@@ -969,18 +1004,8 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 400)
                 {
-                    if (player.velocity.X > 0)
-                    {
-                        Teleport_Down_Left();
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        Teleport_Down_Right();
-                    }
-                    else
-                    {
-                        Teleport_Down_Center();
-                    }
+                    Check_pos = true;
+                    Move_Location = 9;
                     // Down_Sweep();
                 }
                 if (Second_Phase_Timer == 420)
@@ -990,18 +1015,8 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 496)
                 {
-                    if (player.velocity.X > 0)
-                    {
-                        Teleport_Close_Left();
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        Teleport_Close_Right();
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        Teleport_Close_Left();
-                    }
+                    Check_pos = true;
+                    Move_Location = 9;
                 }
                 if (Second_Phase_Timer == 500)
                 {
@@ -1010,18 +1025,11 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 600)
                 {
-                    if (player.velocity.X > 0)
-                    {
-                        Teleport_Down_Left();
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        Teleport_Down_Right();
-                    }
-                    else
-                    {
-                        Teleport_Down_Center();
-                    }
+                    Check_pos = true;
+                    Move_Location = 9;
+                }
+                if(Second_Phase_Timer == 601)
+                {
                     Down_Sweep();
                 }
                 if (Second_Phase_Timer == 640)
@@ -1108,9 +1116,8 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 11001)
                 {
-                    Teleport_Up_Center();
-                    NPC.velocity.Y = 0;
-                    NPC.velocity.X = 0;
+                    Move_Location = 10;
+                    Check_pos = true;
                 }
                 if (Second_Phase_Timer == 11012)
                 {
@@ -1143,9 +1150,8 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 11082)
                 {
-                    Teleport_Up_Center();
-                    NPC.velocity.Y = 0;
-                    NPC.velocity.X = 0;
+                    Move_Location = 1;
+                    Check_pos = true;
                 }
                 if (Second_Phase_Timer == 11093)
                 {
@@ -1178,9 +1184,8 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 11163)
                 {
-                    Teleport_Up_Center();
-                    NPC.velocity.Y = 0;
-                    NPC.velocity.X = 0;
+                    Move_Location = 10;
+                    Check_pos = true;
                 }
                 if (Second_Phase_Timer == 11174)
                 {
@@ -1218,18 +1223,8 @@ namespace Infernus.NPCs
 
                 if (Second_Phase_Timer == 13001)
                 {
-                    if (player.velocity.X > 0)
-                    {
-                        Teleport_Close_Left();
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        Teleport_Close_Right();
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        Teleport_Close_Left();
-                    }
+                    Check_pos = true;
+                    Move_Location = 9;
                 }
                 if (Second_Phase_Timer == 13011)
                 {
@@ -1261,7 +1256,8 @@ namespace Infernus.NPCs
 
                 if (Second_Phase_Timer == 12001)
                 {
-                    Teleport_Down_Left();
+                    Move_Location = 4;
+                    Check_pos = true;
                 }
                 if (Second_Phase_Timer == 12011)
                 {
@@ -1301,7 +1297,8 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 12101)
                 {
-                    Teleport_Down_Right();
+                    Move_Location = 5;
+                    Check_pos = true;
                 }
                 if (Second_Phase_Timer == 12111)
                 {
@@ -1341,7 +1338,11 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 12201)
                 {
-                    Teleport_Down_Center();
+                    Check_pos = true;
+                    Move_Location = 1;
+                }
+                if(Second_Phase_Timer == 12202)
+                {
                     Dash();
                 }
                 if (Second_Phase_Timer == 12211)
@@ -1391,7 +1392,8 @@ namespace Infernus.NPCs
 
                 if (Second_Phase_Timer == 14001)
                 {
-                    Teleport_Up_Left();
+                    Move_Location = 6;
+                    Check_pos = true;
                 }
                 if (Second_Phase_Timer == 14021)
                 {
@@ -1407,7 +1409,8 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 14081)
                 {
-                    Teleport_Up_Right();
+                    Move_Location = 7;
+                    Check_pos = true;
                 }
                 if (Second_Phase_Timer == 14101)
                 {
@@ -1423,7 +1426,8 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 14161)
                 {
-                    Teleport_Up_Left();
+                    Move_Location = 6;
+                    Check_pos = true;
                 }
                 if (Second_Phase_Timer == 14181)
                 {
@@ -1439,18 +1443,8 @@ namespace Infernus.NPCs
                 }
                 if (Second_Phase_Timer == 14241)
                 {
-                    if (player.velocity.X > 0)
-                    {
-                        Teleport_Close_Left();
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        Teleport_Close_Right();
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        Teleport_Close_Left();
-                    }
+                    Check_pos = true;
+                    Move_Location = 9;
                 }
                 if (Second_Phase_Timer == 14243)
                 {
@@ -1652,19 +1646,30 @@ namespace Infernus.NPCs
                 return;
             }
             player = Main.player[NPC.target];
-            speed = 14f;
             Vector2 moveTo = player.Center + offset;
             Vector2 move = moveTo - NPC.Center;
             float magnitude = Magnitude(move);
-            if (magnitude <= 50f)
+            float turnResistance = 21f;
+            if (Move_Location != 0)
+            {
+                speed += 0.2f;
+            }
+            if (Move_Location == 9 && magnitude <= 400f)
             {
                 Check_pos = false;
+                Move_Location = 0;
+                speed = 12f;
+            }
+            if (magnitude <= 150f)
+            {
+                Check_pos = false;
+                Move_Location = 0;
+                speed = 12f;
             }
             if (magnitude > speed)
             {
                 move *= speed / magnitude;
             }
-            float turnResistance = 40f;
             move = (NPC.velocity * turnResistance + move) / (turnResistance + 1f);
             magnitude = Magnitude(move);
             if (magnitude > speed)
@@ -1966,20 +1971,62 @@ namespace Infernus.NPCs
         {
             if (NPC.HasValidTarget && Main.netMode != NetmodeID.MultiplayerClient)
             {
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(100f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(200f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(300f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(400f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(500f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(600f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(700f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-100f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-200f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-300f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-400f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-500f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-600f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-700f, 800f), new Vector2(0f, Main.rand.Next(new[] { -5f, -7f, -10f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                var proj = ModContent.ProjectileType<Holy_Shot>();
+                var damage = 33;
+                //top
+                Death_Rings();
+                Death_Rings_Big();
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(100f, -1100f), new Vector2(0f, Main.rand.Next(new[] { 3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(200f, -1100f), new Vector2(0f, Main.rand.Next(new[] { 3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(300f, -1100f), new Vector2(0f, Main.rand.Next(new[] { 3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(400f, -1100f), new Vector2(0f, Main.rand.Next(new[] { 3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(500f, -1100f), new Vector2(0f, Main.rand.Next(new[] { 3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(600f, -1100f), new Vector2(0f, Main.rand.Next(new[] { 3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(700f, -1100f), new Vector2(0f, Main.rand.Next(new[] { 3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-100f, -1100f), new Vector2(0f, Main.rand.Next(new[] { 3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-200f, -1100f), new Vector2(0f, Main.rand.Next(new[] {3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-300f, -1100f), new Vector2(0f, Main.rand.Next(new[] {3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-400f, -1100f), new Vector2(0f, Main.rand.Next(new[] {3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-500f, -1100f), new Vector2(0f, Main.rand.Next(new[] {3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-600f, -1100f), new Vector2(0f, Main.rand.Next(new[] {3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-700f, -1100f), new Vector2(0f, Main.rand.Next(new[] {3f, 5f, 7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                //bottom
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(100f, 1100f), new Vector2(0f, Main.rand.Next(new[] { -3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(200f, 1100f), new Vector2(0f, Main.rand.Next(new[] { -3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(300f, 1100f), new Vector2(0f, Main.rand.Next(new[] { -3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(400f, 1100f), new Vector2(0f, Main.rand.Next(new[] { -3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(500f, 1100f), new Vector2(0f, Main.rand.Next(new[] { -3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(600f, 1100f), new Vector2(0f, Main.rand.Next(new[] { -3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(700f, 1100f), new Vector2(0f, Main.rand.Next(new[] { -3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-100f, 1100f), new Vector2(0f, Main.rand.Next(new[] { -3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-200f, 1100f), new Vector2(0f, Main.rand.Next(new[] { -3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-300f, 1100f), new Vector2(0f, Main.rand.Next(new[] {-3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-400f, 1100f), new Vector2(0f, Main.rand.Next(new[] {-3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-500f, 1100f), new Vector2(0f, Main.rand.Next(new[] {-3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-600f, 1100f), new Vector2(0f, Main.rand.Next(new[] {-3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-700f, 1100f), new Vector2(0f, Main.rand.Next(new[] {-3f, -5f, -7f })), ModContent.ProjectileType<Holy_Shot>(), 33, NPC.whoAmI);
+                // right
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { 75f, 150f, 200f }) + 1200f, 420f), new Vector2(Main.rand.Next(new[] { -3f, -5f, -7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { 75f, 150f, 200f }) + 1200f, 280f), new Vector2(Main.rand.Next(new[] { -3f, -5f, -7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { 75f, 150f, 200f }) + 1200f, 210f), new Vector2(Main.rand.Next(new[] { -3f, -5f, -7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { 75f, 150f, 200f }) + 1200f, 140f), new Vector2(Main.rand.Next(new[] { -3f, -5f, -7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { 75f, 150f, 200f }) + 1200f, 70f), new Vector2(Main.rand.Next(new[] { -3f, -5f, -7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { 75f, 150f, 200f }) + 1200f, 0f), new Vector2(Main.rand.Next(new[] { -3f, -5f, -7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { 75f, 150f, 200f }) + 1200f, -140f), new Vector2(Main.rand.Next(new[] { -3f, -5f, -7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { 75f, 150f, 200f }) + 1200f, -210f), new Vector2(Main.rand.Next(new[] { -3f, -5f, -7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { 75f, 150f, 200f }) + 1200f, -280f), new Vector2(Main.rand.Next(new[] { -3f, -5f, -7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { 75f, 150f, 200f }) + 1200f, -420f), new Vector2(Main.rand.Next(new[] { -3f, -5f, -7f }), 0f), proj, damage, NPC.whoAmI);
+                //left
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { -75f, -150f, -200f }) - 1200f, 420f), new Vector2(Main.rand.Next(new[] { 3f, 5f, 7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { -75f, -150f, -200f }) - 1200f, 280f), new Vector2(Main.rand.Next(new[] { 3f, 5f, 7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { -75f, -150f, -200f }) - 1200f, 210f), new Vector2(Main.rand.Next(new[] { 3f, 5f, 7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { -75f, -150f, -200f }) - 1200f, 140f), new Vector2(Main.rand.Next(new[] {3f, 5f, 7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { -75f, -150f, -200f }) - 1200f, 70f), new Vector2(Main.rand.Next(new[] {3f, 5f, 7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { -75f, -150f, -200f }) - 1200f, 0f), new Vector2(Main.rand.Next(new[] {3f, 5f, 7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { -75f, -150f, -200f }) - 1200f, -140f), new Vector2(Main.rand.Next(new[] {3f, 5f, 7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { -75f, -150f, -200f }) - 1200f, -210f), new Vector2(Main.rand.Next(new[] {3f, 5f, 7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { -75f, -150f, -200f }) - 1200f, -280f), new Vector2(Main.rand.Next(new[] {3f, 5f, 7f }), 0f), proj, damage, NPC.whoAmI);
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(Main.rand.Next(new[] { -75f, -150f, -200f }) - 1200f, -420f), new Vector2(Main.rand.Next(new[] {3f, 5f, 7f }), 0f), proj, damage, NPC.whoAmI);
             }
         }
         private void Heat_Seeking_Bombs()

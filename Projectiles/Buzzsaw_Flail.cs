@@ -20,6 +20,7 @@ namespace Infernus.Projectiles
     public class Buzzsaw_Flail : ModProjectile
     {
         int hitt = 0;
+        bool hit_enemy = false;
         public override void SetDefaults()
         {
             Projectile.netImportant = true;
@@ -52,6 +53,7 @@ namespace Infernus.Projectiles
         bool dropping = false;
         bool can_drop = true;
         bool dropped = false;
+        Vector2 saved_vel = new Vector2(0, 0);
         private Player Owner => Main.player[Projectile.owner];
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
@@ -200,6 +202,7 @@ namespace Infernus.Projectiles
                             VectorToCursor *= DistToCursor;
 
                             Projectile.velocity = VectorToCursor;
+                            saved_vel = VectorToCursor;
                             Projectile.tileCollide = true;
                         }
                         if (retracting == false && dist_check >= 260f)
@@ -211,9 +214,14 @@ namespace Infernus.Projectiles
                 }
                 
             }
+            if (hitt == 0 && hit_enemy == true)
+            {
+                Projectile.velocity = saved_vel;
+            }
 
             if(hitt == 0)
             {
+                hit_enemy = false;
                 Projectile.ai[1] += 1f;
             }
 
@@ -444,6 +452,11 @@ namespace Infernus.Projectiles
                 target.AddBuff(BuffID.OnFire, 300);
             }
             */
+            if (hit_enemy == false)
+            {
+                Projectile.velocity = Vector2.Zero;
+                hit_enemy = true;
+            }
             if (hitt == 0)
             {
                 hitt = 8;

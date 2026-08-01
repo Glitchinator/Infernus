@@ -16,7 +16,7 @@ namespace Infernus.Projectiles
             Projectile.height = 18;
             Projectile.width = 18;
             Projectile.hostile = false;
-            Projectile.timeLeft = 120;
+            Projectile.timeLeft = 90;
             Projectile.netImportant = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = true;

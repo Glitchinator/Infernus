@@ -23,10 +23,13 @@ namespace Infernus.Items.Weapon.HardMode.Accessories
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.maxMinions++;
             player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) += 0.14f;
             player.GetDamage(DamageClass.Summon) += .18f;
             player.GetKnockback(DamageClass.Summon) += .12f;
+        }
+        public override void UpdateEquip(Player player)
+        {
+            Main.LocalPlayer.GetModPlayer<InfernusPlayer>().Sentinel_Battery = true;
         }
         public override void AddRecipes()
         {

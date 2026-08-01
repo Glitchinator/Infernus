@@ -83,8 +83,11 @@ namespace Infernus.NPCs
         bool dead_surfacing = false;
         float turnresistance = 36f;
 
+        int x = 0;
+        int y = 0;
 
-        //int Move_Location = 0;
+        bool second_phase = false;
+        int Move_Location = 0;
         bool sand_smash = false;
         int Move_X = 0;
         int Move_Y = 0;
@@ -125,6 +128,62 @@ namespace Infernus.NPCs
                 Main.NewText(gg, 239, 106, 15);
                 return;
             }
+
+            if (second_phase == false && check_position == false)
+            {
+                Timer++;
+            }
+            if (NPC.life < NPC.lifeMax * 0.5f && second_phase == false)
+            {
+                y = (int)GenVars.worldSurfaceLow;
+                //y = 1;
+                x = (int)(NPC.position.X / 16) - 1;
+                while (y < Main.worldSurface) 
+                {
+                    Tile tile = Main.tile[x, y];
+                    if (WorldGen.SolidTile(x, y))
+                    {
+                        surface = y * 16;
+                        break;
+                    }
+                    y++;
+                }
+                second_phase = true;
+            }
+            if (second_phase == true)
+            {
+
+                Dust.NewDustDirect(new Vector2(x * 16,surface), 1, 1, DustID.GreenTorch, 0f, 0f, 100, default, 1.5f);
+                var gyu = player.position - new Vector2(x * 16, surface);
+                float maggy = Magnitude(gyu);
+                string gy = maggy.ToString();
+                Main.NewText(gy, 239, 106, 15);
+                if (surfed == false)
+                {
+                    Move(Vector2.Zero);
+                    float rah = player.position.Y - surface;
+                    player.velocity.X = 0;
+                    NPC.damage = 0;
+                    NPC.alpha = 255;
+                    NPC.position = player.position;
+                    if (rah <= 1f)
+                    {
+                        surfaced = true;
+                        NPC.dontTakeDamage = false;
+                        dead_surfacing = false;
+                        //dashed_in_air = true;
+                        NPC.alpha = 0;
+                        surfed = true;
+                        player.ClearBuff(BuffID.Shimmer);
+                        player.position.Y -= 90f;
+                        player.velocity.Y = -16f;
+                        //jumps = 67;
+                    }
+                    return;
+                }
+            }
+
+
             if (hover == false && sandnado == false)
             {
                 NPC.rotation = NPC.rotation.AngleTowards(f, 0.6f);
@@ -139,24 +198,6 @@ namespace Infernus.NPCs
             {
                 NPC.rotation += 16f;
             }
-            /*
-            int y = (int)(NPC.Top.Y / 16) - 1;
-            int x = (int)(NPC.position.X / 16) - 1;
-            while (y < GenVars.worldSurfaceHigh)
-            {
-                Tile tile = Main.tile[x, y];
-                if (WorldGen.SolidTile(x, y))
-                {
-                    //if (tile.HasTile && tile.TileType == TileID.JungleGrass || tile.TileType == TileID.Sand)
-                    //{
-                    surface.X = x * 16;
-                    surface.Y = y * 16;
-                    break;
-                    //}
-                }
-                y++;
-            }
-            */
             if (NPC.velocity.X > 0)
             {
                 NPC.spriteDirection = 1;
@@ -181,10 +222,10 @@ namespace Infernus.NPCs
                 NPC.noGravity = true;
                 if(dashed_in_air == true)
                 {
-                    if (dead_surfacing == false)
-                    {
-                        surface = NPC.position.Y;
-                    }
+                    //if (dead_surfacing == false)
+                    //{
+                     //   surface = NPC.position.Y;
+                    //}
                     if (sand_blast_ground == true)
                     {
                         Lightning_BOOOM();
@@ -225,18 +266,21 @@ namespace Infernus.NPCs
                 if (jumps == 0)
                 {
                     jump_grace = 0;
-                    if (targ_magnitude < 800 && hover == false)
+                    if (targ_magnitude < 800f && hover == false)
                     {
-                        Timer++;
+                        if(second_phase == true)
+                        {
+                            Timer++;
+                        }
                     }
                 }
             }
             else
             {
-                if (dead_surfacing == false)
-                {
-                    surface = NPC.position.Y;
-                }
+                //if (dead_surfacing == false)
+                //{
+                    //surface = NPC.position.Y;
+                //}
                 if (is_dashing == true)
                 {
                     dashed_in_air = true;
@@ -255,7 +299,10 @@ namespace Infernus.NPCs
                     NPC.velocity.X = 0;
                     NPC.velocity.Y = 0;
                     NPC.noGravity = true;
-                    Timer++;
+                    if (second_phase == true)
+                    {
+                        Timer++;
+                    }
                 }
                 else
                 {
@@ -267,153 +314,232 @@ namespace Infernus.NPCs
                 NPC.velocity.X = NPC.velocity.X * 0.988f;
                 NPC.velocity.Y = NPC.velocity.Y * 0.988f;
             }
-            if (Timer == 200)
+            if (second_phase == true)
             {
-                disable_movement = true;
-                NPC.velocity.Y = 44;
+                if (Timer == 200)
+                {
+                    disable_movement = true;
+                    NPC.velocity.Y = 44;
+                }
+                if (Timer == 230)
+                {
+                    is_dashing = true;
+                    air_grace_time = 30;
+                    disable_movement = false;
+                    Dash();
+                    //jumps = Main.rand.Next(6, 9);
+                    Timer = 231;
+                }
+                if (Timer == 330)
+                {
+                    disable_movement = true;
+                    NPC.velocity.Y = 44;
+                }
+                if (Timer == 360)
+                {
+                    is_dashing = true;
+                    air_grace_time = 30;
+                    disable_movement = false;
+                    Dash();
+                    //jumps = Main.rand.Next(6, 9);
+                    Timer = 361;
+                }
+                if (Timer == 500)
+                {
+                    disable_movement = true;
+                    NPC.velocity.Y = 44;
+                }
+                if (Timer == 530)
+                {
+                    sand_blast_ground = true;
+                    sand_blast_air = true;
+                    is_dashing = true;
+                    air_grace_time = 30;
+                    disable_movement = false;
+                    Dash();
+                    jumps = Main.rand.Next(6, 9);
+                    Timer = 531;
+                }
+                if (Timer == 680)
+                {
+                    hover = true;
+                }
+                if (Timer == 740)
+                {
+                    sand_gysers = true;
+                }
+                if (sand_gysers == true)
+                {
+                    if ((Timer % 37 == 0))
+                    {
+                        Sand_Gyhsers();
+                    }
+                }
+                if (Timer == 1100)
+                {
+                    hover = false;
+                    sand_gysers = false;
+                }
+                if (Timer == 1150)
+                {
+                    disable_movement = true;
+                    NPC.velocity.Y = 44;
+                }
+                if (Timer == 1180)
+                {
+                    sand_blast_ground = true;
+                    sand_blast_air = true;
+                    is_dashing = true;
+                    air_grace_time = 30;
+                    disable_movement = false;
+                    Dash();
+                    jumps = Main.rand.Next(6, 9);
+                    Timer = 1181;
+                }
+                if (Timer == 1300)
+                {
+                    hover = true;
+                }
+                if (Timer == 1340)
+                {
+                    predictive_dash = true;
+                }
+                if (predictive_dash == true && is_dashing == false)
+                {
+                    Tracking();
+                    hover = true;
+                }
+                if (Timer == 1400)
+                {
+                    is_dashing = true;
+                    hover = false;
+                    air_grace_time = 30;
+                    Dash_Flash();
+                    Timer = 1401;
+                }
+                if (Timer == 1460)
+                {
+                    is_dashing = true;
+                    hover = false;
+                    air_grace_time = 30;
+                    Dash_Flash();
+                    Timer = 1461;
+                }
+                if (Timer == 1520)
+                {
+                    is_dashing = true;
+                    hover = false;
+                    air_grace_time = 30;
+                    predictive_dash = false;
+                    jumps = Main.rand.Next(6, 9);
+                    Dash_Flash();
+                    Timer = 1521;
+                }
+                if (Timer == 1700)
+                {
+                    hover = true;
+                }
+                if (Timer == 1740)
+                {
+                    sandnado = true;
+                }
+                if (sandnado == true)
+                {
+                    if (Timer == 1940)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item95, NPC.position);
+                        Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(-10, -10), ModContent.ProjectileType<Shark_Typhoon>(), 19, NPC.whoAmI);
+                    }
+                    if (Timer == 2140)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item95, NPC.position);
+                        Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(10, -10), ModContent.ProjectileType<Shark_Typhoon>(), 19, NPC.whoAmI);
+                        hover = false;
+                        Timer = 0;
+                        sandnado = false;
+                    }
+                }
+                if (Timer == 2300)
+                {
+                    Timer = 0;
+                    //NPC.velocity.Y = 8;
+                }
+                return;
             }
-            if (Timer == 230)
+            //first phase
+            if (Move_Location == 0)
+            {
+                Move_X = 0;
+                Move_Y = 0;
+            }
+            if (Move_Location == 1)
+            {
+                Move_X = 400;
+                Move_Y = 400;
+            }
+            if (Move_Location == 2)
+            {
+                Move_X = -400;
+                Move_Y = -400;
+            }
+            if (Move_Location == 3)
+            {
+                Move_X = 400;
+                Move_Y = -400;
+            }
+            if (Move_Location == 4)
+            {
+                Move_X = -400;
+                Move_Y = 400;
+            }
+            Move(new Vector2(Move_X, Move_Y));
+
+            if (Timer == 240)
+            {
+                Move_Location = 1;
+                check_position = true;
+            }
+            if (Timer == 260)
             {
                 is_dashing = true;
-                air_grace_time = 30;
-                disable_movement = false;
                 Dash();
-                //jumps = Main.rand.Next(6, 9);
-                Timer = 231;
+            }
+            if (Timer == 310)
+            {
+                is_dashing = false;
+                Move_Location = 2;
+                check_position = true;
             }
             if (Timer == 330)
             {
-                disable_movement = true;
-                NPC.velocity.Y = 44;
-            }
-            if (Timer == 360)
-            {
                 is_dashing = true;
-                air_grace_time = 30;
-                disable_movement = false;
                 Dash();
-                //jumps = Main.rand.Next(6, 9);
-                Timer = 361;
             }
-            if (Timer == 500)
+            if (Timer == 380)
             {
-                disable_movement = true;
-                NPC.velocity.Y = 44;
+                is_dashing = false;
+                Move_Location = 3;
+                check_position = true;
             }
-            if (Timer == 530)
+            if (Timer == 400)
             {
-                sand_blast_ground = true;
-                sand_blast_air = true;
                 is_dashing = true;
-                air_grace_time = 30;
-                disable_movement = false;
                 Dash();
-                jumps = Main.rand.Next(6, 9);
-                Timer = 531;
             }
-            if (Timer == 680)
+            if (Timer == 420)
             {
-                hover = true;
+                is_dashing = false;
+                Move_Location = 4;
+                check_position = true;
             }
-            if (Timer == 740)
+            if (Timer == 470)
             {
-                sand_gysers = true;
+                is_dashing = false;
+                Move_Location = 0;
             }
-            if (sand_gysers == true)
-            {
-                if ((Timer % 37 == 0))
-                {
-                    Sand_Gyhsers();
-                }
-            }
-            if (Timer == 1100)
-            {
-                hover = false;
-                sand_gysers = false;
-            }
-            if (Timer == 1150)
-            {
-                disable_movement = true;
-                NPC.velocity.Y = 44;
-            }
-            if (Timer == 1180)
-            {
-                sand_blast_ground = true;
-                sand_blast_air = true;
-                is_dashing = true;
-                air_grace_time = 30;
-                disable_movement = false;
-                Dash();
-                jumps = Main.rand.Next(6, 9);
-                Timer = 1181;
-            }
-            if (Timer == 1300)
-            {
-                hover = true;
-            }
-            if (Timer == 1340)
-            {
-                predictive_dash = true;
-            }
-            if (predictive_dash == true && is_dashing == false)
-            {
-                Tracking();
-                hover = true;
-            }
-            if (Timer == 1400)
-            {
-                is_dashing = true;
-                hover = false;
-                air_grace_time = 30;
-                Dash_Flash();
-                Timer = 1401;
-            }
-            if (Timer == 1460)
-            {
-                is_dashing = true;
-                hover = false;
-                air_grace_time = 30;
-                Dash_Flash();
-                Timer = 1461;
-            }
-            if (Timer == 1520)
-            {
-                is_dashing = true;
-                hover = false;
-                air_grace_time = 30;
-                predictive_dash = false;
-                jumps = Main.rand.Next(6, 9);
-                Dash_Flash();
-                Timer = 1521;
-            }
-            if (Timer == 1700)
-            {
-                hover = true;
-            }
-            if (Timer == 1740)
-            {
-                sandnado = true;
-            }
-            if (sandnado == true)
-            {
-                if (Timer == 1940)
-                {
-                    SoundEngine.PlaySound(SoundID.Item95, NPC.position);
-                    Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(-10, -10), ModContent.ProjectileType<Shark_Typhoon>(), 19, NPC.whoAmI);
-                }
-                if (Timer == 2140)
-                {
-                    SoundEngine.PlaySound(SoundID.Item95, NPC.position);
-                    Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(10, -10), ModContent.ProjectileType<Shark_Typhoon>(), 19, NPC.whoAmI);
-                    hover = false;
-                    Timer = 0;
-                    sandnado = false;
-                }
-            }
-            if (Timer == 2300)
+            if (Timer == 560)
             {
                 Timer = 0;
-                //NPC.velocity.Y = 8;
             }
         }
         public override bool CheckDead()
@@ -835,6 +961,19 @@ namespace Infernus.NPCs
             Vector2 moveTo = player.Center - offset;
             Vector2 move = moveTo - NPC.Center;
             float magnitude = Magnitude(move);
+            if (second_phase == true && surfed == false && magnitude < 100f)
+            {
+                player.position.Y -= 16f;
+                player.velocity.Y = 64f;
+                player.AddBuff(BuffID.Shimmer, 60);
+            }
+            if (second_phase == false)
+            {
+                if (magnitude <= 200f)
+                {
+                    check_position = false;
+                }
+            }
             if (magnitude > speed)
             {
                 move *= speed / magnitude;

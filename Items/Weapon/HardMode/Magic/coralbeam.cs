@@ -65,10 +65,28 @@ namespace Infernus.Items.Weapon.HardMode.Magic
                 heading.Y = 20f;
             }
 
+            Vector2 position2 = player.Center - new Vector2(Main.rand.NextFloat(-801) * player.direction, 600f);
+            position.Y -= 100;
+            Vector2 heading2 = target - position2;
+
+            if (heading2.Y < 0f)
+            {
+                heading2.Y *= -1f;
+            }
+
+            if (heading2.Y < 20f)
+            {
+                heading2.Y = 20f;
+            }
+
             heading.Normalize();
             heading *= velocity.Length();
             heading.Y += Main.rand.Next(-40, 41) * 0.02f;
+            heading2.Normalize();
+            heading2 *= velocity.Length();
+            heading2.Y += Main.rand.Next(-40, 41) * 0.02f;
             Projectile.NewProjectile(source, position, heading, ModContent.ProjectileType<Projectiles.A_Ray>(), (damage * 2), knockback, player.whoAmI, 0f, ceilingLimit);
+            Projectile.NewProjectile(source, position2, heading2, ModContent.ProjectileType<Projectiles.A_Ray_Night>(), (damage * 2), knockback, player.whoAmI, 0f, ceilingLimit);
 
             return false;
         }

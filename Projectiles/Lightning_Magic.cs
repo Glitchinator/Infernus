@@ -28,8 +28,76 @@ namespace Infernus.Projectiles
         {
             Projectile.rotation += 0.5f * (float)Projectile.direction;
 
-            Projectile.velocity.X = 0;
-            Projectile.velocity.Y = 0;
+            if (Main.myPlayer == Projectile.owner && Projectile.ai[0] == 0f)
+            {
+
+                Player player = Main.player[Projectile.owner];
+
+                if (player.channel)
+                {
+                    float maxDistance = 18f;
+                    Vector2 vectorToCursor = Main.MouseWorld - Projectile.Center;
+                    float distanceToCursor = vectorToCursor.Length();
+
+
+                    if (distanceToCursor > maxDistance)
+                    {
+                        distanceToCursor = maxDistance / distanceToCursor;
+                        vectorToCursor *= distanceToCursor;
+                    }
+
+                    int velocityXBy1000 = (int)(vectorToCursor.X * 1000f);
+                    int oldVelocityXBy1000 = (int)(Projectile.velocity.X * 1000f);
+                    int velocityYBy1000 = (int)(vectorToCursor.Y * 1000f);
+                    int oldVelocityYBy1000 = (int)(Projectile.velocity.Y * 1000f);
+
+
+
+                    if (velocityXBy1000 != oldVelocityXBy1000 || velocityYBy1000 != oldVelocityYBy1000)
+                    {
+                        Projectile.netUpdate = true;
+                    }
+
+                    Projectile.velocity = vectorToCursor;
+
+                }
+
+                else if (Projectile.ai[0] == 0f)
+                {
+
+
+                    Projectile.netUpdate = true;
+
+                    float maxDistance = 14f;
+                    Vector2 vectorToCursor = Main.MouseWorld - Projectile.Center;
+                    float distanceToCursor = vectorToCursor.Length();
+
+
+                    if (distanceToCursor == 0f)
+                    {
+                        vectorToCursor = Projectile.Center - player.Center;
+                        distanceToCursor = vectorToCursor.Length();
+                    }
+
+                    distanceToCursor = maxDistance / distanceToCursor;
+                    vectorToCursor *= distanceToCursor;
+
+                    Projectile.velocity = vectorToCursor;
+
+                    if (Projectile.velocity == Vector2.Zero)
+                    {
+                        Projectile.Kill();
+                    }
+
+                    Projectile.ai[0] = 1f;
+                }
+            }
+
+
+            if (Projectile.velocity != Vector2.Zero)
+            {
+                Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
+            }
 
             var proj = ModContent.ProjectileType<Lightning_Magic_Shot>();
             var damage = (int)(Projectile.damage * 0.7f);
