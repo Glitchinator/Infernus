@@ -8,14 +8,6 @@ namespace Infernus.Buffs
 {
     public class Meteor_Core_Buff : ModBuff
     {
-        public override string Texture => "Infernus/Buffs/Whip_Debuffs/Whip_Debuff_Icon";
-
-        /*
-        public override void SetStaticDefaults()
-        {
-            Main.debuff[Type] = true;
-        }
-        */
         public override void Update(Player player, ref int buffIndex)
         {
             player.statDefense += 5;

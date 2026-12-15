@@ -46,8 +46,8 @@ namespace Infernus.Projectiles
         int Speed = 24;
         float lerp_mag = 0f;
         float lerp_bow = 0f;
-        bool charged = false;
-        bool charged_effect = false;
+        //bool charged = false;
+        //bool charged_effect = false;
         bool tp = false;
 
         bool dropping = false;
@@ -105,7 +105,7 @@ namespace Infernus.Projectiles
                     lerp_mag += 3f;
                 }
                 lerp_bow = lerp_mag * 0.5f;
-
+                /*
                 if (lerp_mag >= 300f)
                 {
                     if (charged_effect == false)
@@ -119,6 +119,7 @@ namespace Infernus.Projectiles
 
                     charged = true;
                 }
+                */
                 double dist = lerp_mag;
                 Projectile.timeLeft = 299;
 
@@ -224,13 +225,14 @@ namespace Infernus.Projectiles
                 hit_enemy = false;
                 Projectile.ai[1] += 1f;
             }
-
+            /*
             if (charged == true)
             {
                 int dust = Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.SparkForLightDisc, Projectile.velocity.X * -0.5f, Projectile.velocity.Y * -0.5f);
                 Main.dust[dust].noGravity = true;
                 Main.dust[dust].scale = Main.rand.Next(70, 110) * 0.014f;
             }
+            */
         }
         public void SetSwordPosition()
         {
@@ -287,10 +289,12 @@ namespace Infernus.Projectiles
                 if (dropped == false)
                 {
                     int damage = Projectile.damage * 2;
+                    /*
                     if (charged == true)
                     {
                         damage *= 2;
                     }
+                    */
                     Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<Meteor_Flail_Explosion>(), damage, Projectile.knockBack, Projectile.owner);
                     dropped = true;
                 }
@@ -425,10 +429,12 @@ namespace Infernus.Projectiles
             {
                 modifiers.SourceDamage *= .5f;
             }
+            /*
             if (charged == true)
             {
                 modifiers.ScalingBonusDamage += 1f;
             }
+            */
             if (retracting == false || retracted == true)
             {
                 //if (charged == true)

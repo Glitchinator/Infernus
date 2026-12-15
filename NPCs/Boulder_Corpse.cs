@@ -19,8 +19,8 @@ namespace Infernus.NPCs
 
         public override void SetDefaults()
         {
-            NPC.lifeMax = 214;
-            NPC.damage = 30;
+            NPC.lifeMax = 110;
+            NPC.damage = 22;
             NPC.defense = 14;
             NPC.knockBackResist = 0.5f;
             NPC.width = 40;

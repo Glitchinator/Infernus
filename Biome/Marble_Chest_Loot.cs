@@ -1,6 +1,8 @@
 ﻿using Infernus.Items.Accesories;
 using Infernus.Items.Tools;
 using Infernus.Placeable;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using System.ComponentModel;
 using Terraria;
 using Terraria.ID;
@@ -13,6 +15,7 @@ namespace Infernus.Biome
 {
     public class Marble_Chest_Loot : ModSystem
     {
+        
         // We use PostWorldGen for this because we want to ensure that all chests have been placed before adding items.
         public override void PostWorldGen()
         {

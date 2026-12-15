@@ -19,7 +19,7 @@ namespace Infernus.Biome
             // find surface tile
             int x = WorldGen.genRand.Next(Main.maxTilesX / 4, Main.maxTilesX / 2);
             bool foundSurface = false;
-            int y = 1;
+            int y = (int)(Main.worldSurface * 0.35f);
             while (y < GenVars.worldSurfaceHigh)
             {
                 Tile tile = Main.tile[x, y];

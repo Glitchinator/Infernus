@@ -712,8 +712,21 @@ namespace Infernus
                 modifiers.DisableKnockback();
             }
             */
+            if (Player.HasBuff(ModContent.BuffType<Stress_Buff>()))
+            {
 
-            if(NPC_Bleeding == true)
+                if ((Stress_Buff_1 == true && Stress_Buff_2 == false) || (Stress_Buff_1 == false && Stress_Buff_2 == true))
+                {
+                    modifiers.ScalingBonusDamage += 0.66f;
+                }
+                if (Stress_Buff_1 == true && Stress_Buff_2 == true)
+                {
+                    modifiers.ScalingBonusDamage += 1f;
+                }
+                modifiers.ScalingBonusDamage += 0.33f;
+            }
+
+            if (NPC_Bleeding == true)
             {
                 target.AddBuff(ModContent.BuffType<Buffs.Bleeding_Debuff>(), 180);
             }
@@ -790,9 +803,11 @@ namespace Infernus
         }
         public override void PostUpdateMiscEffects()
         {
-            int nuy = (int)Main.worldSurface;
-            string g = nuy.ToString();
-            Main.NewText(g, 239, 106, 15);
+            //
+            //
+            //
+            //
+            //
             if (Squid_Sroll == true && Squid_Scroll_Amount >= 10)
             {
                 if(Main.rand.NextBool(12))
@@ -997,6 +1012,10 @@ namespace Infernus
                 Stress_DOT_Gain_Timer = 0;
                 Hit_Timer = 1;
                 Stress_Amount_To_Gain = 0f;
+                if (Player.HasBuff(ModContent.BuffType<Stress_Debuff>()))
+                {
+                    Player.ClearBuff(ModContent.BuffType<Stress_Debuff>());
+                }
             }
             if (Stress_Current <= 0)
             {
@@ -1220,7 +1239,7 @@ namespace Infernus
             }
             if (Stress_Current >= 5f && Stress_Full == false)
             {
-                Stress_DOT = 14;
+                Stress_DOT = 15;
                 int Stress_debuff_time = 900;
                 //15 sec is 900, 12 is 720, 9 is 540
 

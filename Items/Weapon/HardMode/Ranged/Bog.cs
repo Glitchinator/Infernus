@@ -38,7 +38,6 @@ namespace Infernus.Items.Weapon.HardMode.Ranged
             Item.noMelee = true;
             Item.shoot = ModContent.ProjectileType<Boulder_Cannon>();
             Item.shootSpeed = 22f;
-            Item.useAmmo = ItemID.Grenade;
             Item.crit = 29;
         }
         public override Vector2? HoldoutOffset()

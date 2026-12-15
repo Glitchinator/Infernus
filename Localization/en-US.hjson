@@ -247,8 +247,8 @@ Mods: {
 			}
 
 			Sentinel_Battery_Buff: {
-				DisplayName: Sentinel_ Battery_ Buff
-				Description: Mods.Infernus.Buffs.Sentinel_Battery_Buff.Description
+				DisplayName: Minion STRENGTH!
+				Description: Increases defense by 8 and damage reduction by 7%
 			}
 
 			Corrupt_Cooldown: {
@@ -484,7 +484,7 @@ Mods: {
 					'''
 					Food for a hungry beast
 					Summons Serphious
-					Must be in desert
+					Must be in ocean
 					'''
 			}
 
@@ -680,6 +680,7 @@ Mods: {
 					'''
 					Your journey awaits, with fortune and fame...
 					Increases boss health and damage by 40%
+					Some bosses attacks have additions to make them harder
 					Enables Stress mechanic for the player
 					Stress is a bar that gains when the player takes damage
 					Stress gives offensive and defensive buffs at certain thresholds
@@ -687,10 +688,10 @@ Mods: {
 					Blazing Mind is a debuff that grows in power over time
 					Attack enemies to get rid of Blazing Mind
 					When Blazing Mind runs out and you still have it, you will bloodlet
-					While bloodletting, you lose 50% of your health over a few seconds
+					While bloodletting, you lose 25% of your health over a few seconds
 					Bloodletting will not go below 1 hp
 					If you got rid of Blazing Mind, you gain Post Hysteria Clarity
-					Post Hysteria Clarity is a buff that increases damage by 2X!
+					Post Hysteria Clarity is a buff that increases damage by 33%!
 					Both bloodletting and Post Hysteria Clarity reduce Stress back to zero
 					Stress only activates when a boss is alive
 					'What a calamity'
@@ -701,7 +702,7 @@ Mods: {
 
 			Magic9Ball: {
 				DisplayName: Magic Nine Ball
-				Tooltip: Tells the effects of Stress buffs
+				Tooltip: Tells the effects of Stress buffs dev only
 			}
 
 			MartianPole: {
@@ -801,7 +802,10 @@ Mods: {
 				Tooltip: Casts micro bouncing boulders
 			}
 
-			coralbeam.DisplayName: Stellar Strike
+			coralbeam: {
+				DisplayName: Stellar Strike
+				Tooltip: Smite enemies from above with eclipse rays
+			}
 
 			coralst: {
 				DisplayName: Starfish Stalker
@@ -1258,7 +1262,7 @@ Mods: {
 				Tooltip:
 					'''
 					Throw out a flail, when spinning control how far it goes based on your cursor
-					When it reaches full range, it ignites, dealing 2x damage
+					When it reaches full range, it ignites, dealing 66% Increased damage
 					'''
 			}
 
@@ -2154,7 +2158,7 @@ Mods: {
 			}
 
 			Corrupt_Husk_Summon: {
-				DisplayName: Corrupt Husk Summon
+				DisplayName: Gem-Stone
 				Tooltip: Summons the Corrupted Husk
 			}
 
@@ -2780,13 +2784,13 @@ Mods: {
 			Ruderibus.DisplayName: Ruderibus
 			Ruderibus_Hand.DisplayName: Cryonic Clasper
 			Ruderibus_Receiver.DisplayName: Ruderibus's Receivers
-			Shark.DisplayName: Serphious Old
+			Shark.DisplayName: Serphious
 			ShellPile.DisplayName: Shell Slime
 			TemporalSquid.DisplayName: Temporal Glow Squid
 			Yuletideelf.DisplayName: Yuletide Elf
 			Ruderibus_Gas_Mine.DisplayName: Icy Gas Mine
 			Boulder_Beetle_MiniBoss.DisplayName: Boulder Beetle
-			Serphious.DisplayName: Serphious NEW
+			Serphious.DisplayName: Serphious New DEV
 			Lava_Boulder.DisplayName: Scorcher
 			Boulder_Cloud_Minion.DisplayName: Crag Crasher
 			Boulder_Beetle_MiniBoss2.DisplayName: Boulder Beater
@@ -2798,6 +2802,8 @@ Mods: {
 			BoulderInvasionPreHm.EntryName: Boulder Invasion Pre Hm
 			BoulderInvasionHm.EntryName: Boulder Invasion Hm
 		}
+
+		Invasions.Boulder_Invasion: Earth Horde
 
 		Configs: {
 			InfernusConfig: {

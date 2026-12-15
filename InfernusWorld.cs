@@ -3,11 +3,15 @@ using Infernus.Invas;
 using Infernus.Level;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;
+using Terraria.Chat;
+using Terraria.GameContent;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
@@ -19,6 +23,10 @@ namespace Infernus
 
         public static bool BoulderInvasionUp = false;
         public static bool downedBoulderInvasion = false;
+
+        public static Asset<Texture2D> InvasionIcon;
+        public static Asset<Texture2D> GoblinIcon;
+        public static LocalizedText Boulder_Title;
 
         public int Boulder_Cooldown = 360000; // 1.6 hour cooldown for boulder invasion, for natural spawning
 
@@ -39,18 +47,39 @@ namespace Infernus
 
         internal Level_UI Level_UI;
 
+        internal Squid_Intestine_UI Squid_Intestine_UI;
+        private UserInterface Squid_Magic_UI;
+
         public override void Load()
         {
             if (!Main.dedServ)
             {
                 Level_UI = new();
+                Squid_Intestine_UI = new();
                 XP_BarUserInterface = new();
+                Squid_Magic_UI = new();
                 XP_BarUserInterface.SetState(Level_UI);
+                Squid_Magic_UI.SetState(Squid_Intestine_UI);
+                InvasionIcon = ModContent.Request<Texture2D>("Infernus/NPCs/Boulder_Cloud");
+                GoblinIcon = ModContent.Request<Texture2D>("Infernus/Invas/Gob_Pic");
+                Boulder_Title = Language.GetOrRegister("Mods.Infernus.Invasions.Boulder_Invasion");
             }
+            if (!Main.dedServ)
+            {
+                On_Main.DrawInvasionProgress += SwapInvasionIcon;
+            }
+        }
+        public override void Unload()
+        {
+            On_Main.DrawInvasionProgress -= SwapInvasionIcon;
+            InvasionIcon = null;
+            GoblinIcon = null;
+            Boulder_Title = null;
         }
         public override void UpdateUI(GameTime gameTime)
         {
             XP_BarUserInterface?.Update(gameTime);
+            Squid_Magic_UI?.Update(gameTime);
         }
         public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
         {
@@ -62,6 +91,15 @@ namespace Infernus
                     delegate
                     {
                         XP_BarUserInterface.Draw(Main.spriteBatch, new GameTime());
+                        return true;
+                    },
+                    InterfaceScaleType.UI)
+                );
+                layers.Insert(resourceBarIndex, new LegacyGameInterfaceLayer(
+                    "Infernus: Gleaming Squid Intestine",
+                    delegate
+                    {
+                        Squid_Magic_UI.Draw(Main.spriteBatch, new GameTime());
                         return true;
                     },
                     InterfaceScaleType.UI)
@@ -110,24 +148,57 @@ namespace Infernus
             BitsByte flags = new();
             flags[0] = downedBoulderInvasion;
             writer.Write(flags);
+
+            writer.Write(BoulderInvasionUp);
+            writer.Write(Main.invasionSizeStart);
+            writer.Write(Main.invasionSize);
         }
 
         public override void NetReceive(BinaryReader reader)
         {
             BitsByte flags = reader.ReadByte();
             downedBoulderInvasion = flags[0];
+
+            BoulderInvasionUp = reader.ReadBoolean();
+            Main.invasionSizeStart = reader.ReadInt32();
+            Main.invasionSize = reader.ReadInt32();
+
+
+        }
+        private void SwapInvasionIcon(On_Main.orig_DrawInvasionProgress orig)
+        {
+            if (BoulderInvasionUp && InvasionIcon != null)
+            {
+                Asset<Texture2D> originalTexture = TextureAssets.Extra[ExtrasID.EventIconGoblinArmy];
+                LocalizedText originalText = Lang.misc[32];
+                try
+                {
+                    TextureAssets.Extra[ExtrasID.EventIconGoblinArmy] = InvasionIcon;
+                    Lang.misc[32] = Boulder_Title;
+                    orig();
+                }
+                finally
+                {
+                    TextureAssets.Extra[ExtrasID.EventIconGoblinArmy] = originalTexture;
+                    Lang.misc[32] = originalText;
+                }
+                return;
+            }
+
+            orig();
         }
         public override void PostUpdateEverything()
         {
             if (BoulderInvasionUp)
             {
+                Main.ReportInvasionProgress(Main.invasionSizeStart - Main.invasionSize, Main.invasionSizeStart, 1, 0);
                 if (Main.invasionX == Main.spawnTileX)
                 {
                     BoulderInvasion.CheckInvasionProgress();
                 }
                 BoulderInvasion.UpdateBoulderInvasion();
             }
-            Boulder_Invasion_Try_Spawn();
+                Boulder_Invasion_Try_Spawn();
 
             if (InfernusSystem.Level_systemON == true)
             {
@@ -328,8 +399,8 @@ namespace Infernus
                SerphiousType,
                new Dictionary<string, object>()
                {
-                   ["spawnItems"] = SerphiousSummonItem,
-                   ["spawninfo"] = SerphiousSpawnInfo,
+                   ["spawnItems"] = ModContent.ItemType<Items.BossSummon.BeetleBait>(),
+                   ["spawninfo"] = $"Use a [i:{ModContent.ItemType<Items.BossSummon.BeetleBait>()}] in the ocean biome",
                    ["collectibles"] = SerphiousCollection,
                    ["customPortrait"] = SerphiousPortrait
                }
@@ -352,7 +423,7 @@ namespace Infernus
 
             int TempSummonItem = ModContent.ItemType<Items.BossSummon.Squid_BossSummon>();
 
-            string TempSpawnInfo = $"While in the ocean biome use [i:{TempSummonItem}] no matter the time.";
+            string TempSpawnInfo = $"While in the ocean biome, fish using [i:{TempSummonItem}] to reel it in.";
 
             bossChecklistMod.Call(
                "LogBoss",

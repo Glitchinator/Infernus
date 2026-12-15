@@ -5,6 +5,7 @@ using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Chat;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -16,15 +17,14 @@ namespace Infernus.Invas
         public static int[] PHMInvaders = {
             ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Bat").Type,
             ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Corpse").Type,
-            ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Golem").Type,
-            ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Slime").Type
+            ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Cloud").Type
         };
         public static int[] HMInvaders = {
             ModLoader.GetMod("Infernus").Find<ModNPC>("Basalt_Boulder").Type,
             ModLoader.GetMod("Infernus").Find<ModNPC>("Lava_Boulder").Type,
-            ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Cloud").Type
+            ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Golem").Type,
+            ModLoader.GetMod("Infernus").Find<ModNPC>("Boulder_Slime").Type
         };
-
         public static int[] GetInvadersNOW()
         {
             int[] list = new int[PHMInvaders.Length + HMInvaders.Length];
@@ -58,10 +58,9 @@ namespace Infernus.Invas
                     Main.invasionSize = 100 * num;
                     Main.invasionSizeStart = Main.invasionSize;
                     Main.invasionProgress = 0;
-                    Main.invasionProgressIcon = 0 + 3;
+                    Main.invasionProgressIcon = 1;
                     Main.invasionProgressWave = 0;
                     Main.invasionProgressMax = Main.invasionSizeStart;
-                    Main.invasionWarn = 20;
                     if (Main.rand.NextBool(2))
                     {
                         Main.invasionX = 0.0;
@@ -71,7 +70,8 @@ namespace Infernus.Invas
                 }
             }
         }
-        public static bool spawned_mini_boss = false;
+        public static bool spawned_mini_boss1 = false;
+        public static bool spawned_mini_boss2 = false;
         public static void BoulderInvasionWarning()
         {
             if (Main.invasionX == Main.spawnTileX && Main.invasionSize !<= 0)
@@ -105,7 +105,8 @@ namespace Infernus.Invas
                     InfernusSystem.downedBoulderInvasionPHM = true;
                 }
             }
-            spawned_mini_boss = false;
+            spawned_mini_boss1 = false;
+            spawned_mini_boss2 = false;
             if (Main.netMode == NetmodeID.SinglePlayer)
             {
                 return;
@@ -118,7 +119,7 @@ namespace Infernus.Invas
             if (InfernusWorld.BoulderInvasionUp)
             {
                 // 75% invasion
-                if (Main.invasionSize == 24 && spawned_mini_boss == false)
+                if (Main.invasionSize <= 25 && spawned_mini_boss2 == false)
                 {
                     if (Main.netMode != NetmodeID.MultiplayerClient)
                     {
@@ -141,14 +142,10 @@ namespace Infernus.Invas
 
                         }
                     }
-                    spawned_mini_boss = true;
-                }
-                if (Main.invasionSize == 26)
-                {
-                    spawned_mini_boss = false;
+                    spawned_mini_boss2 = true;
                 }
                 // 25% invasion
-                if (Main.invasionSize == 75 && spawned_mini_boss == false)
+                if (Main.invasionSize <= 75 && spawned_mini_boss1 == false)
                 {
                     if (Main.netMode != NetmodeID.MultiplayerClient)
                     {
@@ -171,11 +168,7 @@ namespace Infernus.Invas
 
                         }
                     }
-                    spawned_mini_boss = true;
-                }
-                if (Main.invasionSize == 74)
-                {
-                    spawned_mini_boss = false;
+                    spawned_mini_boss1 = true;
                 }
 
                 if (Main.invasionSize <= 0)
@@ -267,13 +260,13 @@ namespace Infernus.Invas
             }
             if (InfernusWorld.BoulderInvasionUp && (Main.invasionX == Main.spawnTileX))
             {
-                Main.ReportInvasionProgress(Main.invasionSizeStart - Main.invasionSize, progressMax3, 0, 0);
+                Main.ReportInvasionProgress(Main.invasionSizeStart - Main.invasionSize, progressMax3, 1, 0);
             }
             Main.ReportInvasionProgress(Main.invasionSizeStart - Main.invasionSize, progressMax3, 0, 0);
 
-            foreach (Player p in Main.player)
+            if (Main.netMode == NetmodeID.Server)
             {
-                NetMessage.SendData(MessageID.InvasionProgressReport, p.whoAmI, -1, null, Main.invasionSizeStart - Main.invasionSize, Main.invasionSizeStart, Main.invasionType, 0f, 0, 0, 0);
+                NetMessage.SendData(MessageID.InvasionProgressReport, -1, -1, null, Main.invasionProgress, Main.invasionProgressMax, Main.invasionProgressIcon, Main.invasionProgressWave, 0, 0, 0);
             }
         }
     }

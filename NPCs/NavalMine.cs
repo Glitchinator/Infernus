@@ -67,8 +67,8 @@ namespace Infernus.NPCs
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Weapon.HardMode.Ranged.SuperShredder>(), 40, 1, 1));
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Weapon.HardMode.Melee.Subslicer>(), 40, 1, 1));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Weapon.HardMode.Ranged.SuperShredder>(), 20, 1, 1));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Weapon.HardMode.Melee.Subslicer>(), 20, 1, 1));
             npcLoot.Add(ItemDropRule.Common(ItemID.MilkCarton, 50, 1, 1));
         }
     }

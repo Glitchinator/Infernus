@@ -58,6 +58,7 @@ namespace Infernus.NPCs
             NPC.noTileCollide = true;
             NPC.lavaImmune = true;
             NPC.npcSlots = 4f;
+            Music = -1;
         }
         bool is_dashing = false;
         int rand_i = 0;

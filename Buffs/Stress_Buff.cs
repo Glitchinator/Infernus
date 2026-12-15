@@ -15,7 +15,6 @@ namespace Infernus.Buffs
         }
         public override void Update(Player player, ref int buffIndex)
         {
-            player.GetDamage(DamageClass.Generic) += 2f;
 
             if (Main.rand.NextBool(4))
             {

@@ -46,10 +46,7 @@ namespace Infernus.Items.Weapon.Melee
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ItemID.Seashell, 12)
-            .AddIngredient(ItemID.TulipShell, 4)
-            .AddIngredient(ItemID.JunoniaShell, 4)
-            .AddIngredient(ItemID.LightningWhelkShell, 4)
+            .AddIngredient(ItemID.Seashell, 22)
             .AddTile(TileID.Anvils)
             .Register();
         }

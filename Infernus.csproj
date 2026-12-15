@@ -21,7 +21,6 @@
     <None Remove="Buffs\Rage_Cooldown.png" />
     <None Remove="Buffs\Rot_Ball_Crim.png" />
     <None Remove="Buffs\Rot_Ball_Demo.png" />
-    <None Remove="Buffs\Sentinel_Battery_Buff.png" />
     <None Remove="Buffs\Souldrinker_Buff.png" />
     <None Remove="Buffs\Squid_Fishbowl_Buff.png" />
     <None Remove="Buffs\Stress_Buff.png" />
@@ -93,7 +92,6 @@
     <None Remove="Items\Armor\Equite_Leggings.png" />
     <None Remove="Items\Armor\Equite_Leggings_Legs.png" />
     <None Remove="Items\BossSummon\Boulder_Bag.png" />
-    <None Remove="Items\BossSummon\Corrupt_Husk_Summon.png" />
     <None Remove="Items\Consumable\BrickFall_Potion.png" />
     <None Remove="Items\Materials\Crumbling_Basalt.png" />
     <None Remove="Items\Materials\Cursed_Plasma.png" />
@@ -118,7 +116,6 @@
     <None Remove="Items\Weapon\HardMode\Accessories\Boulder_Expert_Shield.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Chaos_Cloak.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Chlorophyte_Growth.png" />
-    <None Remove="Items\Weapon\HardMode\Accessories\Chlorophyte_Script.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Cloak_of_Deceit.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Compound_Kit.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Corrupted_Veil.png" />
@@ -129,10 +126,7 @@
     <None Remove="Items\Weapon\HardMode\Accessories\Effigy_of_might.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Elemental_Lash.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Equalibrium.png" />
-    <None Remove="Items\Weapon\HardMode\Accessories\Frigid_Flash_Bulwark.png" />
-    <None Remove="Items\Weapon\HardMode\Accessories\Glacial_Shield.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Hallowed_Chain.png" />
-    <None Remove="Items\Weapon\HardMode\Accessories\Hallowed_Glyph.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Hallowed_Lash.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Hellion_Spite.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\HiveHeart.png" />
@@ -144,7 +138,6 @@
     <None Remove="Items\Weapon\HardMode\Accessories\Ring_of_Haste.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Shadowflame_Hex.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Souldrinker.png" />
-    <None Remove="Items\Weapon\HardMode\Accessories\Spooky_Glyph.png" />
     <None Remove="Items\Weapon\HardMode\Accessories\Titanium_Gloves.png" />
     <None Remove="Items\Weapon\HardMode\Magic\Aeritite_Plasma_Cannon.png" />
     <None Remove="Items\Weapon\HardMode\Magic\Ancient_Crest.png" />

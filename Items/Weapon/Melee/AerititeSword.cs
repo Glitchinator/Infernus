@@ -18,7 +18,7 @@ namespace Infernus.Items.Weapon.Melee
 
         public override void SetDefaults()
         {
-            Item.damage = 18;
+            Item.damage = 9;
             Item.DamageType = DamageClass.Melee;
             Item.width = 40;
             Item.height = 40;
@@ -30,7 +30,7 @@ namespace Infernus.Items.Weapon.Melee
             Item.rare = ItemRarityID.Blue;
             Item.UseSound = SoundID.Item1;
             Item.useTurn = true;
-            Item.scale = 1.6f;
+            Item.scale = 1.2f;
         }
         public override void AddRecipes()
         {

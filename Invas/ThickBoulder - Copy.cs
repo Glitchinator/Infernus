@@ -34,7 +34,7 @@ namespace Infernus.Invas
         }
         public override bool CanUseItem(Player player)
         {
-            return Main.dayTime == true;
+            return Main.dayTime == true && InfernusWorld.BoulderInvasionUp == false;
         }
         /*
         public override bool? UseItem(Player player)

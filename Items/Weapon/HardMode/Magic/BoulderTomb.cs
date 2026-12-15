@@ -17,7 +17,7 @@ namespace Infernus.Items.Weapon.HardMode.Magic
 
         public override void SetDefaults()
         {
-            Item.damage = 42;
+            Item.damage = 19;
             Item.DamageType = DamageClass.Magic;
             Item.width = 28;
             Item.height = 30;
@@ -26,12 +26,12 @@ namespace Infernus.Items.Weapon.HardMode.Magic
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 2f;
             Item.value = 250000;
-            Item.rare = ItemRarityID.Lime;
+            Item.rare = ItemRarityID.Green;
             Item.UseSound = SoundID.Item20;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<BoulderMini>();
             Item.shootSpeed = 13f;
-            Item.mana = 14;
+            Item.mana = 9;
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {

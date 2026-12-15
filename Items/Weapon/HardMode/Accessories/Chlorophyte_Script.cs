@@ -14,8 +14,8 @@ namespace Infernus.Items.Weapon.HardMode.Accessories
         }
         public override void SetDefaults()
         {
-            Item.width = 30;
-            Item.height = 26;
+            Item.width = 38;
+            Item.height = 30;
             Item.value = Item.buyPrice(0, 14, 25, 0);
             Item.rare = ItemRarityID.Lime;
             Item.accessory = true;

@@ -48,5 +48,11 @@ namespace Infernus.Items.Tools
             }
             return true;
         }
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+            .AddTile(TileID.DemonAltar)
+            .Register();
+        }
     }
 }

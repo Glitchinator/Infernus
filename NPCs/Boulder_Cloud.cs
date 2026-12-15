@@ -16,36 +16,41 @@ namespace Infernus.NPCs
     public class Boulder_Cloud : ModNPC
     {
         private Player player;
-        private float speed = 8f;
-        float turnresistance = 36f;
+        private float speed = 9f;
+        float turnresistance = 56f;
         public override void SetDefaults()
         {
-            NPC.lifeMax = 960;
-            NPC.damage = 22;
+            NPC.lifeMax = 170;
+            NPC.damage = 30;
             NPC.defense = 16;
             NPC.knockBackResist = 0.1f;
-            NPC.width = 40;
-            NPC.height = 38;
+            NPC.width = 28;
+            NPC.height = 28;
             NPC.aiStyle = -1;
-            NPC.noGravity = true;
-            NPC.noTileCollide = true;
-            NPC.HitSound = SoundID.NPCHit19;
-            NPC.DeathSound = SoundID.NPCDeath12;
+            NPC.noGravity = false;
+            NPC.noTileCollide = false;
+            NPC.HitSound = SoundID.NPCHit38;
+            NPC.DeathSound = SoundID.NPCDeath38;
             NPC.value = 35;
-            NPC.npcSlots = 1.5f;
         }
         int timer = 0;
         bool disable_movement = false;
         public override void AI()
         {
+            NPC.GravityMultiplier *= 1.5f;
+            NPC.MaxFallSpeedMultiplier *= 1.5f;
+
             Player player = Main.player[NPC.target];
             NPC.netUpdate = true;
             NPC.TargetClosest(false);
 
-
+            NPC.rotation += (float)NPC.velocity.X * 1.2f;
             if (disable_movement == false)
             {
                 Move(new Vector2(0, 0));
+                Rectangle rect = NPC.getRect();
+
+                Dust.NewDust(new Vector2(rect.X, rect.Bottom), 0, 0, DustID.Smoke);
             }
             else
             {
@@ -53,7 +58,18 @@ namespace Infernus.NPCs
                 NPC.velocity.Y = 0;
             }
 
-            timer++;
+            Collision.StepUp(ref NPC.position,ref NPC.velocity,NPC.width,NPC.height,ref NPC.stepSpeed,ref NPC.gfxOffY);
+
+
+            if(HeadAI_CheckCollisionForDustSpawns() == true)
+            {
+                if (NPC.position.X == NPC.oldPosition.X)
+                {
+                    NPC.velocity.Y = -8;
+                }
+            }
+
+            //timer++;
             if (timer == 360)
             {
                 disable_movement = true;
@@ -71,6 +87,51 @@ namespace Infernus.NPCs
                 timer = 0;
             }
         }
+        private bool HeadAI_CheckCollisionForDustSpawns()
+        {
+            int minTilePosX = (int)(NPC.Left.X / 16) - 3;
+            int maxTilePosX = (int)(NPC.Right.X / 16) + 3;
+            int minTilePosY = (int)(NPC.Top.Y / 16) - 3;
+            int maxTilePosY = (int)(NPC.Bottom.Y / 16) + 3;
+
+            // Ensure that the tile range is within the world bounds
+            if (minTilePosX < 0)
+                minTilePosX = 0;
+            if (maxTilePosX > Main.maxTilesX)
+                maxTilePosX = Main.maxTilesX;
+            if (minTilePosY < 0)
+                minTilePosY = 0;
+            if (maxTilePosY > Main.maxTilesY)
+                maxTilePosY = Main.maxTilesY;
+
+            bool collision = false;
+
+            // This is the initial check for collision with tiles.
+            for (int i = minTilePosX; i < maxTilePosX; ++i)
+            {
+                for (int j = minTilePosY; j < maxTilePosY; ++j)
+                {
+                    Tile tile = Main.tile[i, j];
+
+                    // If the tile is solid, then there's valid collision
+                    if (tile.HasUnactuatedTile && Main.tileSolid[tile.TileType])
+                    {
+                        Vector2 tileWorld = new Point16(i, j).ToWorldCoordinates(0, 0);
+
+                        if (NPC.Right.X + 20 > tileWorld.X && NPC.Left.X - 20 < tileWorld.X + 16 && NPC.Bottom.Y + 20 > tileWorld.Y && NPC.Top.Y - 20 < tileWorld.Y + 16)
+                        {
+                            // Collision found
+                            collision = true;
+
+                            if (Main.rand.NextBool(100))
+                                WorldGen.KillTile(i, j, fail: true, effectOnly: true, noItem: false);
+                        }
+                    }
+                }
+            }
+
+            return collision;
+        }
         private void InkBolt()
         {
             if (NPC.HasValidTarget && Main.netMode != NetmodeID.MultiplayerClient)
@@ -81,7 +142,7 @@ namespace Infernus.NPCs
         private void Move(Vector2 offset)
         {
             player = Main.player[NPC.target];
-            turnresistance = 36f;
+            turnresistance = 56f;
 
             Vector2 moveTo = player.Center - offset;
             Vector2 move = moveTo - NPC.Center;
@@ -96,7 +157,7 @@ namespace Infernus.NPCs
             {
                 move *= speed / magnitude;
             }
-            NPC.velocity = move;
+            NPC.velocity.X = move.X;
         }
         private float Magnitude(Vector2 mag)
         {

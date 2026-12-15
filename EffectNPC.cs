@@ -138,7 +138,7 @@ namespace Infernus
             }
             if (Hooked_NPC == npc)
             {
-                modifiers.ScalingBonusDamage += 4f;
+                modifiers.ScalingBonusDamage += 2f;
             }
         }
     }

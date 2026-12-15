@@ -22,7 +22,7 @@ namespace Infernus.NPCs
             NPC.defense = 8;
             NPC.knockBackResist = 0.9f;
             NPC.width = 80;
-            NPC.height = 56;
+            NPC.height = 28;
             NPC.aiStyle = 7;
             NPC.noGravity = false;
             NPC.HitSound = SoundID.NPCHit1;

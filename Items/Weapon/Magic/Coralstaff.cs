@@ -35,9 +35,7 @@ namespace Infernus.Items.Weapon.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ItemID.Starfish, 14)
-            .AddIngredient(ItemID.ShellPileBlock, 28)
-            .AddIngredient(ItemID.FallenStar, 3)
+            .AddIngredient(ItemID.Starfish, 16)
             .AddTile(TileID.Anvils)
             .Register();
         }

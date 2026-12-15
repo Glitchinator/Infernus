@@ -48,11 +48,9 @@ namespace Infernus.Items.Weapon.Summon
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ItemID.Seashell, 4)
-            .AddIngredient(ItemID.TulipShell, 4)
-            .AddIngredient(ItemID.JunoniaShell, 4)
-            .AddIngredient(ItemID.LightningWhelkShell, 4)
-            .AddIngredient(ItemID.ShellPileBlock, 4)
+            .AddIngredient(ItemID.Seashell, 8)
+            .AddIngredient(ItemID.Starfish, 4)
+            .AddIngredient(ItemID.Coral, 2)
             .AddTile(TileID.Anvils)
             .Register();
         }

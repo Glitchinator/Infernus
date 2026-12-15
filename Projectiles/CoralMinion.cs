@@ -99,8 +99,15 @@ namespace Infernus.Projectiles
             Vector2 toDestination = destination - Projectile.Center;
             Vector2 toDestinationNormalized = toDestination.SafeNormalize(Vector2.Zero);
             Vector2 moveTo = toDestinationNormalized * speed;
+            float distanceToplayer = destination.Length();
             //mub = toDestinationNormalized;
             Projectile.velocity = (Projectile.velocity * (inertia - 1) + moveTo) / inertia;
+
+            if (Main.myPlayer == player.whoAmI && distanceToplayer > 2000f)
+            {
+                Projectile.position = destination;
+                Projectile.velocity *= 0.1f;
+            }
 
 
             //Projectile.position.X = player.Center.X - (int)(Math.Cos(rad) * dist) - Projectile.width / 2;

@@ -21,7 +21,7 @@ namespace Infernus.Items.Weapon.HardMode.Ranged
 
         public override void SetDefaults()
         {
-            Item.damage = 48;
+            Item.damage = 42;
             Item.DamageType = DamageClass.Ranged;
             Item.width = 58;
             Item.height = 20;
@@ -80,7 +80,7 @@ namespace Infernus.Items.Weapon.HardMode.Ranged
             }
             else
             {
-                for (int i = 0; i < 7; i++)
+                for (int i = 0; i < 6; i++)
                 {
 
                     Vector2 newVelocity = velocity.RotatedByRandom(MathHelper.ToRadians(8));

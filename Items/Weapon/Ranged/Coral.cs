@@ -41,8 +41,8 @@ namespace Infernus.Items.Weapon.Ranged
         }
         public override void AddRecipes()
         {
-            CreateRecipe(60)
-            .AddIngredient(ItemID.Coral, 2)
+            CreateRecipe(35)
+            .AddIngredient(ItemID.Coral, 1)
             .Register();
         }
     }

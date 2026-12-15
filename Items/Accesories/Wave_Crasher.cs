@@ -24,5 +24,14 @@ namespace Infernus.Items.Accesories
         {
             player.GetAttackSpeed(DamageClass.Melee) += 0.08f;
         }
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+            .AddIngredient(ItemID.Seashell, 4)
+            .AddIngredient(ItemID.Starfish, 4)
+            .AddIngredient(ItemID.Coral, 16)
+            .AddTile(TileID.Anvils)
+            .Register();
+        }
     }
 }

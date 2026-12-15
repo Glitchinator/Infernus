@@ -11,7 +11,7 @@ namespace Infernus.Projectiles
             Projectile.width = 200;
             Projectile.height = 200;
             Projectile.friendly = false;
-            Projectile.hostile = true;
+            Projectile.hostile = false;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.netImportant = true;

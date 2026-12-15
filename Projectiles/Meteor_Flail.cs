@@ -410,18 +410,22 @@ namespace Infernus.Projectiles
             }
             if (charged == true)
             {
-                modifiers.ScalingBonusDamage += 1f;
+                modifiers.ScalingBonusDamage += 0.66f;
             }
-            if (retracting == false || retracted == true)
-            {
+            //if (retracting == false || retracted == true)
+            //{
                 //if (charged == true)
                 //{
                 //    modifiers.SourceDamage *= 1f;
                 //}
-            }
-            else
+            //}
+            //else
+            //{
+                //modifiers.SourceDamage *= 1.5f;
+            //}
+            if (target.type == NPCID.EaterofWorldsHead || target.type == NPCID.EaterofWorldsBody || target.type == NPCID.EaterofWorldsTail)
             {
-                modifiers.SourceDamage *= 1.5f;
+                modifiers.FinalDamage *= 0.33f;
             }
 
             modifiers.HitDirectionOverride = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);

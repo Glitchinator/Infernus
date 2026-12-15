@@ -25,5 +25,13 @@ namespace Infernus.Items.Accesories
         {
             player.GetCritChance(DamageClass.Magic) += 7;
         }
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+            .AddIngredient(ItemID.Seashell, 18)
+            .AddIngredient(ItemID.Starfish, 4)
+            .AddTile(TileID.Anvils)
+            .Register();
+        }
     }
 }

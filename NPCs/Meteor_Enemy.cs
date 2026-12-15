@@ -21,7 +21,7 @@ namespace Infernus.NPCs
             NPC.damage = 16;
             NPC.defense = 3;
             NPC.knockBackResist = 0.0f;
-            NPC.width = 50;
+            NPC.width = 40;
             NPC.height = 30;
             NPC.aiStyle = 10;
             NPC.noGravity = true;
@@ -92,7 +92,7 @@ namespace Infernus.NPCs
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Materials.Scorched_Sinew>(), 1, 0, 2));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Materials.Scorched_Sinew>(), 3, 1, 3));
             npcLoot.Add(ItemDropRule.Common(ItemID.MilkCarton, 50, 1, 1));
 
             npcLoot.Add(ItemDropRule.ByCondition(new Special_DropRules.Raiko_Drop_Rule(), ModContent.ItemType<Meteor_Core>(), 10));

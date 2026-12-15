@@ -45,8 +45,8 @@ namespace Infernus.NPCs
 
         public override void SetDefaults()
         {
-            NPC.lifeMax = 2600;
-            NPC.damage = 36;
+            NPC.lifeMax = 1800;
+            NPC.damage = 34;
             NPC.defense = 14;
             NPC.knockBackResist = 0.0f;
             NPC.width = 50;
@@ -133,8 +133,8 @@ namespace Infernus.NPCs
                 Timer++;
             }
 
-            string y = Timer.ToString();
-            Main.NewText(y, 229, 214, 127);
+            //string y = Timer.ToString();
+            //Main.NewText(y, 229, 214, 127);
             if (Timer == 120)
             {
                 Check_Pos = true;

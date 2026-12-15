@@ -10,7 +10,7 @@ Projectiles: {
 }
 
 NPCs: {
-	Ruderibus.BossChecklistIntegration.SpawnInfo: While in the snow biome, use [i:5574].
+	Ruderibus.BossChecklistIntegration.SpawnInfo: Either craft a [i:Infernus/BossSummon] or gain it from killing Ruderibus's Recievers in the snow biome. Then use [i:Infernus/BossSummon] in the snow biome to summon Ruderibus.
 
 	Boulderminiboss: {
 		BossChecklistIntegration: {
@@ -35,19 +35,19 @@ NPCs: {
 
 	TemporalSquid: {
 		BossChecklistIntegration: {
-			SpawnInfo: While in the ocean biome use [i:5582] no matter the time.
+			SpawnInfo: While in the ocean biome, fish using [i:Infernus/Squid_BossSummon] to reel it in.
 			EntryName: Temporal Glow Squid
 		}
 	}
 
 	Shark: {
 		BossChecklistIntegration: {
-			SpawnInfo: Use a [i:5571]
+			SpawnInfo: Use a [i:Infernus/BeetleBait] while in the ocean biome.
 			EntryName: Serphious
 		}
 	}
 
-	Raiko.BossChecklistIntegration.SpawnInfo: Use a [i:5573] during night.
+	Raiko.BossChecklistIntegration.SpawnInfo: When it is night time, sacrifice a [i:Infernus/Scorched_Sinew] at the [i:Infernus/Raiko_Summon_Placeable] found somewhere on the worlds surface.
 }
 
 Items: {
@@ -378,8 +378,6 @@ Items: {
 	coralst: {
 	}
 
-	coralbeam.Tooltip: ""
-
 	BoulderTomb: {
 	}
 
@@ -662,7 +660,7 @@ Items: {
 
 	Meteor_Core: {
 		DisplayName: Meteor Core
-		Tooltip: Taking damage boosts the players melee stats
+		Tooltip: Taking more than 10 damage boosts the players melee stats
 	}
 
 	Ocean_Crest: {
@@ -684,10 +682,11 @@ Items: {
 		DisplayName: Gleaming Squid Intestine
 		Tooltip:
 			'''
-			Hitting enemies has a chance to create ink pickups on impact
+			Hitting enemies with magic attacks has a chance to create ink pickups on impact
 			Collecting 10 ink allows the player to summon an ink vortex
 			Summon the vortex by drinking a mana potion
-			The vortex gives a mana power boosting buff when the player touches it
+			The vortex spawns at the players cursor
+			The vortex gives a magic power boosting buff when the player touches it
 			'''
 	}
 

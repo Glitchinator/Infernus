@@ -25,8 +25,8 @@ namespace Infernus.NPCs
             NPC.damage = 30;
             NPC.defense = 14;
             NPC.knockBackResist = 0.6f;
-            NPC.width = 38;
-            NPC.height = 34;
+            NPC.width = 46;
+            NPC.height = 46;
             NPC.aiStyle = -1;
             NPC.noGravity = false;
             NPC.noTileCollide = true;

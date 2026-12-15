@@ -35,7 +35,7 @@ namespace Infernus.Items.Weapon.Ranged
         }
         public override void AddRecipes()
         {
-            CreateRecipe(60)
+            CreateRecipe(90)
             .AddIngredient(ItemID.BeeWax, 4)
             .AddIngredient(ItemID.Stinger, 2)
             .AddTile(TileID.Anvils)

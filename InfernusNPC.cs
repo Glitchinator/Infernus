@@ -142,32 +142,39 @@ namespace Infernus
                 shop.Add(ModContent.ItemType<Items.Weapon.HardMode.Ranged.TommyGun>(), Condition.DownedPlantera);
             }
         }
-
         public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
         {
-            if (InfernusWorld.BoulderInvasionUp && (Main.invasionX == Main.spawnTileX))
+            if (InfernusWorld.BoulderInvasionUp && (Main.invasionX == Main.spawnTileX))             
             {
-                pool.Clear();
-                if (NPC.downedGolemBoss)
-                {
-                    if (Main.rand.Next(5) > 0)
-                    {
-                        foreach (int i in BoulderInvasion.HMInvaders)
-                        {
-                            pool.Add(i, 1f);
-                        }
+                int spawnx = spawnInfo.PlayerFloorX - Main.spawnTileX;
+                int spawny = spawnInfo.PlayerFloorY - Main.spawnTileY;
 
+                bool inspawn = (spawnx * spawnx + spawny * spawny <= 100 * 100);
+
+                if (spawnInfo.Player.ZoneOverworldHeight && inspawn)
+                {
+                    pool.Clear();
+                    if (NPC.downedGolemBoss)
+                    {
+                        if (Main.rand.Next(5) > 0)
+                        {
+                            foreach (int i in BoulderInvasion.HMInvaders)
+                            {
+                                pool.Add(i, 1f);
+                            }
+
+                            foreach (int i in BoulderInvasion.PHMInvaders)
+                            {
+                                pool.Add(i, 1f);
+                            }
+                        }
+                    }
+                    else
+                    {
                         foreach (int i in BoulderInvasion.PHMInvaders)
                         {
                             pool.Add(i, 1f);
                         }
-                    }
-                }
-                else
-                {
-                    foreach (int i in BoulderInvasion.PHMInvaders)
-                    {
-                        pool.Add(i, 1f);
                     }
                 }
             }
@@ -190,7 +197,7 @@ namespace Infernus
             if (InfernusWorld.BoulderInvasionUp && (Main.invasionX == Main.spawnTileX))
             {
                 spawnRate = 5;
-                maxSpawns = 14;
+                maxSpawns = 12;
             }
         }
 
@@ -203,22 +210,66 @@ namespace Infernus
         }
         public override void OnKill(NPC npc)
         {
-            Player player = new Player();
             if (InfernusWorld.BoulderInvasionUp)
             {
+                if (npc.type == ModContent.NPCType<Boulder_Bat>())
+                {
+                    Main.invasionSize -= 2;
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        Main.ReportInvasionProgress(Main.invasionSizeStart - Main.invasionSize, Main.invasionSizeStart, 0, 0);
+                        NetMessage.SendData(MessageID.InvasionProgressReport, -1, -1, null, Main.invasionProgress, Main.invasionProgressMax, Main.invasionProgressIcon, Main.invasionProgressWave, 0, 0, 0);
+                    }
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        NetMessage.SendData(MessageID.WorldData);
+                    }
+                }
+                if (npc.type == ModContent.NPCType<Boulder_Cloud>())
+                {
+                    Main.invasionSize -= 2;
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        Main.ReportInvasionProgress(Main.invasionSizeStart - Main.invasionSize, Main.invasionSizeStart, 0, 0);
+                        NetMessage.SendData(MessageID.InvasionProgressReport, -1, -1, null, Main.invasionProgress, Main.invasionProgressMax, Main.invasionProgressIcon, Main.invasionProgressWave, 0, 0, 0);
+                    }
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        NetMessage.SendData(MessageID.WorldData);
+                    }
+                }
+                if (npc.type == ModContent.NPCType<Boulder_Corpse>())
+                {
+                    Main.invasionSize -= 2;
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        Main.ReportInvasionProgress(Main.invasionSizeStart - Main.invasionSize, Main.invasionSizeStart, 0, 0);
+                        NetMessage.SendData(MessageID.InvasionProgressReport, -1, -1, null, Main.invasionProgress, Main.invasionProgressMax, Main.invasionProgressIcon, Main.invasionProgressWave, 0, 0, 0);
+                    }
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        NetMessage.SendData(MessageID.WorldData);
+                    }
+                }
+                /*
                 int[] FullList = BoulderInvasion.GetInvadersNOW();
                 foreach (int invader in FullList)
                 {
                     if (npc.type == invader)
                     {
-                        Main.invasionSize -= 1;
-                        NetMessage.SendData(MessageID.InvasionProgressReport, player.whoAmI, -1, null, Main.invasionSizeStart - Main.invasionSize, Main.invasionSizeStart, Main.invasionType, 0f, 0, 0, 0);
+                        Main.invasionSize -= 2;
+                        foreach (Player p in Main.player)
+                        {
+                            NetMessage.SendData(MessageID.InvasionProgressReport, p.whoAmI, -1, null, Main.invasionSizeStart - Main.invasionSize, Main.invasionSizeStart, Main.invasionType, 0f, 0, 0, 0);
+                        }
                     }
                 }
+                */
             }
-            /*
+            
             if (InfernusSystem.Level_systemON == true && npc.boss == true)
             {
+                
                 // When you kill a boss, it checks weather another is alive, or if one isn't. Then removes your stress
                 // Alot better and less jank then old setup with timers and shit
                 for (int i = 0; i < Main.npc.Length; i++)
@@ -229,8 +280,9 @@ namespace Infernus
                     }
                     Is_Spawned = false;
                 }
+                
             }
-            */
+            
             if (InfernusSystem.Level_systemON == true)
             {
                 if (npc.type == NPCID.Plantera)

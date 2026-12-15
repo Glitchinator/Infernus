@@ -86,10 +86,12 @@ namespace Infernus
             {
                 tag["downedboulder"] = true;
             }
+            
             if (Level_systemON)
             {
                 tag["LevelON"] = true;
             }
+            
             if (Equite_Generated)
             {
                 tag["EquiteGenerated"] = true;
@@ -228,6 +230,16 @@ namespace Infernus
                 {
                     recipe.RemoveIngredient(ItemID.Diamond);
                     recipe.AddIngredient(ItemID.Diamond, 3);
+                }
+
+
+
+
+                if (recipe.HasResult(ItemID.ManaCrystal))
+                {
+                    recipe.RemoveIngredient(ItemID.FallenStar);
+                    recipe.AddIngredient(ItemID.FallenStar, 2);
+                    recipe.AddIngredient(ItemID.Glass, 10);
                 }
             }
         }

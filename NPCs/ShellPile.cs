@@ -17,8 +17,8 @@ namespace Infernus.NPCs
             NPC.damage = 22;
             NPC.defense = 8;
             NPC.knockBackResist = 0.9f;
-            NPC.width = 80;
-            NPC.height = 56;
+            NPC.width = 50;
+            NPC.height = 34;
             NPC.aiStyle = 1;
             NPC.noGravity = false;
             NPC.HitSound = SoundID.NPCHit1;
@@ -69,15 +69,9 @@ namespace Infernus.NPCs
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Ocean_Crest>(), 4));
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Wave_Crasher>(), 4));
-            npcLoot.Add(ItemDropRule.Common(ItemID.ShellPileBlock, 1, 1, 2));
-            npcLoot.Add(ItemDropRule.Common(ItemID.Coral, 1, 1, 2));
-            npcLoot.Add(ItemDropRule.Common(ItemID.Seashell, 1, 1, 2));
-            npcLoot.Add(ItemDropRule.Common(ItemID.JunoniaShell, 1, 1, 2));
-            npcLoot.Add(ItemDropRule.Common(ItemID.LightningWhelkShell, 1, 1, 2));
-            npcLoot.Add(ItemDropRule.Common(ItemID.TulipShell, 1, 1, 2));
-            npcLoot.Add(ItemDropRule.Common(ItemID.Starfish, 1, 1, 2));
+            npcLoot.Add(ItemDropRule.Common(ItemID.Coral, 2, 2, 7));
+            npcLoot.Add(ItemDropRule.Common(ItemID.Seashell, 2, 2, 7));
+            npcLoot.Add(ItemDropRule.Common(ItemID.Starfish, 2, 2, 7));
             npcLoot.Add(ItemDropRule.Common(ItemID.BBQRibs, 50, 1, 1));
         }
     }

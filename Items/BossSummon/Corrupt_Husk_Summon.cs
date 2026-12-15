@@ -15,8 +15,8 @@ namespace Infernus.Items.BossSummon
         }
         public override void SetDefaults()
         {
-            Item.width = 32;
-            Item.height = 22;
+            Item.width = 30;
+            Item.height = 28;
             Item.useTime = 20;
             Item.useAnimation = 20;
             Item.useStyle = ItemUseStyleID.HoldUp;
@@ -44,7 +44,6 @@ namespace Infernus.Items.BossSummon
             CreateRecipe()
             .AddIngredient(ModContent.ItemType<Placeable.Rock>(), 18)
             .AddIngredient(ModContent.ItemType<Crumbling_Basalt>(), 22)
-            .AddIngredient(ItemID.SandBlock, 16)
             .AddTile(TileID.DemonAltar)
             .Register();
         }

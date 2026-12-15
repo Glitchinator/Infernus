@@ -93,7 +93,7 @@ namespace Infernus.Projectiles
             if (Main.rand.NextFloat() * 2f < Projectile.Opacity)
             {
                 // Original Excalibur color: Color.Gold, Color.White
-                Color dustColor = Color.Lerp(Color.SkyBlue, Color.White, Main.rand.NextFloat() * 0.3f);
+                Color dustColor = Color.Lerp(Color.DarkGray, Color.White, Main.rand.NextFloat() * 0.3f);
                 Dust coloredDust = Dust.NewDustPerfect(Projectile.Center + dustRotation.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), DustID.FireworksRGB, dustVelocity * 1f, 100, dustColor, 0.4f);
                 coloredDust.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
                 coloredDust.noGravity = true;

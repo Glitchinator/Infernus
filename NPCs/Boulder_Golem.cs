@@ -19,13 +19,13 @@ namespace Infernus.NPCs
 
         public override void SetDefaults()
         {
-            NPC.lifeMax = 274;
-            NPC.damage = 35;
+            NPC.lifeMax = 120;
+            NPC.damage = 34;
             NPC.defense = 16;
             NPC.knockBackResist = 0.5f;
             NPC.width = 34;
             NPC.height = 42;
-            NPC.aiStyle = 26;
+            NPC.aiStyle = 3;
             NPC.noGravity = false;
             NPC.noTileCollide = false;
             NPC.HitSound = SoundID.NPCHit38;

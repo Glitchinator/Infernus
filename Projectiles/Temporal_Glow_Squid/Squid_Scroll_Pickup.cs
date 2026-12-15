@@ -27,7 +27,7 @@ namespace Infernus.Projectiles.Temporal_Glow_Squid
         }
         public override void OnSpawn(IEntitySource source)
         {
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
+            SoundEngine.PlaySound(SoundID.Item85, Projectile.position);
             for (int i = 0; i < 8; i++)
             {
                 Dust.NewDustPerfect(Projectile.Center, DustID.Wraith);
