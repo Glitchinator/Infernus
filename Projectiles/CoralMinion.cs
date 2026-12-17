@@ -40,15 +40,14 @@ namespace Infernus.Projectiles
         float RotationTimer;
         int rand_dist;
         float rand_speed;
-        int timer;
-        int rand_shoot_time;
+        float rand_shoot_time;
         private Vector2 destination;
         float inertia = 20;
         float speed = 16f;
         public override void OnSpawn(IEntitySource source)
         {
             rand_dist = Main.rand.Next(20, 80);
-            rand_shoot_time = Main.rand.Next(30, 60);
+            rand_shoot_time = Main.rand.NextFloat(30f, 60f);
             rand_speed = Main.rand.NextFloat(1.5f,3f);
         }
         public override void AI()
@@ -107,6 +106,7 @@ namespace Infernus.Projectiles
             {
                 Projectile.position = destination;
                 Projectile.velocity *= 0.1f;
+                Projectile.netUpdate = true;
             }
 
 
@@ -120,13 +120,10 @@ namespace Infernus.Projectiles
             if (player.HasMinionAttackTargetNPC)
             {
                 NPC npc = Main.npc[player.MinionAttackTargetNPC];
-                float between = Vector2.Distance(npc.Center, Projectile.Center);
-                if (between < 2000f)
                 {
                     targetCenter = npc.Center;
-                    float detween = Vector2.Distance(targetCenter, Projectile.Center);
-                    distanceFromTarget = detween;
                     foundTarget = true;
+                    Projectile.ai[0] = 0f;
                 }
             }
             if (!foundTarget)
@@ -144,44 +141,57 @@ namespace Infernus.Projectiles
                         if (((closest && inRange) || !foundTarget) && (lineOfSight || closeThroughWall))
                         {
                             targetCenter = npc.Center;
-                            float detween = Vector2.Distance(targetCenter, Projectile.Center);
-                            distanceFromTarget = detween;
                             foundTarget = true;
+                            Projectile.ai[0] = 0f;
                         }
                     }
                 }
             }
-            if (foundTarget)
+            if (Projectile.ai[1] > 0f)
             {
-                Vector2 pos = targetCenter - Projectile.Center;
-                var f = pos.ToRotation();
-                Projectile.rotation = f;
-                timer++;
-                if (timer >= rand_shoot_time)
+                Projectile.ai[1] += 1f;
+                if (Main.rand.NextBool(3))
                 {
-                    for (int k = 0; k < 5; k++)
-                    {
-                        Vector2 speed_Dust = Main.rand.NextVector2Unit();
-                        Dust wand = Dust.NewDustPerfect(Projectile.Center + speed_Dust * 6, DustID.Water, speed_Dust, 0, default, Scale: 1.2f);
-                        wand.noGravity = true;
-                    }
-                    Vector2 shootVel = targetCenter - Projectile.Center;
-                    if (shootVel == Vector2.Zero)
-                    {
-                        shootVel = new Vector2(0f, 1f);
-                    }
-                    shootVel.Normalize();
-                    shootVel *= 13;
-                    Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, shootVel.X, shootVel.Y, ModContent.ProjectileType<Coral_Minion_Shot>(), (int)(Projectile.damage * 0.66f), Projectile.knockBack, Main.myPlayer, 0f, Projectile.owner);
-                    timer = 0;
+                    Projectile.ai[1] += 1f;
                 }
             }
-            else
+            if (Projectile.ai[1] > rand_shoot_time)
             {
-                timer = 0;
-                Vector2 pos = Main.MouseWorld - Projectile.Center;
-                var f = pos.ToRotation();
-                Projectile.rotation = f;
+                Projectile.ai[1] = 0f;
+                Projectile.netUpdate = true;
+            }
+            if (Projectile.ai[0] == 0f)
+            {
+                if (foundTarget)
+                {
+                    Vector2 pos = targetCenter - Projectile.Center;
+                    var f = pos.ToRotation();
+                    Projectile.rotation = f;
+
+                    if (Projectile.ai[1] == 0f)
+                    {
+                        Projectile.ai[1] = 1f;
+                        if (Main.myPlayer == Projectile.owner)
+                        {
+                            Vector2 shootVel = targetCenter - Projectile.Center;
+                            if (shootVel == Vector2.Zero)
+                            {
+                                shootVel = new Vector2(0f, 1f);
+                            }
+                            shootVel.Normalize();
+                            shootVel *= 13;
+                            Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, shootVel.X, shootVel.Y, ModContent.ProjectileType<Coral_Minion_Shot>(), (int)(Projectile.damage * 0.66f), Projectile.knockBack, Main.myPlayer, 0f, Projectile.owner);
+                            Projectile.ai[1] = 1f;
+                        }
+                    }
+                }
+                else
+                {
+                    Projectile.ai[0] = 0f;
+                    Vector2 pos = Main.MouseWorld - Projectile.Center;
+                    var f = pos.ToRotation();
+                    Projectile.rotation = f;
+                }
             }
         }
         public override bool MinionContactDamage()

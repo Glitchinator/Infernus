@@ -55,7 +55,7 @@ namespace Infernus.NPCs
             NPC.npcSlots = 10;
         }
 
-        int Timer;
+        //int Timer;
         bool is_dashing = false;
         bool is_below = false;
         bool Check_below = false;
@@ -72,9 +72,8 @@ namespace Infernus.NPCs
         {
             if (Check_below == false)
             {
-                InfernusWorld.Ruderibus_Timer++;
+                NPC.ai[0] += 1f;
             }
-            Timer = InfernusWorld.Ruderibus_Timer;
             Player player = Main.player[NPC.target];
             NPC.netUpdate = true;
             NPC.TargetClosest(true);
@@ -140,38 +139,38 @@ namespace Infernus.NPCs
                 Ice_Cone_Blast();
             }
             */
-            if (Timer == 340)
+            if (NPC.ai[0] == 340f)
             {
                 is_dashing = true;
                 SoundEngine.PlaySound(SoundID.ForceRoar, NPC.position);
                 Dash();
             }
-            if (Timer == 420)
+            if (NPC.ai[0] == 420f)
             {
                 is_dashing = true;
                 SoundEngine.PlaySound(SoundID.ForceRoar, NPC.position);
                 Dash();
             }
-            if (Timer == 500)
+            if (NPC.ai[0] == 500f)
             {
                 is_dashing = true;
                 SoundEngine.PlaySound(SoundID.ForceRoar, NPC.position);
                 Dash();
             }
-            if (Timer == 580)
+            if (NPC.ai[0] == 580f)
             {
                 is_dashing = true;
                 SoundEngine.PlaySound(SoundID.ForceRoar, NPC.position);
                 Dash();
             }
-            if (Timer == 660)
+            if (NPC.ai[0] == 660f)
             {
                 is_dashing = false;
                 //InfernusWorld.Ruderibus_Switch = false;
                 speed = 8f;
             }
 
-            if(Timer == 960)
+            if(NPC.ai[0] == 960f)
             {
                 if(is_below == false)
                 {
@@ -181,12 +180,12 @@ namespace Infernus.NPCs
                 //Timer = 801;
             }
 
-            if(Timer == 1020)
+            if(NPC.ai[0] == 1020f)
             {
                 is_dashing = true;
                 Strong_Dash();
             }
-            if(Timer == 1140)
+            if(NPC.ai[0] == 1140f)
             {
                 is_dashing = false;
                 is_below = false;
@@ -194,7 +193,7 @@ namespace Infernus.NPCs
             }
 
 
-            if(Timer == 1900)
+            if(NPC.ai[0] == 1900f)
             {
                 if (is_below == false)
                 {
@@ -203,38 +202,38 @@ namespace Infernus.NPCs
                 is_below = true;
                 // hands start speeding up
             }
-            if(Timer == 1960)
+            if(NPC.ai[0] == 1960f)
             {
                 is_dashing = true;
                 Strong_Dash();
             }
-            if(Timer == 1970)
+            if(NPC.ai[0] == 1970f)
             {
                 Ice_Wall();
             }
-            if (Timer == 1990)
+            if (NPC.ai[0] == 1990f)
             {
                 Ice_Wall();
             }
-            if (Timer == 2010)
+            if (NPC.ai[0] == 2010f)
             {
                 Ice_Wall();
             }
-            if (Timer == 2040)
+            if (NPC.ai[0] == 2040f)
             {
                 is_dashing = false;
                 is_below = false;
                 speed = 8f;
             }
 
-            if (Timer == 2300)
+            if (NPC.ai[0] == 2300f)
             {
                 Spinnn = true;
                 Chasing = true;
                 speed = 8f;
                 Move_Location = 3;
             }
-            if (Timer == 2700)
+            if (NPC.ai[0] == 2700f)
             {
                 Spinnn = false;
                 Chasing = false;
@@ -396,7 +395,7 @@ namespace Infernus.NPCs
         public override void OnKill()
         {
             InfernusSystem.downedRuderibus = true;
-            InfernusWorld.Ruderibus_Timer = 0;
+            //InfernusWorld.Ruderibus_Timer = 0;
 
             if (InfernusSystem.Equite_Generated == false)
             {
@@ -596,7 +595,7 @@ namespace Infernus.NPCs
         }
         public override void OnSpawn(IEntitySource source)
         {
-            InfernusWorld.Ruderibus_Timer = 0;
+            //InfernusWorld.Ruderibus_Timer = 0;
             Spawn_IceShards();
         }
         private float Magnitude(Vector2 mag)

@@ -56,9 +56,9 @@ namespace Infernus.NPCs
             NPC.npcSlots = 6;
             NPC.alpha = 255;
         }
-        int Timer;
-        int Timer_Tornado;
-        int Timer_SecondPhase;
+        //i/nt Timer;
+        //int Timer_Tornado;
+        //int Timer_SecondPhase;
         int frameSpeed = 16;
         bool secondphase = false;
         bool spawn_anim = false;
@@ -68,7 +68,6 @@ namespace Infernus.NPCs
             Player player = Main.player[NPC.target];
             NPC.TargetClosest(true);
             NPC.rotation = NPC.velocity.X * 0.01f;
-            NPC.netUpdate = true;
 
             if (NPC.target < 0 || NPC.target == 255 || player.dead || !player.active)
             {
@@ -100,425 +99,367 @@ namespace Infernus.NPCs
             }
             if (NPC.life <= (NPC.lifeMax / 2))
             {
-                secondphase = true;
-            }
-            Timer++;
-            Timer_Tornado++;
-            if (secondphase == true)
-            {
-                SoundEngine.PlaySound(SoundID.Zombie93, NPC.position);
-                frameSpeed = 4;
-                Timer = 10000;
-                if (Timer == 10000)
+                if (secondphase == false)
                 {
-                    Timer_SecondPhase++;
+                    NPC.ai[0] = 0f;
+                    secondphase = true;
                 }
             }
+            // ai 0 is attack timer both first and second phase
+            NPC.ai[0] += 1f;
+            // ai 1 = tornado timer
+            NPC.ai[1] += 1f;
+
             #region Tornado_Summon_Timer
             {
                 if (InfernusSystem.Level_systemON == true)
                 {
                     // every 5 sec
-                    if (Timer_Tornado >= 300)
+                    if (NPC.ai[1] >= 300f)
                     {
                         Pre_Typhoon();
                     }
-                    if (Timer_Tornado == 300)
+                    if (NPC.ai[1] == 300f)
                     {
                         SoundEngine.PlaySound(SoundID.Item35, NPC.position);
                     }
-                    if (Timer_Tornado == 360)
+                    if (NPC.ai[1] == 360f)
                     {
                         SoundEngine.PlaySound(SoundID.Item35, NPC.position);
                     }
-                    if (Timer_Tornado == 420)
+                    if (NPC.ai[1] == 420f)
                     {
                         SoundEngine.PlaySound(SoundID.Item35, NPC.position);
                     }
-                    if (Timer_Tornado == 480)
+                    if (NPC.ai[1] == 480f)
                     {
                         SoundEngine.PlaySound(SoundID.Zombie103, NPC.position);
                         Typhoon();
-                        Timer_Tornado = 0;
+                        NPC.ai[1] = 0f;
                     }
                 }
                 else if (Main.expertMode == true)
                 {
                     // every 6 sec
-                    if (Timer_Tornado >= 360)
+                    if (NPC.ai[1] >= 360f)
                     {
                         Pre_Typhoon();
                     }
-                    if (Timer_Tornado == 360)
+                    if (NPC.ai[1] == 360f)
                     {
                         SoundEngine.PlaySound(SoundID.Item35, NPC.position);
                     }
-                    if (Timer_Tornado == 420)
+                    if (NPC.ai[1] == 420f)
                     {
                         SoundEngine.PlaySound(SoundID.Item35, NPC.position);
                     }
-                    if (Timer_Tornado == 480)
+                    if (NPC.ai[1] == 480f)
                     {
                         SoundEngine.PlaySound(SoundID.Item35, NPC.position);
                     }
-                    if (Timer_Tornado == 540)
+                    if (NPC.ai[1] == 540f)
                     {
                         SoundEngine.PlaySound(SoundID.Zombie103, NPC.position);
                         Typhoon();
-                        Timer_Tornado = 0;
+                        NPC.ai[1] = 0f;
                     }
                 }
                 else
                 {
                     // every 7 sec
-                    if (Timer_Tornado >= 420)
+                    if (NPC.ai[1] >= 420f)
                     {
                         Pre_Typhoon();
                     }
-                    if (Timer_Tornado == 480)
+                    if (NPC.ai[1] == 480f)
                     {
                         SoundEngine.PlaySound(SoundID.Item35, NPC.position);
                     }
-                    if (Timer_Tornado == 540)
+                    if (NPC.ai[1] == 540f)
                     {
                         SoundEngine.PlaySound(SoundID.Item35, NPC.position);
                     }
-                    if (Timer_Tornado == 600)
+                    if (NPC.ai[1] == 600f)
                     {
                         SoundEngine.PlaySound(SoundID.Item35, NPC.position);
                     }
-                    if (Timer_Tornado == 660)
+                    if (NPC.ai[1] == 660f)
                     {
                         SoundEngine.PlaySound(SoundID.Zombie103, NPC.position);
                         Typhoon();
-                        Timer_Tornado = 0;
+                        NPC.ai[1] = 0f;
                     }
                 }
+            }
+            #endregion
+            #region second_phase
+            if (secondphase == true)
+            {
+                SoundEngine.PlaySound(SoundID.Zombie93, NPC.position);
+                frameSpeed = 4;
+                if (NPC.ai[0] == 60f)
+                {
+                    SoundEngine.PlaySound(SoundID.Item171, NPC.position);
+                    InkBolt();
+                }
+                if (NPC.ai[0] == 100f)
+                {
+                    SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
+                    InkRain();
+                }
+                if (NPC.ai[0] == 180f)
+                {
+                    SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
+                    InkRain();
+                }
+                if (NPC.ai[0] == 210f)
+                {
+                    SoundEngine.PlaySound(SoundID.Item171, NPC.position);
+                    InkBolt();
+                }
+                if (210f < NPC.ai[0] && NPC.ai[0] < 270f)
+                {
+                    if (NPC.HasValidTarget)
+                    {
+                        if (player.velocity.X > 0)
+                        {
+                            for (int k = 0; k < 4; k++)
+                            {
+                                Vector2 position = player.Center + new Vector2(300f, 150f);
+                                Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
+                                Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
+                                Sword.noGravity = true;
+                            }
+                        }
+                        if (player.velocity.X < 0)
+                        {
+                            for (int k = 0; k < 4; k++)
+                            {
+                                Vector2 position = player.Center + new Vector2(-300f, 150f);
+                                Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
+                                Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
+                                Sword.noGravity = true;
+                            }
+                        }
+                        if (player.velocity.X == 0)
+                        {
+                            for (int k = 0; k < 4; k++)
+                            {
+                                Vector2 position = player.Center + new Vector2(300f, 150f);
+                                Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
+                                Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
+                                Sword.noGravity = true;
+                            }
+                        }
+                    }
+                }
+                if (NPC.ai[0] == 270f)
+                {
+                    // ink jets // Temporal Tower
+                    NPC.ai[0] = 10000f;
+                }
+                if (NPC.ai[0] == 330f)
+                {
+                    SoundEngine.PlaySound(SoundID.Item171, NPC.position);
+                    InkBolt();
+                }
+                if (NPC.ai[0] == 390f)
+                {
+                    SoundEngine.PlaySound(SoundID.Item171, NPC.position);
+                    InkBolt();
+                }
+                if (NPC.ai[0] == 440f)
+                {
+                    SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
+                    InkRain();
+                }
+                if (NPC.ai[0] == 490f)
+                {
+                    SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
+                    InkRain();
+                }
+                if (NPC.ai[0] == 550f)
+                {
+                    SoundEngine.PlaySound(SoundID.Item171, NPC.position);
+                    InkBolt();
+                }
+                if (550f < NPC.ai[0] && NPC.ai[0] < 610f)
+                {
+                    if (NPC.HasValidTarget)
+                    {
+                        if (player.velocity.X > 0)
+                        {
+                            for (int k = 0; k < 4; k++)
+                            {
+                                Vector2 position = player.Center + new Vector2(300f, 150f);
+                                Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
+                                Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
+                                Sword.noGravity = true;
+                            }
+                        }
+                        if (player.velocity.X < 0)
+                        {
+                            for (int k = 0; k < 4; k++)
+                            {
+                                Vector2 position = player.Center + new Vector2(-300f, 150f);
+                                Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
+                                Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
+                                Sword.noGravity = true;
+                            }
+                        }
+                        if (player.velocity.X == 0)
+                        {
+                            for (int k = 0; k < 4; k++)
+                            {
+                                Vector2 position = player.Center + new Vector2(-300f, 150f);
+                                Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
+                                Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
+                                Sword.noGravity = true;
+                            }
+                        }
+                    }
+                }
+                if (NPC.ai[0] == 610f)
+                {
+                    // ink jets // temporal Tower
+                    NPC.ai[0] = 11000f;
+                }
+                if (NPC.ai[0] == 670f)
+                {
+                    SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
+                    InkRain();
+                }
+                if (NPC.ai[0] == 730f)
+                {
+                    SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
+                    InkRain();
+                }
+                if (NPC.ai[0] == 730f)
+                {
+                    NPC.ai[0] = 40f;
+                }
+                if (NPC.ai[0] == 10001f)
+                {
+                    if (NPC.HasValidTarget)
+                    {
+                        if (player.velocity.X > 0)
+                        {
+                            Teleport_Left();
+                        }
+                        if (player.velocity.X < 0)
+                        {
+                            Teleport_Right();
+                        }
+                        if (player.velocity.X == 0)
+                        {
+                            Teleport_Left();
+                        }
+                    }
+
+                }
+                if (NPC.ai[0] == 10121f)
+                {
+                    NPC.ai[0] = 300f;
+                }
+
+                if (NPC.ai[0] >= 10001f)
+                {
+                    InkJets();
+                    NPC.rotation = MathHelper.ToRadians(180);
+                }
+
+
+
+
+                if (NPC.ai[0] == 11001f)
+                {
+                    if (NPC.HasValidTarget)
+                    {
+                        if (player.velocity.X > 0)
+                        {
+                            Teleport_Left();
+                        }
+                        if (player.velocity.X < 0)
+                        {
+                            Teleport_Right();
+                        }
+                        if (player.velocity.X == 0)
+                        {
+                            Teleport_Left();
+                        }
+                    }
+                }
+                if (NPC.ai[0] == 11121f)
+                {
+                    NPC.ai[0] = 650f;
+                }
+                return;
             }
             #endregion
             #region First_Phase
-            if (Timer == 60)
+            if (NPC.ai[0] == 60f)
             {
                 SoundEngine.PlaySound(SoundID.Item171, NPC.position);
                 InkBolt();
             }
-            if (Timer == 120)
+            if (NPC.ai[0] == 120f)
             {
                 SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
                 InkRain();
             }
-            if (Timer == 180)
+            if (NPC.ai[0] == 180f)
             {
                 SoundEngine.PlaySound(SoundID.Item171, NPC.position);
                 InkBolt();
             }
-            if (Timer == 240)
+            if (NPC.ai[0] == 240f)
             {
                 SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
                 InkRain();
             }
-            if (Timer == 300)
+            if (NPC.ai[0] == 300f)
             {
                 SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
                 InkRain();
             }
-            if (Timer == 360)
+            if (NPC.ai[0] == 360f)
             {
                 SoundEngine.PlaySound(SoundID.Item171, NPC.position);
                 InkBolt();
             }
-            if (Timer == 420)
+            if (NPC.ai[0] == 420f)
             {
                 SoundEngine.PlaySound(SoundID.Item171, NPC.position);
                 InkBolt();
             }
-            if (Timer == 480)
+            if (NPC.ai[0] == 480f)
             {
                 SoundEngine.PlaySound(SoundID.Item171, NPC.position);
                 InkBolt();
             }
-            if (Timer == 540)
+            if (NPC.ai[0] == 540f)
             {
                 SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
                 InkRain();
             }
-            if (Timer == 600)
+            if (NPC.ai[0] == 600f)
             {
                 SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
                 InkRain();
             }
-            if (Timer == 660)
+            if (NPC.ai[0] == 660f)
             {
                 SoundEngine.PlaySound(SoundID.Item171, NPC.position);
                 InkBolt();
             }
-            if (Timer == 720)
+            if (NPC.ai[0] == 720f)
             {
                 SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
                 InkRain();
             }
-            if (Timer == 780)
+            if (NPC.ai[0] == 780f)
             {
-                Timer = 0;
-            }
-            #endregion
-            #region Second_Phase
-            if (Timer_SecondPhase == 60)
-            {
-                SoundEngine.PlaySound(SoundID.Item171, NPC.position);
-                InkBolt();
-            }
-            if (Timer_SecondPhase == 100)
-            {
-                SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
-                InkRain();
-            }
-            if (Timer_SecondPhase == 180)
-            {
-                SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
-                InkRain();
-            }
-            if (Timer_SecondPhase == 210)
-            {
-                SoundEngine.PlaySound(SoundID.Item171, NPC.position);
-                InkBolt();
-            }
-            if(210 < Timer_SecondPhase && Timer_SecondPhase < 270)
-            {
-                if (Main.netMode == NetmodeID.SinglePlayer)
-                {
-                    if (player.velocity.X > 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(-300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                }
-                if (Main.netMode == NetmodeID.MultiplayerClient)
-                {
-                    if (player.velocity.X > 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(-300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                }
-            }
-            if (Timer_SecondPhase == 270)
-            {
-                // ink jets // Temporal Tower
-                Timer_SecondPhase = 10000;
-            }
-            if (Timer_SecondPhase == 330)
-            {
-                SoundEngine.PlaySound(SoundID.Item171, NPC.position);
-                InkBolt();
-            }
-            if (Timer_SecondPhase == 390)
-            {
-                SoundEngine.PlaySound(SoundID.Item171, NPC.position);
-                InkBolt();
-            }
-            if (Timer_SecondPhase == 440)
-            {
-                SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
-                InkRain();
-            }
-            if (Timer_SecondPhase == 490)
-            {
-                SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
-                InkRain();
-            }
-            if (Timer_SecondPhase == 550)
-            {
-                SoundEngine.PlaySound(SoundID.Item171, NPC.position);
-                InkBolt();
-            }
-            if (550 < Timer_SecondPhase && Timer_SecondPhase < 610)
-            {
-                if (Main.netMode == NetmodeID.SinglePlayer)
-                {
-                    if (player.velocity.X > 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(-300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(-300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                }
-                if (Main.netMode == NetmodeID.MultiplayerClient)
-                {
-                    if (player.velocity.X > 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                    if (player.velocity.X < 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(-300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                    if (player.velocity.X == 0)
-                    {
-                        for (int k = 0; k < 4; k++)
-                        {
-                            Vector2 position = player.Center + new Vector2(-300f, 150f);
-                            Vector2 speed = Main.rand.NextVector2Circular(1.2f, 2f);
-                            Dust Sword = Dust.NewDustPerfect(position + speed * 32, DustID.Electric, speed * 3, Scale: 1f);
-                            Sword.noGravity = true;
-                        }
-                    }
-                }
-            }
-            if (Timer_SecondPhase == 610)
-            {
-                // ink jets // temporal Tower
-                Timer_SecondPhase = 11000;
-            }
-            if (Timer_SecondPhase == 670)
-            {
-                SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
-                InkRain();
-            }
-            if (Timer_SecondPhase == 730)
-            {
-                SoundEngine.PlaySound(SoundID.NPCDeath19, NPC.position);
-                InkRain();
-            }
-            if (Timer_SecondPhase == 730)
-            {
-                Timer_SecondPhase = 40;
-            }
-            #endregion
-            #region Temporal_Tower
-            if (Timer_SecondPhase == 10001)
-            {
-                if (player.velocity.X > 0)
-                {
-                    Teleport_Left();
-                }
-                if (player.velocity.X < 0)
-                {
-                    Teleport_Right();
-                }
-                if (player.velocity.X == 0)
-                {
-                    Teleport_Left();
-                }
-            }
-            if(Timer_SecondPhase == 10121)
-            {
-                Timer_SecondPhase = 300;
-            }
-
-            if(Timer_SecondPhase >= 10001)
-            {
-                InkJets();
-                NPC.rotation = MathHelper.ToRadians(180);
-            }
-
-
-
-
-            if (Timer_SecondPhase == 11001)
-            {
-                if (player.velocity.X > 0)
-                {
-                    Teleport_Left();
-                }
-                if (player.velocity.X < 0)
-                {
-                    Teleport_Right();
-                }
-                if (player.velocity.X == 0)
-                {
-                    Teleport_Right();
-                }
-            }
-            if (Timer_SecondPhase == 11121)
-            {
-                Timer_SecondPhase = 650;
+                NPC.ai[0] = 0f;
             }
             #endregion
         }
@@ -536,6 +477,7 @@ namespace Infernus.NPCs
                 NPC.Center = position;
                 NPC.velocity.X = -6;
                 NPC.velocity.Y = 0;
+                NPC.netUpdate = true;
                 if (Main.netMode == NetmodeID.Server)
                 {
                     NetMessage.SendData(MessageID.SyncNPC, NPC.whoAmI);
@@ -550,6 +492,7 @@ namespace Infernus.NPCs
                 NPC.Center = position;
                 NPC.velocity.X = 6;
                 NPC.velocity.Y = 0;
+                NPC.netUpdate = true;
                 if (Main.netMode == NetmodeID.Server)
                 {
                     NetMessage.SendData(MessageID.SyncNPC, NPC.whoAmI);
@@ -586,7 +529,7 @@ namespace Infernus.NPCs
         }
         private void Move(Vector2 offset)
         {
-            if(Timer_SecondPhase >= 10000)
+            if (NPC.ai[0] >= 10000f)
             {
                 return;
             }
@@ -662,6 +605,7 @@ namespace Infernus.NPCs
                     {
                         Dust.NewDust(position, (int)spawnarea, 1, DustID.Wraith, 1f, -2.5f, 0, default, 1f);
                     }
+                    Projectile.NewProjectile(NPC.GetSource_FromAI(), position, -Vector2.UnitY, ModContent.ProjectileType<Typhoon_Holo>(), 0, 0f, Main.myPlayer);
                 }
             }
             if (Main.netMode == NetmodeID.MultiplayerClient)

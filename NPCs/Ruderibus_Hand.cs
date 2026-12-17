@@ -43,17 +43,12 @@ namespace Infernus.NPCs
             return ModContent.NPCType<Ruderibus>();
         }
 
-        public static int Life_Type()
-        {
-            return Main.npc[ModContent.NPCType<Ruderibus>()].whoAmI;
-        }
-
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = 1;
             NPCID.Sets.BossBestiaryPriority.Add(Type);
         }
-        int Timer;
+        //int Timer;
         int Ice_Shard_Area = 120;
         private Vector2 destination;
         float inertia = 5;
@@ -101,8 +96,7 @@ namespace Infernus.NPCs
             }
 
             NPC.realLife = Main.npc[ParentIndex].whoAmI;
-            Timer = InfernusWorld.Ruderibus_Timer;
-            NPC.netUpdate = true;
+            NPC.ai[3] = Main.npc[ParentIndex].ai[0];
             NPC.TargetClosest();
             //NPC.dontTakeDamage = true;
             Player player = Main.player[NPC.target];
@@ -127,27 +121,27 @@ namespace Infernus.NPCs
                 return;
             }
 
-            if (Timer == 220)
+            if (NPC.ai[3] == 220f)
             {
                 Ice_Shard_Area = 24;
                 circle_player = true;
                 NPC.knockBackResist = 0.0f;
             }
-            if(Timer == 260)
+            if(NPC.ai[3] == 260f)
             {
                 if (Which_Fist == 0)
                 {
                     Whoops_Ahh_Pimp_Down_Ahhhh_Pimp_IN_DISTRESS();
                 }
             }
-            if(Timer == 300)
+            if(NPC.ai[3] == 300f)
             {
                 if (Which_Fist == 0)
                 {
                     Whoops_Ahh_Pimp_Down_Ahhhh_Pimp_IN_DISTRESS();
                 }
             }
-            if (Timer == 340)
+            if (NPC.ai[3] == 340f)
             {
                 dashing = true;
 
@@ -165,14 +159,14 @@ namespace Infernus.NPCs
                 }
                 //Ice_Shard_Area = 120;
             }
-            if (Timer == 380)
+            if (NPC.ai[3] == 380f)
             {
                 if (Which_Fist == 1)
                 {
                     Whoops_Ahh_Pimp_Down_Ahhhh_Pimp_IN_DISTRESS();
                 }
             }
-            if (Timer == 420)
+            if (NPC.ai[3] == 420f)
             {
                 if (Which_Fist == 1)
                 {
@@ -188,14 +182,14 @@ namespace Infernus.NPCs
                 }
                 //Ice_Shard_Area = 120;
             }
-            if (Timer == 460)
+            if (NPC.ai[3] == 460f)
             {
                 if (Which_Fist == 2)
                 {
                     Whoops_Ahh_Pimp_Down_Ahhhh_Pimp_IN_DISTRESS();
                 }
             }
-            if (Timer == 500)
+            if (NPC.ai[3] == 500f)
             {
                 if (Which_Fist == 2)
                 {
@@ -211,14 +205,14 @@ namespace Infernus.NPCs
                 }
                 //Ice_Shard_Area = 120;
             }
-            if (Timer == 540)
+            if (NPC.ai[3] == 540f)
             {
                 if (Which_Fist == 3)
                 {
                     Whoops_Ahh_Pimp_Down_Ahhhh_Pimp_IN_DISTRESS();
                 }
             }
-            if (Timer == 580)
+            if (NPC.ai[3] == 580f)
             {
                 if (Which_Fist == 3)
                 {
@@ -230,7 +224,7 @@ namespace Infernus.NPCs
                 }
                 //Ice_Shard_Area = 120;
             }
-            if(Timer == 660)
+            if(NPC.ai[3] == 660f)
             {
                 //Ice_Shard_Area = 120;
                 circle_player = false;
@@ -238,24 +232,24 @@ namespace Infernus.NPCs
                 NPC.knockBackResist = 0.3f;
             }
 
-            if(Timer == 960)
+            if(NPC.ai[3] == 960f)
             {
                 Ice_Shard_Area = 24;
             }
 
-            if(Timer == 1040)
+            if(NPC.ai[3] == 1040f)
             {
                 Horizontal_Ice();
             }
-            if (Timer == 1070)
+            if (NPC.ai[3] == 1070f)
             {
                 Horizontal_Ice();
             }
-            if (Timer == 1100)
+            if (NPC.ai[3] == 1100f)
             {
                 Horizontal_Ice();
             }
-            if (Timer == 1140)
+            if (NPC.ai[3] == 1140f)
             {
                 if (Which_Fist == 0)
                 {
@@ -280,17 +274,17 @@ namespace Infernus.NPCs
                 //Ice_Shard_Area = 120;
             }
 
-            if(Timer == 1420)
+            if(NPC.ai[3] == 1420f)
             {
                 Ice_Shard_Area = 30;
                 circle_player = true;
                 inertia = 3;
             }
-            if(Timer == 1500)
+            if(NPC.ai[3] == 1500f)
             {
                 dashing = true;
             }
-            if(Timer == 1550)
+            if(NPC.ai[3] == 1550f)
             {
                 //Ice_Shard_Area = 0;
                 //NPC.color = Color.Yellow;
@@ -364,7 +358,7 @@ namespace Infernus.NPCs
                     Main.instance.CameraModifiers.Add(modifier);
                 }
             }
-            if (Timer == 1600)
+            if (NPC.ai[3] == 1600f)
             {
                 Player_Position = Vector2.Zero;
                 should_explode = false;
@@ -392,30 +386,30 @@ namespace Infernus.NPCs
                     Ice_Shard_Area = rand_dist;
                 }
             }
-            if(Timer == 1900)
+            if(NPC.ai[3] == 1900f)
             {
                 speed_up = true;
             }
-            if(Timer == 2040)
+            if(NPC.ai[3] == 2040f)
             {
                 //ruderibus done layer ice mines
                 speed_up = false;
             }
-            if (Timer == 2300)
+            if (NPC.ai[3] == 2300f)
             {
                 speed_up = true;
             }
-            if (Timer == 2350 || Timer == 2400 || Timer == 2450 || Timer == 2500 || Timer == 2550 || Timer == 2600 || Timer == 2650)
+            if (NPC.ai[3] == 2350f || NPC.ai[3] == 2400f || NPC.ai[3] == 2450f || NPC.ai[3] == 2500f || NPC.ai[3] == 2550f || NPC.ai[3] == 2600f || NPC.ai[3] == 2650f)
             {
                 InkBolt();
             }
-            if (Timer == 2700)
+            if (NPC.ai[3] == 2700f)
             {
                 speed_up = false;
             }
-            if(Timer == 2701)
+            if(NPC.ai[3] == 2701f)
             {
-                InfernusWorld.Ruderibus_Timer = 0;
+                Main.npc[ParentIndex].ai[0] = 0f;
             }
 
             /*
@@ -480,7 +474,7 @@ namespace Infernus.NPCs
                 NPC.velocity = new Vector2(0, 0);
             }
             */
-            if (dashing == true && !(Timer <= 1630 && Timer >= 1550))
+            if (dashing == true && !(NPC.ai[3] <= 1630f && NPC.ai[3] >= 1550f))
             {
                 NPC.velocity.Y = NPC.velocity.Y * 0.98f;
                 NPC.velocity.X = NPC.velocity.X * 0.98f;

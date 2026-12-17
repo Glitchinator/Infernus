@@ -1,4 +1,5 @@
 ﻿using Infernus.Items.Materials;
+using Infernus.NPCs;
 using Infernus.Placeable;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,12 +12,12 @@ using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 using Terraria.ObjectData;
 using Terraria.Utilities;
 
 namespace Infernus.Tiles
 {
-    
     public class Raiko_Summon_Tile : ModTile
     {
         public override void SetStaticDefaults()
@@ -57,47 +58,63 @@ namespace Infernus.Tiles
         }
         public override bool RightClick(int i, int j)
         {
-            if (Main.dayTime == false && !NPC.AnyNPCs(Mod.Find<ModNPC>("Raiko").Type))
+            if (Main.dayTime == false)
             {
-                Player player = Main.LocalPlayer;
-                if(player.HasItemInAnyInventory(ModContent.ItemType<Scorched_Sinew>()))
+                if(!NPC.AnyNPCs(ModContent.NPCType<Raiko>()))
                 {
-                    Point p = new Point(i, j);
-                    Vector2 g = p.ToWorldCoordinates();
-                    player.ConsumeItem(ModContent.ItemType<Scorched_Sinew>());
-                    for (int k = 0; k < 26; k++)
+                    Player player = Main.LocalPlayer;
                     {
-                        Vector2 speed2 = Main.rand.NextVector2Unit();
-                        Dust wand = Dust.NewDustPerfect(g, DustID. SolarFlare, speed2 * 16, Scale: 1.3f);
-                        wand.noGravity = true;
-                    }
-                    SoundEngine.PlaySound(SoundID.NPCHit52, g);
-                    if (Main.netMode != NetmodeID.MultiplayerClient)
+                        Point p = new Point(i, j);
+                        Vector2 g = p.ToWorldCoordinates();
 
-                    {
-                        NPC.SpawnOnPlayer(player.whoAmI, Mod.Find<ModNPC>("Raiko").Type);
+                        for (int k = 0; k < 26; k++)
+                        {
+                            Vector2 speed2 = Main.rand.NextVector2Unit();
+                            Dust wand = Dust.NewDustPerfect(g, DustID.SolarFlare, speed2 * 16, Scale: 1.3f);
+                            wand.noGravity = true;
+                        }
+                        SoundEngine.PlaySound(SoundID.NPCHit52, g);
+                        if (Main.netMode != NetmodeID.MultiplayerClient)
+                        {
+                            NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<Raiko>());
+                        }
+                        else
+                        {
+                            ModPacket packet = Mod.GetPacket();
+                            packet.Write((byte)0);
+                            packet.Write((byte)player.whoAmI);
+                            packet.Send();
+                        }
+                        /*
+                        if (Main.netMode == NetmodeID.Server)
+                        {
+                            NetMessage.SendData(MessageID.SpawnBossUseLicenseStartEvent, player.whoAmI, ModContent.NPCType<Raiko>());
+                        }
+                        */
+                        player.ConsumeItem(ModContent.ItemType<Scorched_Sinew>());
                     }
                 }
                 else
                 {
+                    Player player = Main.LocalPlayer;
                     if (Main.netMode == NetmodeID.SinglePlayer)
                     {
                         Main.NewText("Bring an offering to summon the meteor", 239, 106, 15);
                     }
-                    if (Main.netMode == NetmodeID.Server)
+                    if (Main.netMode != NetmodeID.SinglePlayer)
                     {
                         ChatHelper.SendChatMessageToClient(NetworkText.FromLiteral("Bring an offering to summon the meteor"), new(239, 106, 15), player.whoAmI);
                     }
                 }
             }
-            else if (Main.dayTime == true)
+            else
             {
                 Player player = Main.LocalPlayer;
                 if (Main.netMode == NetmodeID.SinglePlayer)
                 {
                     Main.NewText("The sun shines brighter than the flame, come back at night.", 239, 106, 15);
                 }
-                if (Main.netMode == NetmodeID.Server)
+                if (Main.netMode != NetmodeID.SinglePlayer)
                 {
                     ChatHelper.SendChatMessageToClient(NetworkText.FromLiteral("The sun shines brighter than the flame, come back at night."), new(239, 106, 15), player.whoAmI);
                 }

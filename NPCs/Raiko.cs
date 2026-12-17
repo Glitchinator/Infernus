@@ -36,6 +36,7 @@ namespace Infernus.NPCs
             NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.OnFire] = true;
             NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Frostburn] = true;
             NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;
+            NPCID.Sets.MPAllowedEnemies[Type] = true;
         }
 
         public override void SetDefaults()
@@ -59,7 +60,7 @@ namespace Infernus.NPCs
         }
         bool is_dashing = false;
         int rand_i = 0;
-        int Timer;
+        //int Timer;
         bool looking_at_player = false;
         int Move_Location = 0;
         int Move_X = 0;
@@ -74,7 +75,6 @@ namespace Infernus.NPCs
         public override void AI()
         {
             Player player = Main.player[NPC.target];
-            NPC.netUpdate = true;
             NPC.TargetClosest();
 
             if (looking_at_player == false)
@@ -149,21 +149,21 @@ namespace Infernus.NPCs
                 Move_X = -500;
                 Move_Y = 0;
             }
-            Timer++;
+            NPC.ai[0] += 1f;
             {
                 
-                if (Timer == 160)
+                if (NPC.ai[0] == 160f)
                 {
                     looking_at_player = true;
                     SoundEngine.PlaySound(SoundID.NPCDeath14, NPC.position);
                     Meteor_Spawner();
                 }
-                if (Timer == 180)
+                if (NPC.ai[0] == 180f)
                 {
                     SoundEngine.PlaySound(SoundID.NPCDeath14, NPC.position);
                     Meteor_Spawner();
                 }
-                if (Timer == 200)
+                if (NPC.ai[0] == 200f)
                 {
                     looking_at_player = false;
                     SoundEngine.PlaySound(SoundID.NPCDeath14, NPC.position);
@@ -271,7 +271,7 @@ namespace Infernus.NPCs
                 }
                 */
                 
-                if (Timer == 360)
+                if (NPC.ai[0] == 360f)
                 {
                     is_dashing = true;
                     looking_at_player = true;
@@ -287,11 +287,11 @@ namespace Infernus.NPCs
                         Left = false;
                     }
                 }
-                if(Timer == 440)
+                if(NPC.ai[0] == 440f)
                 {
                     PreDash();
                 }
-                if (Timer == 460)
+                if (NPC.ai[0] == 460f)
                 {
                     should_move = false;
                     Dash_Move = false;
@@ -300,7 +300,7 @@ namespace Infernus.NPCs
                     SoundEngine.PlaySound(SoundID.ForceRoar, NPC.position);
                     Dash();
                 }
-                if (Timer == 510)
+                if (NPC.ai[0] == 510f)
                 {
                     is_dashing = true;
                     looking_at_player = true;
@@ -316,11 +316,11 @@ namespace Infernus.NPCs
                         Dash_Move = true;
                     }
                 }
-                if (Timer == 590)
+                if (NPC.ai[0] == 590f)
                 {
                     PreDash();
                 }
-                if (Timer == 610)
+                if (NPC.ai[0] == 610f)
                 {
                     looking_at_player = false;
                     should_move = false;
@@ -329,52 +329,52 @@ namespace Infernus.NPCs
                     SoundEngine.PlaySound(SoundID.ForceRoar, NPC.position);
                     Dash();
                 }
-                if (Timer == 660)
+                if (NPC.ai[0] == 660f)
                 {
                     is_dashing = false;
                     looking_at_player = false;
                     should_move = true;
                     speed = 5f;
                 }
-                if (Timer == 700)
+                if (NPC.ai[0] == 700f)
                 {
                     looking_at_player = true;
                     SoundEngine.PlaySound(SoundID.NPCDeath14, NPC.position);
                     Meteor_Spawner();
                 }
-                if (Timer == 720)
+                if (NPC.ai[0] == 720f)
                 {
                     looking_at_player = false;
                     SoundEngine.PlaySound(SoundID.NPCDeath14, NPC.position);
                     Meteor_Spawner();
                 }
-                if (Timer == 820)
+                if (NPC.ai[0] == 820f)
                 {
                     looking_at_player = false;
                     Meteor_Rain_Move = true;
                     is_dashing = true;
                 }
-                if (Timer == 860)
+                if (NPC.ai[0] == 860f)
                 {
                     SoundEngine.PlaySound(SoundID.Item124, NPC.position);
                     Meteor_Shower();
                 }
-                if (Timer == 940)
+                if (NPC.ai[0] == 940f)
                 {
                     SoundEngine.PlaySound(SoundID.Item124, NPC.position);
                     Meteor_Shower();
                 }
-                if (Timer == 1020)
+                if (NPC.ai[0] == 1020f)
                 {
                     SoundEngine.PlaySound(SoundID.Item124, NPC.position);
                     Meteor_Shower();
                 }
-                if (Timer == 1100)
+                if (NPC.ai[0] == 1100f)
                 {
                     SoundEngine.PlaySound(SoundID.Item124, NPC.position);
                     Meteor_Shower();
                 }
-                if (Timer == 1130)
+                if (NPC.ai[0] == 1130f)
                 {
                     looking_at_player = false;
                     should_move = true;
@@ -382,30 +382,30 @@ namespace Infernus.NPCs
                     Meteor_Rain_Move = false;
                     speed = 6f;
                 }
-                if (Timer == 1260)
+                if (NPC.ai[0] == 1260f)
                 {
                     looking_at_player = true;
                     SoundEngine.PlaySound(SoundID.NPCDeath14, NPC.position);
                     Meteor_Spawner();
                 }
-                if (Timer == 1280)
+                if (NPC.ai[0] == 1280f)
                 {
                     SoundEngine.PlaySound(SoundID.NPCDeath14, NPC.position);
                     Meteor_Spawner();
                 }
-                if (Timer == 1300)
+                if (NPC.ai[0] == 1300f)
                 {
                     looking_at_player = false;
                     SoundEngine.PlaySound(SoundID.NPCDeath14, NPC.position);
                     Meteor_Spawner();
                 }
-                if (Timer == 1400)
+                if (NPC.ai[0] == 1400f)
                 {
                     looking_at_player = true;
                     should_move = false;
                     is_dashing = true;
                 }
-                if (Timer >= 1400)
+                if (NPC.ai[0] >= 1400f)
                 {
                     // dust amount = 6
                     if (Main.rand.NextBool(Dust_amount))
@@ -414,51 +414,51 @@ namespace Infernus.NPCs
                         Dust.NewDust(NPC.position + NPC.velocity, NPC.width, NPC.height, DustID.Torch, NPC.velocity.X * -0.5f, NPC.velocity.Y * -0.5f, 0, default, 1.7f);
                     }
                 }
-                if(Timer == 1430)
+                if(NPC.ai[0] == 1430f)
                 {
                     Dust_amount = 5;
                 }
-                if (Timer == 1450)
+                if (NPC.ai[0] == 1450f)
                 {
                     Dust_amount = 3;
                 }
-                if (Timer == 1460)
+                if (NPC.ai[0] == 1460f)
                 {
                     Dust_amount = 1;
                 }
-                if (Timer == 1490)
+                if (NPC.ai[0] == 1490f)
                 {
                     Huge_Meteor();
                     Dust_amount = 6;
                 }
 
-                if (Timer == 1520)
+                if (NPC.ai[0] == 1520f)
                 {
                     Dust_amount = 5;
                 }
-                if (Timer == 1540)
+                if (NPC.ai[0] == 1540f)
                 {
                     Dust_amount = 3;
                 }
-                if (Timer == 1550)
+                if (NPC.ai[0] == 1550f)
                 {
                     Dust_amount = 1;
                 }
-                if (Timer == 1580)
+                if (NPC.ai[0] == 1580f)
                 {
                     Huge_Meteor();
                     Dust_amount = 6;
                 }
-                if(Timer == 1610)
+                if(NPC.ai[0] == 1610f)
                 {
                     looking_at_player = false;
                     should_move = true;
                     is_dashing = false;
                     speed = 5f;
                 }
-                if(Timer == 1700)
+                if(NPC.ai[0] == 1700f)
                 {
-                    Timer = 0;
+                    NPC.ai[0] = 0;
                 }
                 
 
@@ -555,7 +555,7 @@ namespace Infernus.NPCs
             {
                 return;
             }
-            if (Timer >= 10000)
+            if (NPC.ai[0] >= 10000)
             {
                 Dust.NewDust(NPC.position + NPC.velocity, NPC.width, NPC.height, DustID.SolarFlare, NPC.velocity.X * -0.5f, NPC.velocity.Y * -0.5f, 0, default, 1.7f);
                 Dust.NewDust(NPC.position + NPC.velocity, NPC.width, NPC.height, DustID.Torch, NPC.velocity.X * -0.5f, NPC.velocity.Y * -0.5f, 0, default, 1.7f);

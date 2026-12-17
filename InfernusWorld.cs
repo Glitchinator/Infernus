@@ -30,7 +30,7 @@ namespace Infernus
 
         public int Boulder_Cooldown = 360000; // 1.6 hour cooldown for boulder invasion, for natural spawning
 
-        public static int Ruderibus_Timer;
+        //public static int Ruderibus_Timer;
 
         public static int Boulder_Boss_Timer;
 
