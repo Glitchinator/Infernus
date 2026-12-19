@@ -24,7 +24,8 @@ namespace Infernus.NPCs
     public class Raiko : ModNPC
     {
         private Player player;
-        private float speed;
+        //private float speed;
+        //npc.ai[1] = speed
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[NPC.type] = 3;
@@ -305,7 +306,7 @@ namespace Infernus.NPCs
                     is_dashing = true;
                     looking_at_player = true;
                     should_move = true;
-                    speed = 7f;
+                    NPC.ai[1] = 7f;
                     Vector2 pos = NPC.Center - player.Center;
                     if (Left == false)
                     {
@@ -334,7 +335,7 @@ namespace Infernus.NPCs
                     is_dashing = false;
                     looking_at_player = false;
                     should_move = true;
-                    speed = 5f;
+                    NPC.ai[1] = 5f;
                 }
                 if (NPC.ai[0] == 700f)
                 {
@@ -380,7 +381,7 @@ namespace Infernus.NPCs
                     should_move = true;
                     is_dashing = false;
                     Meteor_Rain_Move = false;
-                    speed = 6f;
+                    NPC.ai[1] = 6f;
                 }
                 if (NPC.ai[0] == 1260f)
                 {
@@ -454,7 +455,7 @@ namespace Infernus.NPCs
                     looking_at_player = false;
                     should_move = true;
                     is_dashing = false;
-                    speed = 5f;
+                    NPC.ai[1] = 5f;
                 }
                 if(NPC.ai[0] == 1700f)
                 {
@@ -569,24 +570,29 @@ namespace Infernus.NPCs
             if ( magnitude <= 80f)
             {
                 Move_Location = Main.rand.Next(6);
-                speed = 6f;
+                NPC.ai[1] = 6f;
             }
             if(Move_Location == Move_Location)
             {
-                speed += 0.1f;
+                NPC.ai[1] += 0.1f;
             }
-            if (magnitude > speed)
+            if (magnitude > NPC.ai[1])
             {
-                move *= speed / magnitude;
+                move *= NPC.ai[1] / magnitude;
             }
             float turnResistance = 16f;
             move = (NPC.velocity * turnResistance + move) / (turnResistance + 1f);
             magnitude = Magnitude(move);
-            if (magnitude > speed)
+            if (magnitude > NPC.ai[1])
             {
-                move *= speed / magnitude;
+                move *= NPC.ai[1] / magnitude;
             }
             NPC.velocity = move;
+            NPC.netUpdate = true;
+            if (Main.netMode == NetmodeID.Server)
+            {
+                NetMessage.SendData(MessageID.SyncNPC, NPC.whoAmI);
+            }
         }
         private void PreDash()
         {
@@ -599,6 +605,11 @@ namespace Infernus.NPCs
                     float rotation = (float)Math.Atan2(NPC.Center.Y - player.position.Y, NPC.Center.X - player.position.X);
                     NPC.velocity.X = (float)(Math.Cos(rotation) * 9);
                     NPC.velocity.Y = (float)(Math.Sin(rotation) * 9);
+                }
+                NPC.netUpdate = true;
+                if (Main.netMode == NetmodeID.Server)
+                {
+                    NetMessage.SendData(MessageID.SyncNPC, NPC.whoAmI);
                 }
             }
         }
@@ -619,6 +630,11 @@ namespace Infernus.NPCs
                     }
                     NPC.velocity.X = (float)(Math.Cos(rotation) * 9 * (magnitude / 230)) * -1;
                     NPC.velocity.Y = (float)(Math.Sin(rotation) * 9 * (magnitude / 230)) * -1;
+                }
+                NPC.netUpdate = true;
+                if (Main.netMode == NetmodeID.Server)
+                {
+                    NetMessage.SendData(MessageID.SyncNPC, NPC.whoAmI);
                 }
             }
             for (int i = 0; i < 30; i++)

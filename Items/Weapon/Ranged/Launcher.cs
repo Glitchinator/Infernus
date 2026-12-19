@@ -20,12 +20,12 @@ namespace Infernus.Items.Weapon.Ranged
 
         public override void SetDefaults()
         {
-            Item.damage = 8;
+            Item.damage = 16;
             Item.DamageType = DamageClass.Ranged;
             Item.width = 56;
             Item.height = 22;
-            Item.useAnimation = 43;
-            Item.useTime = 43;
+            Item.useAnimation = 21;
+            Item.useTime = 21;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 7f;
             Item.value = Item.buyPrice(0, 8, 50, 0);
@@ -56,13 +56,13 @@ namespace Infernus.Items.Weapon.Ranged
                 {
                     SoundLimitBehavior = SoundLimitBehavior.IgnoreNew
                 });
-                for (int i = 0; i < 22; i++)
+                for (int i = 0; i < 10; i++)
                 {
 
-                    Vector2 newVelocity = velocity.RotatedByRandom(MathHelper.ToRadians(30));
+                    Vector2 newVelocity = velocity.RotatedByRandom(MathHelper.ToRadians(20));
 
 
-                    newVelocity *= 1f - Main.rand.NextFloat(0.9f);
+                    newVelocity *= 1f - Main.rand.NextFloat(0.75f);
 
                     Projectile.NewProjectileDirect(source, position, newVelocity, type, damage, knockback, player.whoAmI);
                 }
@@ -79,7 +79,7 @@ namespace Infernus.Items.Weapon.Ranged
         {
             CreateRecipe()
             .AddIngredient(ModContent.ItemType<Placeable.Rock>(), 42)
-            .AddIngredient(ItemID.MusketBall, 999)
+            .AddIngredient(ModContent.ItemType<Items.Weapon.Ranged.Desert_Blaster>())
             .AddTile(TileID.Anvils)
             .Register();
         }

@@ -6,7 +6,7 @@ namespace Infernus.Projectiles.Temporal_Glow_Squid.Boss
 {
     public class Typhoon_Holo : ModProjectile
     {
-        public override string Texture => "Infernus/Items/Weapon/Melee/Hatchet";
+        public override string Texture => "Infernus/Projectiles/Temporal_Glow_Squid/Boss/InkTyphoon";
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 3;
@@ -20,9 +20,9 @@ namespace Infernus.Projectiles.Temporal_Glow_Squid.Boss
             Projectile.hostile = false;
             Projectile.netImportant = true;
             Projectile.penetrate = -1;
-            Projectile.timeLeft = 1;
+            Projectile.timeLeft = 2;
             Projectile.tileCollide = false;
-            Projectile.alpha = 100;
+            Projectile.alpha = 200;
 
             DrawOffsetX = -30;
             DrawOriginOffsetY = -35;

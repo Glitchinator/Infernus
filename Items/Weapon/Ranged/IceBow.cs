@@ -50,13 +50,15 @@ namespace Infernus.Items.Weapon.Ranged
         {
             for (int i = 0; i < 2; i++)
             {
+                Vector2 target = Main.screenPosition + new Vector2(Main.mouseX, Main.mouseY);
+                Vector2 positio2n = Main.MouseWorld - new Vector2(Main.rand.NextFloat(1001) * -player.direction, 100f);
+                positio2n.Y -= 20 * i;
+                Vector2 heading = target - positio2n;
 
-                Vector2 newVelocity = velocity.RotatedByRandom(MathHelper.ToRadians(8));
-
-
-                newVelocity *= 1f - Main.rand.NextFloat(0.7f);
-
-                Projectile.NewProjectileDirect(source, position, newVelocity, ModContent.ProjectileType<Projectiles.Ice_Slash_Ranged>(), 12, knockback, player.whoAmI);
+                heading.Normalize();
+                heading *= velocity.Length();
+                heading.Y += Main.rand.Next(-10, 11) * 0.02f;
+                Projectile.NewProjectile(source, positio2n, heading, ModContent.ProjectileType<Projectiles.Ice_Slash_Ranged>(), damage / 2, knockback, player.whoAmI, 0f, 0);
             }
             Projectile.NewProjectileDirect(source, position, velocity, type, damage, knockback, player.whoAmI);
             return false;

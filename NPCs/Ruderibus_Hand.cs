@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -81,6 +82,14 @@ namespace Infernus.NPCs
             NPC.aiStyle = -1;
             NPC.boss = true;
             //NPC.realLife = ParentIndex;
+        }
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(Which_Fist);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            Which_Fist = reader.ReadInt32();
         }
         public override void AI()
         {
@@ -557,6 +566,11 @@ namespace Infernus.NPCs
                     NPC.velocity.Y = (float)(Math.Sin(rotation) * 12 * (magnitude / 200)) * -1;
                 }
             }
+            NPC.netUpdate = true;
+            if (Main.netMode == NetmodeID.Server)
+            {
+                NetMessage.SendData(MessageID.SyncNPC, NPC.whoAmI);
+            }
         }
 
         private void Horizontal_Ice()
@@ -569,7 +583,7 @@ namespace Infernus.NPCs
         }
         private void Whoops_Ahh_Pimp_Down_Ahhhh_Pimp_IN_DISTRESS()
         {
-            if (NPC.HasValidTarget && Main.netMode != NetmodeID.MultiplayerClient)
+            if (NPC.HasValidTarget)
             {
                 for (int k = 0; k < 14; k++)
                 {

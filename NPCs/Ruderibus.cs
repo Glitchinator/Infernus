@@ -295,6 +295,11 @@ namespace Infernus.NPCs
                     NPC.velocity.X = (float)(Math.Cos(rotation) * 11) * -1;
                     NPC.velocity.Y = (float)(Math.Sin(rotation) * 11) * -1;
                 }
+                NPC.netUpdate = true;
+                if (Main.netMode == NetmodeID.Server)
+                {
+                    NetMessage.SendData(MessageID.SyncNPC, NPC.whoAmI);
+                }
             }
             for (int i = 0; i < 30; i++)
             {
@@ -348,6 +353,11 @@ namespace Infernus.NPCs
                     float rotation = (float)Math.Atan2((NPC.Center.Y) - (player.position.Y + (player.height)), (NPC.Center.X) - (player.position.X + (player.width)));
                     NPC.velocity.X = (float)(Math.Cos(rotation) * 21) * -1;
                     NPC.velocity.Y = (float)(Math.Sin(rotation) * 21) * -1;
+                }
+                NPC.netUpdate = true;
+                if (Main.netMode == NetmodeID.Server)
+                {
+                    NetMessage.SendData(MessageID.SyncNPC, NPC.whoAmI);
                 }
             }
             for (int i = 0; i < 30; i++)
@@ -452,6 +462,11 @@ namespace Infernus.NPCs
             if (Move_Location == Move_Location && Chasing == false)
             {
                 speed += 0.1f;
+                NPC.netUpdate = true;
+                if (Main.netMode == NetmodeID.Server)
+                {
+                    NetMessage.SendData(MessageID.SyncNPC, NPC.whoAmI);
+                }
             }
             if (magnitude <= 80f && Chasing == false)
             {

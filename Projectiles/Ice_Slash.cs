@@ -36,7 +36,12 @@ namespace Infernus.Projectiles
         }
         public override void OnSpawn(IEntitySource source)
         {
-            SoundEngine.PlaySound(SoundID.Item105, Projectile.position);
+            SoundEngine.PlaySound(SoundID.Item105 with
+            {
+                Volume = 0.5f,
+                Pitch = -0.8f,
+                SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest
+            }, Projectile.position);
 
             for (int i = 0; i < 16; i++)
             {

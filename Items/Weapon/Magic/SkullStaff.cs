@@ -16,12 +16,12 @@ namespace Infernus.Items.Weapon.Magic
 
         public override void SetDefaults()
         {
-            Item.damage = 40;
+            Item.damage = 32;
             Item.DamageType = DamageClass.Magic;
             Item.width = 48;
             Item.height = 48;
-            Item.useAnimation = 38;
-            Item.useTime = 38;
+            Item.useAnimation = 30;
+            Item.useTime = 30;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 5f;
             Item.value = Item.buyPrice(0, 6, 50, 0);
@@ -30,7 +30,7 @@ namespace Infernus.Items.Weapon.Magic
             Item.autoReuse = true;
             Item.noMelee = true;
             Item.shoot = ModContent.ProjectileType<Projectiles.Bone>();
-            Item.shootSpeed = 13f;
+            Item.shootSpeed = 14f;
             Item.mana = 10;
         }
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)

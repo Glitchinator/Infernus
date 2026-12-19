@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
@@ -77,6 +78,13 @@ namespace Infernus.Projectiles
                 Projectile.Kill();
             }
             Projectile.timeLeft = 67;
+
+            Projectile.soundDelay--;
+            if (Projectile.soundDelay <= 16)
+            {
+                SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
+                Projectile.soundDelay = 51;
+            }
             // In our item, we spawn the projectile with the direction, max time, and scale
             // Projectile.ai[0] == direction
             // Projectile.ai[1] == max time
@@ -104,7 +112,7 @@ namespace Infernus.Projectiles
             float percentageOfLife = Projectile.localAI[0] / Projectile.ai[1]; // The current time over the max time.
             float direction = Projectile.ai[0];
             float velocityRotation = Projectile.velocity.ToRotation();
-            float adjustedRotation = MathHelper.Pi * direction * percentageOfLife + velocityRotation + direction * MathHelper.Pi + player.fullRotation + g;
+            float adjustedRotation = MathHelper.Pi * direction * percentageOfLife + velocityRotation + direction * MathHelper.Pi + player.fullRotation; // + g;
             Projectile.rotation = adjustedRotation; // Set the rotation to our to the new rotation we calculated.
 
             float scaleMulti = 0.6f; // Excalibur, Terra Blade, and The Horseman's Blade is 0.6f; True Excalibur is 1f; default is 0.2f 
@@ -118,28 +126,13 @@ namespace Infernus.Projectiles
             // Look at AI_190_NightsEdge() in Projectile.cs for the others.
 
             // Here we spawn some dust inside the arc of the swing.
-            float dustRotation = Projectile.rotation + Main.rand.NextFloatDirection() * MathHelper.PiOver2 * 0.7f;
-            Vector2 dustPosition = Projectile.Center + dustRotation.ToRotationVector2() * 84f * Projectile.scale;
-            Vector2 dustVelocity = (dustRotation + Projectile.ai[0] * MathHelper.PiOver2).ToRotationVector2();
-            if (Main.rand.NextFloat() * 2f < Projectile.Opacity)
-            {
-                // Original Excalibur color: Color.Gold, Color.White
-                Color dustColor = Color.Lerp(color, Color.White, Main.rand.NextFloat() * 0.3f);
-                Dust coloredDust = Dust.NewDustPerfect(Projectile.Center + dustRotation.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), DustID.FireworksRGB, dustVelocity * 1f, 100, dustColor, 0.4f);
-                coloredDust.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
-                coloredDust.noGravity = true;
-            }
-
-            if (Main.rand.NextFloat() * 1.5f < Projectile.Opacity)
-            {
-                // Original Excalibur color: Color.White
-                Dust.NewDustPerfect(dustPosition, DustID.TintableDustLighted, dustVelocity, 100, Color.SkyBlue * Projectile.Opacity, 1.2f * Projectile.Opacity);
-            }
 
             Projectile.scale *= Projectile.ai[2]; // Set the scale of the projectile to the scale of the item.
 
-            // If the projectile is as old as the max animation time, kill the projectile.
-            if (Projectile.localAI[0] >= (Projectile.ai[1] + 4))
+            //
+            //If the projectile is as old as the max animation time, kill the projectile.
+            
+            if (Projectile.localAI[0] >= (Projectile.ai[1] * 1.75f))
             {
                 reverse = true;
             }
@@ -147,6 +140,7 @@ namespace Infernus.Projectiles
             {
                 reverse = false;
             }
+            
 
             // This for loop spawns the visuals when using Flasks (weapon imbues)
             for (float i = -MathHelper.PiOver4; i <= MathHelper.PiOver4; i += MathHelper.PiOver2)
@@ -246,15 +240,23 @@ namespace Infernus.Projectiles
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            Player player = Main.player[Projectile.owner];
-            player.AddBuff(ModContent.BuffType<Aeritite_Sword_Buff>(), 200);
-            // Vanilla has several particles that can easily be used anywhere.
-            // The particles from the Particle Orchestra are predefined by vanilla and most can not be customized that much.
-            // Use auto complete to see the other ParticleOrchestraType types there are.
-            // Here we are spawning the Excalibur particle randomly inside of the target's hitbox.
-            ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.StardustPunch,
-                new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) },
-                Projectile.owner);
+            /*
+            if (reverse == true)
+            {
+                reverse = false;
+            }
+            else
+            {
+                reverse = true;
+            }
+            */
+                // Vanilla has several particles that can easily be used anywhere.
+                // The particles from the Particle Orchestra are predefined by vanilla and most can not be customized that much.
+                // Use auto complete to see the other ParticleOrchestraType types there are.
+                // Here we are spawning the Excalibur particle randomly inside of the target's hitbox.
+                ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.StardustPunch,
+                    new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) },
+                    Projectile.owner);
 
             // You could also spawn dusts at the enemy position. Here is simple an example:
             // Dust.NewDust(Main.rand.NextVector2FromRectangle(target.Hitbox), 0, 0, ModContent.DustType<Content.Dusts.Sparkle>());
@@ -278,9 +280,9 @@ namespace Infernus.Projectiles
             float lightingColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates()).ToVector3().Length() / (float)Math.Sqrt(3.0);
             lightingColor = Utils.Remap(lightingColor, 0.2f, 1f, 0f, 1f);
 
-            Color backDarkColor = color; // Original Excalibur color: Color(180, 160, 60)
-            Color middleMediumColor = color; // Original Excalibur color: Color(255, 255, 80)
-            Color frontLightColor = color; // Original Excalibur color: Color(255, 240, 150)
+            Color backDarkColor = new Color(2, 139, 218); // Original Excalibur color: Color(180, 160, 60)
+            Color middleMediumColor = new Color(68, 187, 253); // Original Excalibur color: Color(255, 255, 80)
+            Color frontLightColor = new Color(154, 218, 254); // Original Excalibur color: Color(255, 240, 150)
 
             Color whiteTimesLerpTime = Color.White * lerpTime * 0.5f;
             whiteTimesLerpTime.A = (byte)(whiteTimesLerpTime.A * (1f - lightingColor));
@@ -317,6 +319,8 @@ namespace Infernus.Projectiles
 
             // Uncomment this line for a visual representation of the projectile's size.
             // Main.EntitySpriteDraw(TextureAssets.MagicPixel.Value, position, sourceRectangle, Color.Orange * 0.75f, 0f, origin, scale, spriteEffects);
+
+
 
             return false;
         }

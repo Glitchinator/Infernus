@@ -212,8 +212,8 @@ Mods: {
 			}
 
 			Squid_Fishbowl_Buff: {
-				DisplayName: Squid_ Fishbowl_ Buff
-				Description: Mods.Infernus.Buffs.Squid_Fishbowl_Buff.Description
+				DisplayName: Hypnotic Squid
+				Description: In a fishbowl? What.
 			}
 
 			Ancient_Whiphead: {
@@ -1415,7 +1415,10 @@ Mods: {
 				Tooltip: Explodes into stingers
 			}
 
-			IceBow.DisplayName: Verglas Bow
+			IceBow: {
+				DisplayName: Verglas Bow
+				Tooltip: Ice spikes shoot back at the player
+			}
 
 			July4th: {
 				DisplayName: Celebration Chainshotgun
@@ -1432,7 +1435,7 @@ Mods: {
 				Tooltip:
 					'''
 					'Shoots 6 slugs at once, talk about the recoil'
-					2.8 Sec Charge Time
+					1.4 Sec Charge Time
 					'''
 			}
 

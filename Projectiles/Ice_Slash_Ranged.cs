@@ -28,17 +28,12 @@ namespace Infernus.Projectiles
         }
         public override void OnSpawn(IEntitySource source)
         {
-            SoundEngine.PlaySound(SoundID.Item105, Projectile.position);
-            float speedMulti = Main.rand.NextFloat(0.22f);
-
-            Vector2 newVelocity = Projectile.velocity.RotatedByRandom(MathHelper.ToRadians(24));
-
-
-            newVelocity *= speedMulti;
-
-            var smokeGore = Gore.NewGoreDirect(Projectile.GetSource_Death(), Projectile.position, default, Main.rand.Next(GoreID.Smoke1, GoreID.Smoke3 + 1));
-            smokeGore.velocity = newVelocity;
-            // smokeGore.velocity += Vector2.One;
+            SoundEngine.PlaySound(SoundID.Item105 with
+            {
+                Volume = 0.5f,
+                Pitch = -0.8f,
+                SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest
+            }, Projectile.position);
 
             for (int k = 0; k < 5; k++)
             {

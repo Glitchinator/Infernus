@@ -33,7 +33,7 @@ namespace Infernus.Items.Weapon.Magic
             Item.noMelee = true;
             Item.shoot = ModContent.ProjectileType<CrimShot>();
             Item.shootSpeed = 13f;
-            Item.mana = 9;
+            Item.mana = 8;
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {

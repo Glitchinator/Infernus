@@ -585,7 +585,7 @@ namespace Infernus.NPCs
             {
 
                 float spawnarea = player.velocity.X * 70;
-                Vector2 position = player.Top + new Vector2(spawnarea + Main.rand.Next(-100, 100), Main.rand.Next(50, 100));
+                Vector2 position = player.Top + new Vector2(spawnarea, 0);
 
                 Projectile.NewProjectile(NPC.GetSource_FromAI(), position, -Vector2.UnitY, ModContent.ProjectileType<InkTyphoon>(), 10, 0f, Main.myPlayer);
             }
@@ -593,34 +593,13 @@ namespace Infernus.NPCs
 
         private void Pre_Typhoon()
         {
-            if (Main.netMode == NetmodeID.SinglePlayer)
+            if (NPC.HasValidTarget)
             {
-                if (NPC.HasValidTarget)
-                {
-                    player = Main.player[NPC.target];
-                    float spawnarea = player.velocity.X * 70;
-                    Vector2 position = player.Top + new Vector2(spawnarea + Main.rand.Next(-100, 100), Main.rand.Next(50, 100));
+                player = Main.player[NPC.target];
+                float spawnarea = player.velocity.X * 70;
+                Vector2 position = player.Top + new Vector2(spawnarea, 0);
 
-                    if (Main.rand.NextBool(1))
-                    {
-                        Dust.NewDust(position, (int)spawnarea, 1, DustID.Wraith, 1f, -2.5f, 0, default, 1f);
-                    }
-                    Projectile.NewProjectile(NPC.GetSource_FromAI(), position, -Vector2.UnitY, ModContent.ProjectileType<Typhoon_Holo>(), 0, 0f, Main.myPlayer);
-                }
-            }
-            if (Main.netMode == NetmodeID.MultiplayerClient)
-            {
-                if (NPC.HasValidTarget)
-                {
-                    player = Main.player[NPC.target];
-                    float spawnarea = player.velocity.X * 70;
-                    Vector2 position = player.Top + new Vector2(spawnarea + Main.rand.Next(-100, 100), Main.rand.Next(50, 100));
-
-                    if (Main.rand.NextBool(1))
-                    {
-                        Dust.NewDust(position, (int)spawnarea, 1, DustID.Wraith, 1f, -2.5f, 0, default, 1f);
-                    }
-                }
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), position, -Vector2.UnitY, ModContent.ProjectileType<Typhoon_Holo>(), 0, 0f, Main.myPlayer);
             }
         }
         private void InkJets()

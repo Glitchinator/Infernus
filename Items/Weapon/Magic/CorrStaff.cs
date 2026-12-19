@@ -15,7 +15,7 @@ namespace Infernus.Items.Weapon.Magic
 
         public override void SetDefaults()
         {
-            Item.damage = 22;
+            Item.damage = 16;
             Item.DamageType = DamageClass.Magic;
             Item.width = 50;
             Item.height = 50;

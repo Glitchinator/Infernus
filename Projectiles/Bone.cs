@@ -17,7 +17,7 @@ namespace Infernus.Projectiles
             Projectile.width = 16;
             Projectile.hostile = false;
             Projectile.timeLeft = 250;
-            Projectile.penetrate = 3;
+            Projectile.penetrate = 6;
             Projectile.netImportant = true;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 20;
@@ -33,7 +33,7 @@ namespace Infernus.Projectiles
             if (Projectile.ai[0] >= 15f)
             {
                 Projectile.ai[0] = 15f;
-                Projectile.velocity.Y = Projectile.velocity.Y + 0.1f;
+                Projectile.velocity.Y = Projectile.velocity.Y + 0.3f;
             }
             if (Projectile.velocity.Y > 16f)
             {
@@ -64,7 +64,7 @@ namespace Infernus.Projectiles
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            Projectile.damage = (int)(Projectile.damage * 0.85f);
+            Projectile.damage = (int)(Projectile.damage * 0.65f);
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {

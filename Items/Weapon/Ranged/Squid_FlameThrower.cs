@@ -16,7 +16,7 @@ namespace Infernus.Items.Weapon.Ranged
 
         public override void SetDefaults()
         {
-            Item.damage = 14;
+            Item.damage = 18;
             Item.DamageType = DamageClass.Ranged;
             Item.noMelee = true;
             Item.width = 52;
@@ -31,13 +31,13 @@ namespace Infernus.Items.Weapon.Ranged
             Item.UseSound = SoundID.Item34;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<Projectiles.Temporal_Glow_Squid.Drops.Ink_Flamethrower>();
-            Item.shootSpeed = 14f;
+            Item.shootSpeed = 19f;
             Item.useAmmo = AmmoID.Gel;
             Item.consumeAmmoOnFirstShotOnly = true;
         }
         public override Vector2? HoldoutOffset()
         {
-            return new Vector2(1, 0);
+            return new Vector2(-20, -6);
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {

@@ -17,9 +17,9 @@ namespace Infernus.Projectiles
 
         public override void SetDefaults()
         {
-            Projectile.width = 85;
-            Projectile.height = 75;
-            Projectile.aiStyle = 20;
+            Projectile.width = 170;
+            Projectile.height = 110;
+            Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
@@ -31,24 +31,15 @@ namespace Infernus.Projectiles
             Projectile.idStaticNPCHitCooldown = 11;
         }
 
-
-
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center, Main.rand.NextVector2Unit() * 4, ProjectileID.Muramasa, Projectile.damage, Projectile.knockBack, Projectile.owner);
-            target.AddBuff(BuffID.Frostburn, 300);
-        }
-
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(155, 155, 155, 155) * (1f - Projectile.alpha / 255f);
+            return null; // new Color(155, 155, 155, 155) * (1f - Projectile.alpha / 255f);
         }
 
         public override void AI()
         {
             //Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.Electric, Projectile.velocity.X * 0.15f, Projectile.velocity.Y * 0.15f);
             Player player = Main.player[Projectile.owner];
-            Projectile.velocity *= 1f;
             if (++Projectile.frameCounter >= 2)
             {
                 Projectile.frameCounter = 0;
@@ -56,6 +47,50 @@ namespace Infernus.Projectiles
                 {
                     Projectile.frame = 0;
                 }
+            }
+            if (Main.myPlayer == Projectile.owner && Projectile.ai[0] == 0f)
+            {
+
+                if (player.channel)
+                {
+                    float maxDistance = 18f;
+                    Vector2 vectorToCursor = Main.MouseWorld - Projectile.Center;
+                    float distanceToCursor = vectorToCursor.Length();
+
+
+                    if (distanceToCursor > maxDistance)
+                    {
+                        distanceToCursor = maxDistance / distanceToCursor;
+                        vectorToCursor *= distanceToCursor;
+                    }
+
+                    int velocityXBy1000 = (int)(vectorToCursor.X * 1000f);
+                    int oldVelocityXBy1000 = (int)(Projectile.velocity.X * 1000f);
+                    int velocityYBy1000 = (int)(vectorToCursor.Y * 1000f);
+                    int oldVelocityYBy1000 = (int)(Projectile.velocity.Y * 1000f);
+
+
+
+                    if (velocityXBy1000 != oldVelocityXBy1000 || velocityYBy1000 != oldVelocityYBy1000)
+                    {
+                        Projectile.netUpdate = true;
+                    }
+
+                    Projectile.velocity = vectorToCursor;
+
+                }
+                else
+                {
+                    Projectile.Kill();
+                }
+            }
+            if (Main.myPlayer == player.whoAmI)
+            {
+                Projectile.position = player.position;
+            }
+            if (Main.rand.NextBool(2))
+            {
+                Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.Electric, Projectile.velocity.X * 0.5f, Projectile.velocity.Y * 0.5f);
             }
 
             Projectile.direction = (Projectile.spriteDirection = ((Projectile.velocity.X > 0f) ? 1 : -1));

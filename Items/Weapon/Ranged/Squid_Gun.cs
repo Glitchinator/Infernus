@@ -15,7 +15,7 @@ namespace Infernus.Items.Weapon.Ranged
 
         public override void SetDefaults()
         {
-            Item.damage = 9;
+            Item.damage = 10;
             Item.DamageType = DamageClass.Ranged;
             Item.width = 70;
             Item.height = 24;
@@ -23,7 +23,7 @@ namespace Infernus.Items.Weapon.Ranged
             Item.useTime = 10;
             Item.reuseDelay = 18;
             Item.useStyle = ItemUseStyleID.Shoot;
-            Item.knockBack = 2f;
+            Item.knockBack = 3f;
             Item.value = Item.buyPrice(0, 6, 50, 0);
             Item.rare = ItemRarityID.Blue;
             Item.UseSound = SoundID.Item11;

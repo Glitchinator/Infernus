@@ -43,11 +43,16 @@ namespace Infernus.Projectiles
             {
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.HallowedPlants, 2.5f, -2.5f, 0, default, 1f);
             }
-            SoundEngine.PlaySound(SoundID.Item62, Projectile.position);
-            Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, Main.rand.Next(-10, 11), Main.rand.Next(-10, -5), ModContent.ProjectileType<Ice_Slash_Magic>(), 12, 2, Projectile.owner);
-            Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, Main.rand.Next(-10, 11), Main.rand.Next(-10, -5), ModContent.ProjectileType<Ice_Slash_Magic>(), 12, 2, Projectile.owner);
-            Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, Main.rand.Next(-10, 11), Main.rand.Next(-10, -5), ModContent.ProjectileType<Ice_Slash_Magic>(), 12, 2, Projectile.owner);
-            Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, Main.rand.Next(-10, 11), Main.rand.Next(-10, -5), ModContent.ProjectileType<Ice_Slash_Magic>(), 12, 2, Projectile.owner);
+            SoundEngine.PlaySound(SoundID.Item62 with
+            {
+                Volume = 0.5f,
+                Pitch = -0.8f,
+                SoundLimitBehavior = SoundLimitBehavior.IgnoreNew
+            }, Projectile.position);
+            Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, Main.rand.Next(-10, 11), Main.rand.Next(-10, -5), ModContent.ProjectileType<Ice_Slash_Magic>(), Projectile.damage / 2, Projectile.knockBack, Projectile.owner);
+            Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, Main.rand.Next(-10, 11), Main.rand.Next(-10, -5), ModContent.ProjectileType<Ice_Slash_Magic>(), Projectile.damage / 2, Projectile.knockBack, Projectile.owner);
+            Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, Main.rand.Next(-10, 11), Main.rand.Next(-10, -5), ModContent.ProjectileType<Ice_Slash_Magic>(), Projectile.damage / 2, Projectile.knockBack, Projectile.owner);
+            Projectile.NewProjectile(Projectile.GetSource_NaturalSpawn(), Projectile.Center.X, Projectile.Center.Y, Main.rand.Next(-10, 11), Main.rand.Next(-10, -5), ModContent.ProjectileType<Ice_Slash_Magic>(), Projectile.damage / 2, Projectile.knockBack, Projectile.owner);
         }
         public override void SetStaticDefaults()
         {
